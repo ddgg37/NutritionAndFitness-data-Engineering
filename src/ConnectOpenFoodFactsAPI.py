@@ -3,12 +3,9 @@ import time
 import requests
 import pandas as pd
 from pathlib import Path
+from config.logging_config import setup_logging
 
-# Logging configuration
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(levelname)s - %(message)s"
-)
+setup_logging(logging.INFO)
 logger = logging.getLogger(__name__)
 
 # Configuration

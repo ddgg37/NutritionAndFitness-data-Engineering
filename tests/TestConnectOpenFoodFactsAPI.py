@@ -4,12 +4,10 @@ import requests
 import pandas as pd
 from pathlib import Path
 import base64
+from config.LoggingConfig import LoggingConfig
+from src.exceptions.ApiExceptions import ApiException
 
-# Logging configuration
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(levelname)s - %(message)s"
-)
+LoggingConfig.setupLogging(logging.INFO)
 logger = logging.getLogger(__name__)
 
 # the API url is staging location
@@ -18,7 +16,7 @@ CATEGORY = "breakfast-cereals"
 MAX_PAGES = 3
 PAGE_SIZE = 100
 
-OUTPUT_PATH = Path("../data/test/openfoodfacts_products.csv")
+OUTPUT_PATH = Path("data/test/openfoodfacts_products.csv")
 
 FIELDS = [
     "code",
@@ -32,8 +30,9 @@ FIELDS = [
 ]
 
 
-def fetch_products():
+def fetchProducts():
     """Retrieve food products from Open Food Facts."""
+
     products = []
 
     # Encode "off:off" to Base64
@@ -106,7 +105,12 @@ def fetch_products():
 
 def main():
     """Run extraction and export the data to CSV."""
-    df = fetch_products()
+
+    try:
+        df = fetchProducts()
+    except requests.exceptions.RequestException as exc:
+        ApiException.handleApiException(exc, "Test Open Food Facts")
+        return None    
 
     if df.empty:
         logger.warning("No products retrieved.")

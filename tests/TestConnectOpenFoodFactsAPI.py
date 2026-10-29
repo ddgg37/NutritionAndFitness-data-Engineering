@@ -6,6 +6,7 @@ from pathlib import Path
 import base64
 from config.LoggingConfig import LoggingConfig
 from src.exceptions.ApiExceptions import ApiException
+from src.CSVtoDuckdbExporter import CSVtoDuckdbExporter
 
 LoggingConfig.setupLogging(logging.INFO)
 logger = logging.getLogger(__name__)
@@ -16,7 +17,11 @@ CATEGORY = "breakfast-cereals"
 MAX_PAGES = 3
 PAGE_SIZE = 100
 
-OUTPUT_PATH = Path("data/test/openfoodfacts_products.csv")
+#OUTPUT_PATH = Path("data/test/openfoodfacts_products.csv")
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+DB_PATH = PROJECT_ROOT / "data/test/openfoodfacts_staging.duckdb"
+TABLE_NAME = "food_products"
+
 
 FIELDS = [
     "code",
@@ -116,10 +121,23 @@ def main():
         logger.warning("No products retrieved.")
         return
 
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    df.to_csv(OUTPUT_PATH, index=False, encoding="utf-8")
+    try:
+        saved_count = CSVtoDuckdbExporter.saveProductsToDuckDB(df, DB_PATH)
+        logger.info(
+            "Processed %d product records into %s",
+            saved_count,
+            DB_PATH,
+        )
+    except Exception:
+        logger.exception("Failed to save products to DuckDB.")
+        raise
 
-    logger.info("Exported %d products to %s", len(df), OUTPUT_PATH)
+
+
+    #OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    #df.to_csv(OUTPUT_PATH, index=False, encoding="utf-8")
+
+    logger.info("Exported %d products to %s", len(df), DB_PATH)
 
 
 if __name__ == "__main__":

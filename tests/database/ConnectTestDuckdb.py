@@ -1,3 +1,4 @@
+from pathlib import Path
 import duckdb
 import logging
 from config.logging_config import setup_logging
@@ -6,7 +7,9 @@ setup_logging(logging.INFO)
 logger = logging.getLogger(__name__)
 
 # Create or open a persistent database file
-con = duckdb.connect("test_nutrition_fitness.duckdb")
+project_dir = Path(__file__).resolve().parent
+logger.info("Database location path %s", project_dir)
+con = duckdb.connect(project_dir / "test_nutrition_fitness.duckdb")
 
 # Run a simple SQL query
 result = con.execute("""

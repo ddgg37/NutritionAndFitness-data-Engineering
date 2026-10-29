@@ -3,11 +3,11 @@ import pandas as pd
 import re #regular expression
 from pathlib import Path
 import logging
+from config.LoggingConfig import setup_logging
 
-#Setting the logger in INFO level
-LOG_LEVEL = logging.INFO
-logging.basicConfig(level=LOG_LEVEL, format='%(levelname)s - %(message)s')
-logger = logging.getLogger()
+setup_logging(logging.INFO)
+logger = logging.getLogger(__name__)
+
 # Suppress debug messages from PDF-related libraries
 logging.getLogger("pdfminer").setLevel(logging.WARNING)
 logging.getLogger("pdfplumber").setLevel(logging.WARNING)

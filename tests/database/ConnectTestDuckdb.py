@@ -1,7 +1,7 @@
 from pathlib import Path
 import duckdb
 import logging
-from config.logging_config import setup_logging
+from config.LoggingConfig import setup_logging
 
 setup_logging(logging.INFO)
 logger = logging.getLogger(__name__)

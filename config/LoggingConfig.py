@@ -2,8 +2,9 @@ import logging
 
 class LoggingConfig:
     """This class provides a centralised logging functionality"""
-    
-    def setup_logging(level=logging.INFO):
+
+    @staticmethod
+    def setupLogging(level=logging.INFO):
         logging.basicConfig(
             level=level,
             format="%(asctime)s - %(levelname)s - %(name)s - %(message)s",

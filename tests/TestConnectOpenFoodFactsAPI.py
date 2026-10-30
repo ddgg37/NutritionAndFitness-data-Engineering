@@ -2,38 +2,21 @@ import logging
 import time
 import requests
 import pandas as pd
-from pathlib import Path
 import base64
 from config.LoggingConfig import LoggingConfig
 from src.exceptions.ApiExceptions import ApiException
 from src.CSVtoDuckdbExporter import CSVtoDuckdbExporter
+from config.settings import (
+    API_URL_STAGING,
+    CATEGORY_STAGING,
+    MAX_PAGES_STAGING,
+    PAGE_SIZE_STAGING,
+    FITNESS_DUCKDB_PATH_STAGING,
+    FIELDS_STAGING
+)
 
 LoggingConfig.setupLogging(logging.INFO)
 logger = logging.getLogger(__name__)
-
-# the API url is staging location
-API_URL = "https://world.openfoodfacts.net/api/v2/search"
-CATEGORY = "breakfast-cereals"
-MAX_PAGES = 3
-PAGE_SIZE = 100
-
-#OUTPUT_PATH = Path("data/test/openfoodfacts_products.csv")
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DB_PATH = PROJECT_ROOT / "data/test/openfoodfacts_staging.duckdb"
-TABLE_NAME = "food_products"
-
-
-FIELDS = [
-    "code",
-    "product_name",
-    "brands",
-    "categories",
-    "quantity",
-    "serving_size",
-    "countries",
-    "nutriments",
-]
-
 
 def fetchProducts():
     """Retrieve food products from Open Food Facts."""
@@ -50,18 +33,18 @@ def fetchProducts():
     with requests.Session() as session:
         session.headers.update(headers)
 
-        for page in range(1, MAX_PAGES + 1):
+        for page in range(1, MAX_PAGES_STAGING + 1):
             params = {
-                "categories_tags_en": CATEGORY,
+                "categories_tags_en": CATEGORY_STAGING,
                 "page": page,
-                "page_size": PAGE_SIZE,
-                "fields": ",".join(FIELDS),
+                "page_size": PAGE_SIZE_STAGING,
+                "fields": ",".join(FIELDS_STAGING),
             }
 
             logger.info("Requesting page %d", page)
 
             response = session.get(
-                API_URL,
+                API_URL_STAGING,
                 params=params,
                 timeout=30
             )
@@ -102,14 +85,14 @@ def fetchProducts():
             )
 
             # Stay below the API search rate limit.
-            if page < MAX_PAGES:
+            if page < MAX_PAGES_STAGING:
                 time.sleep(6)
 
     return pd.DataFrame(products)
 
 
 def main():
-    """Run extraction and export the data to CSV."""
+    """Run extraction and export the data to Duckdb."""
 
     try:
         df = fetchProducts()
@@ -122,22 +105,17 @@ def main():
         return
 
     try:
-        saved_count = CSVtoDuckdbExporter.saveProductsToDuckDB(df, DB_PATH)
+        saved_count = CSVtoDuckdbExporter.saveProductsToDuckDB(df, FITNESS_DUCKDB_PATH_STAGING)
         logger.info(
             "Processed %d product records into %s",
             saved_count,
-            DB_PATH,
+            FITNESS_DUCKDB_PATH_STAGING,
         )
     except Exception:
         logger.exception("Failed to save products to DuckDB.")
         raise
 
-
-
-    #OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    #df.to_csv(OUTPUT_PATH, index=False, encoding="utf-8")
-
-    logger.info("Exported %d products to %s", len(df), DB_PATH)
+    logger.info("Exported %d products to %s", len(df), FITNESS_DUCKDB_PATH_STAGING)
 
 
 if __name__ == "__main__":

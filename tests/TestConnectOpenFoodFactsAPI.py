@@ -5,7 +5,7 @@ import pandas as pd
 import base64
 from config.LoggingConfig import LoggingConfig
 from src.exceptions.ApiExceptions import ApiException
-from src.DuckdbExporter import DuckdbExporter
+from src.duckdbUtilities.DuckdbExporter import DuckdbExporter
 from config.settings import (
     API_URL_STAGING,
     CATEGORY_STAGING,

@@ -2,19 +2,17 @@ import logging
 import time
 import requests
 import pandas as pd
-from pathlib import Path
 from config.LoggingConfig import setup_logging
+from config import (OUTPUT_PATH, API_URL_LIVE)
 
 setup_logging(logging.INFO)
 logger = logging.getLogger(__name__)
 
 # Configuration
-API_URL = "https://world.openfoodfacts.org/api/v2/search"
+#API_URL = "https://world.openfoodfacts.org/api/v2/search"
 CATEGORY = "breakfast-cereals"
 MAX_PAGES = 3
 PAGE_SIZE = 100
-
-OUTPUT_PATH = Path("../data/processed/openfoodfacts_products.csv")
 
 FIELDS = [
     "code",
@@ -50,7 +48,7 @@ def fetch_products():
             logger.info("Requesting page %d", page)
 
             response = session.get(
-                API_URL,
+                API_URL_LIVE,
                 params=params,
                 timeout=30
             )

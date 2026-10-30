@@ -11,7 +11,7 @@ OFOODS_DB_PATH_STAGING = PROJECT_ROOT / "data/test/openfoodfacts_staging.duckdb"
 
 """Compendium constants"""
 
-PDF_PATH = PROJECT_ROOT / "data/raw/1_2024-adult-compendium_1_2024.pdf"
+FITNESS_PDF_PATH = PROJECT_ROOT / "data/raw/1_2024-adult-compendium_1_2024.pdf"
 CSV_PATH = PROJECT_ROOT / "data/processed/compendium_activities.csv"
 
 MAJOR_HEADINGS = {

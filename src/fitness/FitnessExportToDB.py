@@ -1,48 +1,19 @@
 import pdfplumber
 import pandas as pd
 import re #regular expression
-from pathlib import Path
 import logging
-from config.LoggingConfig import setup_logging
+from config.LoggingConfig import LoggingConfig
+from src.duckdbUtilities.DuckdbExporter import DuckdbExporter
+from config.settings import (FITNESS_PDF_PATH, FITNESS_DUCKDB_PATH_STAGING)
 
-setup_logging(logging.INFO)
+LoggingConfig.setupLogging(logging.INFO)
 logger = logging.getLogger(__name__)
 
 # Suppress debug messages from PDF-related libraries
 logging.getLogger("pdfminer").setLevel(logging.WARNING)
 logging.getLogger("pdfplumber").setLevel(logging.WARNING)
 
-PDF_PATH = Path("../data/raw/1_2024-adult-compendium_1_2024.pdf")
-CSV_PATH = Path("../data/processed/compendium_activities.csv")
-
-# Map the first two digits of each activity code
-# to the corresponding major heading.
-MAJOR_HEADINGS = {
-    "01": "Bicycling",
-    "02": "Conditioning exercises",
-    "03": "Dancing",
-    "04": "Fishing and hunting",
-    "05": "Home activities",
-    "06": "Home repair",
-    "07": "Inactivity",
-    "08": "Lawn and garden",
-    "09": "Miscellaneous",
-    "10": "Music playing",
-    "11": "Occupation",
-    "12": "Running",
-    "13": "Self-care",
-    "14": "Sexual activity",
-    "15": "Sports",
-    "16": "Transportation",
-    "17": "Walking",
-    "18": "Water activities",
-    "19": "Winter activities",
-    "20": "Religious activities",
-    "21": "Volunteer activities",
-    "22": "Video games",
-}
-
-def extract_activities(pdf_path):
+def extract_activities():
     """Extract activities and separate them into structured fields."""
     logger.info("Extracting activities from PDF")
 
@@ -55,7 +26,7 @@ def extract_activities(pdf_path):
     )
     logger.debug("After regex")
 
-    with pdfplumber.open(pdf_path) as pdf:
+    with pdfplumber.open(FITNESS_PDF_PATH) as pdf:
         logger.debug("Inside pdfplumber")
     
         for page_number, page in enumerate(pdf.pages, start=1):    
@@ -109,15 +80,18 @@ def extract_activities(pdf_path):
 
 def main():
     """Extract PDF text and export it to CSV."""
+    
     logger.info("Starting in main function")
-    logger.debug("Importing PDF from %s", PDF_PATH)
+    logger.debug("Importing PDF from %s", FITNESS_PDF_PATH)
 
-    df = extract_activities(PDF_PATH)
+    df = extract_activities()
 
-    CSV_PATH.parent.mkdir(parents=True, exist_ok=True)
-    df.to_csv(CSV_PATH, index=False, encoding="utf-8")
+    #CSV_PATH.parent.mkdir(parents=True, exist_ok=True)
+    #df.to_csv(CSV_PATH, index=False, encoding="utf-8")
+    DuckdbExporter.saveFitnessDataToDuckDB(df, FITNESS_DUCKDB_PATH_STAGING)
 
-    print(f"Exported {len(df)} rows to {CSV_PATH}")
+
+    print(f"Exported {len(df)} rows to {FITNESS_DUCKDB_PATH_STAGING}")
 
 
 if __name__ == "__main__":

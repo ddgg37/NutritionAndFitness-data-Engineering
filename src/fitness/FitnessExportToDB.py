@@ -4,7 +4,7 @@ import re #regular expression
 import logging
 from config.LoggingConfig import LoggingConfig
 from src.duckdbUtilities.DuckdbExporter import DuckdbExporter
-from config.settings import (FITNESS_PDF_PATH, FITNESS_DUCKDB_PATH_STAGING)
+from config.settings import (FITNESS_PDF_PATH, FITNESS_DUCKDB_PATH_INTERMEDIATE)
 
 LoggingConfig.setupLogging(logging.INFO)
 logger = logging.getLogger(__name__)
@@ -86,12 +86,10 @@ def main():
 
     df = extract_activities()
 
-    #CSV_PATH.parent.mkdir(parents=True, exist_ok=True)
-    #df.to_csv(CSV_PATH, index=False, encoding="utf-8")
-    DuckdbExporter.saveFitnessDataToDuckDB(df, FITNESS_DUCKDB_PATH_STAGING)
+    DuckdbExporter.saveFitnessDataToDuckDB(df, FITNESS_DUCKDB_PATH_INTERMEDIATE)
 
 
-    print(f"Exported {len(df)} rows to {FITNESS_DUCKDB_PATH_STAGING}")
+    print(f"Exported {len(df)} rows to {FITNESS_DUCKDB_PATH_INTERMEDIATE}")
 
 
 if __name__ == "__main__":

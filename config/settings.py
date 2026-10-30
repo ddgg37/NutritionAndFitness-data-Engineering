@@ -5,7 +5,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 """Duckdb related constants"""
-FITNESS_DUCKDB_PATH_STAGING = PROJECT_ROOT / "data/test/nutrition_fitness_staging.duckdb"
+FITNESS_DUCKDB_PATH_INTERMEDIATE = PROJECT_ROOT / "data/inter/fitness_intermediate.duckdb"
 OFOODS_DB_PATH_STAGING = PROJECT_ROOT / "data/test/openfoodfacts_staging.duckdb"
 
 """Fitness constants"""

@@ -2,17 +2,15 @@
 
 from pathlib import Path
 
-#ROOT = Path(__file__).parent
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 """Duckdb related constants"""
 FITNESS_DUCKDB_PATH_STAGING = PROJECT_ROOT / "data/test/nutrition_fitness_staging.duckdb"
 OFOODS_DB_PATH_STAGING = PROJECT_ROOT / "data/test/openfoodfacts_staging.duckdb"
 
-"""Compendium constants"""
+"""Fitness constants"""
 
 FITNESS_PDF_PATH = PROJECT_ROOT / "data/raw/1_2024-adult-compendium_1_2024.pdf"
-CSV_PATH = PROJECT_ROOT / "data/processed/compendium_activities.csv"
 
 MAJOR_HEADINGS = {
     "01": "Bicycling",
@@ -40,7 +38,7 @@ MAJOR_HEADINGS = {
 }
 
 
-"""Nutrition food facts constants"""
+"""Nutrition constants"""
 
 OFOODS_OUTPUT_PATH = PROJECT_ROOT / "data/processed/openfoodfacts_products.csv"
 

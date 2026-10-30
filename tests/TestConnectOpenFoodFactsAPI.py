@@ -5,13 +5,13 @@ import pandas as pd
 import base64
 from config.LoggingConfig import LoggingConfig
 from src.exceptions.ApiExceptions import ApiException
-from src.CSVtoDuckdbExporter import CSVtoDuckdbExporter
+from src.DuckdbExporter import DuckdbExporter
 from config.settings import (
     API_URL_STAGING,
     CATEGORY_STAGING,
     MAX_PAGES_STAGING,
     PAGE_SIZE_STAGING,
-    FITNESS_DUCKDB_PATH_STAGING,
+    OFOODS_DB_PATH_STAGING,
     FIELDS_STAGING
 )
 
@@ -52,6 +52,7 @@ def fetchProducts():
 
             data = response.json()
             page_products = data.get("products", [])
+            logger.debug(page_products)
 
             if not page_products:
                 logger.info("No more products found.")
@@ -105,17 +106,17 @@ def main():
         return
 
     try:
-        saved_count = CSVtoDuckdbExporter.saveProductsToDuckDB(df, FITNESS_DUCKDB_PATH_STAGING)
+        saved_count = DuckdbExporter.saveProductsToDuckDB(df, OFOODS_DB_PATH_STAGING)
         logger.info(
             "Processed %d product records into %s",
             saved_count,
-            FITNESS_DUCKDB_PATH_STAGING,
+            OFOODS_DB_PATH_STAGING,
         )
     except Exception:
         logger.exception("Failed to save products to DuckDB.")
         raise
 
-    logger.info("Exported %d products to %s", len(df), FITNESS_DUCKDB_PATH_STAGING)
+    logger.info("Exported %d products to %s", len(df), OFOODS_DB_PATH_STAGING)
 
 
 if __name__ == "__main__":

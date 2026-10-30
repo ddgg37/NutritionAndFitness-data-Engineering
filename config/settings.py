@@ -6,7 +6,8 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 """Duckdb related constants"""
-FITNESS_DUCKDB_PATH_STAGING = PROJECT_ROOT / "data/test/nutrition_fitness.duckdb"
+FITNESS_DUCKDB_PATH_STAGING = PROJECT_ROOT / "data/test/nutrition_fitness_staging.duckdb"
+OFOODS_DB_PATH_STAGING = PROJECT_ROOT / "data/test/openfoodfacts_staging.duckdb"
 
 """Compendium constants"""
 
@@ -42,7 +43,7 @@ MAJOR_HEADINGS = {
 """Nutrition food facts constants"""
 
 OFOODS_OUTPUT_PATH = PROJECT_ROOT / "data/processed/openfoodfacts_products.csv"
-OFOODS_DB_PATH = PROJECT_ROOT / "data/test/openfoodfacts_staging.duckdb"
+
 
 API_URL_LIVE = "https://world.openfoodfacts.org/api/v2/search"
 

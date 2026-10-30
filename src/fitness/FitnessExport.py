@@ -3,8 +3,7 @@ import pandas as pd
 import re #regular expression
 import logging
 from config.LoggingConfig import LoggingConfig
-from src.duckdbUtilities.DuckdbExporter import DuckdbExporter
-from config.settings import (FITNESS_PDF_PATH, FITNESS_DUCKDB_PATH_INTERMEDIATE)
+from config.settings import (FITNESS_PDF_PATH, FITNESS_JSON_PATH_RAW)
 
 LoggingConfig.setupLogging(logging.INFO)
 logger = logging.getLogger(__name__)
@@ -14,36 +13,34 @@ logging.getLogger("pdfminer").setLevel(logging.WARNING)
 logging.getLogger("pdfplumber").setLevel(logging.WARNING)
 
 def extract_activities():
-    """Extract activities and separate them into structured fields."""
+    """Extract activities and save them as JSON files."""
+
     logger.info("Extracting activities from PDF")
 
-    activities = []
-    current_activity = None
+    FITNESS_JSON_PATH_RAW.mkdir(parents=True, exist_ok=True)
 
-    # Match a maor heading, five-digit activity code, MET value and description.
     activity_pattern = re.compile(
         r"^\s*(.+?)\s+(\d{5})\s+(\d+(?:\.\d+)?)\s+(.+?)\s*$"
     )
-    logger.debug("After regex")
 
     with pdfplumber.open(FITNESS_PDF_PATH) as pdf:
-        logger.debug("Inside pdfplumber")
-    
-        for page_number, page in enumerate(pdf.pages, start=1):    
-            text = page.extract_text()
 
-            if text:
-                logger.debug("Page %d preview:\n%.1000s", page_number, text)
+        for page_number, page in enumerate(pdf.pages, start=1):
+
+            text = page.extract_text()
 
             if not text:
                 continue
 
+            activities = []
+            current_activity = None
+
             for line in text.splitlines():
+
                 match = activity_pattern.match(line)
-                
+
                 if match:
-                    #if it matches the regex rule
-                    # Save the previous activity if current_activity is not empty
+
                     if current_activity is not None:
                         activities.append(current_activity)
 
@@ -57,26 +54,32 @@ def extract_activities():
                     }
 
                 elif current_activity is not None:
-                    # Join description text that continues onto
-                    # another line.
                     continuation = line.strip()
 
                     if continuation:
-                        current_activity[
-                            "Activity Description"
-                        ] += " " + continuation
+                        current_activity["Activity Description"] += " " + continuation
 
-    # Save the final activity.
-    if current_activity is not None:
-        activities.append(current_activity)
+            if current_activity is not None:
+                activities.append(current_activity)
 
-    if not activities:
-        raise ValueError(
-            "No activities found. Check the PDF text format."
-        )
+            if activities:
 
-    return pd.DataFrame(activities)
+                df = pd.DataFrame(activities)
 
+                output_path = (
+                    FITNESS_JSON_PATH_RAW /
+                    f"fitnessPage_{page_number}"
+                )
+
+                df.to_json(
+                    output_path,
+                    orient="records",
+                    indent=4,
+                    force_ascii=False
+                )
+
+                logger.info("Saved %d activities to %s", len(df), output_path)
+                
 
 def main():
     """Extract PDF text and export it to CSV."""
@@ -84,12 +87,7 @@ def main():
     logger.info("Starting in main function")
     logger.debug("Importing PDF from %s", FITNESS_PDF_PATH)
 
-    df = extract_activities()
-
-    DuckdbExporter.saveFitnessDataToDuckDB(df, FITNESS_DUCKDB_PATH_INTERMEDIATE)
-
-
-    print(f"Exported {len(df)} rows to {FITNESS_DUCKDB_PATH_INTERMEDIATE}")
+    extract_activities()
 
 
 if __name__ == "__main__":

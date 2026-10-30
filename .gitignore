@@ -1,4 +1,8 @@
+#Visual Studio Code settings
 .vscode/
 
+#Data folder with duckdb files 
 data/
+
+#Python generated files
 **/__pycache__/

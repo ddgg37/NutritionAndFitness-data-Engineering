@@ -66,23 +66,23 @@ def extract_activities():
 
                 df = pd.DataFrame(activities)
 
-                output_path = (
+                output_file = (
                     FITNESS_JSON_PATH_RAW /
-                    f"fitnessPage_{page_number}"
+                    f"fitnessPage_{page_number}.json"
                 )
 
                 df.to_json(
-                    output_path,
+                    output_file,
                     orient="records",
                     indent=4,
                     force_ascii=False
                 )
 
-                logger.info("Saved %d activities to %s", len(df), output_path)
+                logger.info("Saved %d activities to %s", len(df), output_file)
                 
 
 def main():
-    """Extract PDF text and export it to CSV."""
+    """Extract PDF text and export it to Json."""
     
     logger.info("Starting in main function")
     logger.debug("Importing PDF from %s", FITNESS_PDF_PATH)

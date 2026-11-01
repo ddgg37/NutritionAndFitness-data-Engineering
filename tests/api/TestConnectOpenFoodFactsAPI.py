@@ -26,24 +26,24 @@ def fetchProducts():
         "Authorization": f"Basic {credentials}"
     }
 
-    OFOODS_JSON_PATH_STAGING.mkdir(parents=True, exist_ok=True)
+    OFOODS_JSON_PATH_TEST.mkdir(parents=True, exist_ok=True)
 
     with requests.Session() as session:
         session.headers.update(headers)
 
-        for page in range(1, MAX_PAGES_STAGING + 1):
+        for page in range(1, MAX_PAGES_TEST + 1):
 
             params = {
-                "categories_tags_en": CATEGORY_STAGING,
+                "categories_tags_en": CATEGORY_TEST,
                 "page": page,
-                "page_size": PAGE_SIZE_STAGING,
-                "fields": ",".join(FIELDS_STAGING),
+                "page_size": PAGE_SIZE_TEST,
+                "fields": ",".join(FIELDS_TEST),
             }
 
             logger.info("Requesting page %d", page)
 
             response = session.get(
-                API_URL_STAGING,
+                API_URL_TEST,
                 params=params,
                 timeout=30
             )
@@ -79,7 +79,7 @@ def fetchProducts():
             df = pd.DataFrame(products)
 
             output_path = (
-                OFOODS_JSON_PATH_STAGING /
+                OFOODS_JSON_PATH_TEST /
                 f"OfoodsPage_{page}.json"
             )
 
@@ -97,7 +97,7 @@ def fetchProducts():
             )
 
             # Stay below the API search rate limit.
-            if page < MAX_PAGES_STAGING:
+            if page < MAX_PAGES_TEST:
                 time.sleep(6)
                 
 
@@ -110,20 +110,6 @@ def main():
         ApiException.handleApiException(exc, "Test Open Food Facts")
         return None    
 
-"""
-    try:
-        saved_count = DuckdbExporter.saveProductsToDuckDB(df, OFOODS_JSON_PATH_STAGING)
-        logger.info(
-            "Processed %d product records into %s",
-            saved_count,
-            OFOODS_JSON_PATH_STAGING,
-        )
-    except Exception:
-        logger.exception("Failed to save products to DuckDB.")
-        raise
-
-    logger.info("Exported %d products to %s", len(df), OFOODS_JSON_PATH_STAGING)
-"""
 
 if __name__ == "__main__":
     main()

@@ -5,8 +5,8 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 """Json related constants"""
-FITNESS_JSON_PATH_RAW = PROJECT_ROOT / "data/raw/fitness_staging.json"
-OFOODS_JSON_PATH_STAGING = PROJECT_ROOT / "data/test/openfoodfacts_staging.json"
+FITNESS_JSON_PATH_RAW = PROJECT_ROOT / "data/raw/fitness"
+OFOODS_JSON_PATH_TEST = PROJECT_ROOT / "test/data/openfoodfacts"
 
 """Fitness constants"""
 
@@ -40,18 +40,15 @@ MAJOR_HEADINGS = {
 
 """Nutrition constants"""
 
-#OFOODS_OUTPUT_PATH = PROJECT_ROOT / "data/processed/openfoodfacts_products.csv"
+API_URL_MART = "https://world.openfoodfacts.org/api/v2/search"
 
+API_URL_TEST = "https://world.openfoodfacts.net/api/v2/search"
+TABLE_NAME_TEST = "food_products"
+CATEGORY_TEST = "breakfast-cereals"
+MAX_PAGES_TEST = 3
+PAGE_SIZE_TEST = 100
 
-API_URL_LIVE = "https://world.openfoodfacts.org/api/v2/search"
-
-API_URL_STAGING = "https://world.openfoodfacts.net/api/v2/search"
-TABLE_NAME_STAGING = "food_products"
-CATEGORY_STAGING = "breakfast-cereals"
-MAX_PAGES_STAGING = 3
-PAGE_SIZE_STAGING = 100
-
-FIELDS_STAGING = [
+FIELDS_TEST = [
     "code",
     "product_name",
     "brands",

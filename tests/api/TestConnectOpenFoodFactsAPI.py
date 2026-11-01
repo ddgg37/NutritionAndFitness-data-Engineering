@@ -5,14 +5,13 @@ import pandas as pd
 import base64
 from config.LoggingConfig import LoggingConfig
 from src.exceptions.ApiExceptions import ApiException
-from src.duckdbUtilities.DuckdbExporter import DuckdbExporter
 from config.settings import (
-    API_URL_STAGING,
-    CATEGORY_STAGING,
-    MAX_PAGES_STAGING,
-    PAGE_SIZE_STAGING,
-    OFOODS_DB_PATH_STAGING,
-    FIELDS_STAGING
+    API_URL_TEST,
+    CATEGORY_TEST,
+    MAX_PAGES_TEST,
+    PAGE_SIZE_TEST,
+    OFOODS_JSON_PATH_TEST,
+    FIELDS_TEST
 )
 
 LoggingConfig.setupLogging(logging.INFO)
@@ -21,19 +20,19 @@ logger = logging.getLogger(__name__)
 def fetchProducts():
     """Retrieve food products from Open Food Facts."""
 
-    products = []
-
-    # Encode "off:off" to Base64
     credentials = base64.b64encode(b"off:off").decode("utf-8")
 
     headers = {
         "Authorization": f"Basic {credentials}"
     }
 
+    OFOODS_JSON_PATH_STAGING.mkdir(parents=True, exist_ok=True)
+
     with requests.Session() as session:
         session.headers.update(headers)
 
         for page in range(1, MAX_PAGES_STAGING + 1):
+
             params = {
                 "categories_tags_en": CATEGORY_STAGING,
                 "page": page,
@@ -52,13 +51,15 @@ def fetchProducts():
 
             data = response.json()
             page_products = data.get("products", [])
-            logger.debug(page_products)
 
             if not page_products:
                 logger.info("No more products found.")
                 break
 
+            products = []
+
             for product in page_products:
+
                 nutriments = product.get("nutriments") or {}
 
                 products.append({
@@ -69,55 +70,60 @@ def fetchProducts():
                     "quantity": product.get("quantity"),
                     "serving_size": product.get("serving_size"),
                     "countries": product.get("countries"),
-                    "energy_kcal_100g": nutriments.get(
-                        "energy-kcal_100g"
-                    ),
+                    "energy_kcal_100g": nutriments.get("energy-kcal_100g"),
                     "proteins_100g": nutriments.get("proteins_100g"),
-                    "carbohydrates_100g": nutriments.get(
-                        "carbohydrates_100g"
-                    ),
+                    "carbohydrates_100g": nutriments.get("carbohydrates_100g"),
                     "fat_100g": nutriments.get("fat_100g"),
                 })
 
+            df = pd.DataFrame(products)
+
+            output_path = (
+                OFOODS_JSON_PATH_STAGING /
+                f"OfoodsPage_{page}.json"
+            )
+
+            df.to_json(
+                output_path,
+                orient="records",
+                indent=4,
+                force_ascii=False
+            )
+
             logger.info(
-                "Retrieved %d products from page %d",
-                len(page_products),
-                page
+                "Saved %d products to %s",
+                len(df),
+                output_path
             )
 
             # Stay below the API search rate limit.
             if page < MAX_PAGES_STAGING:
                 time.sleep(6)
-
-    return pd.DataFrame(products)
-
+                
 
 def main():
     """Run extraction and export the data to Duckdb."""
 
     try:
-        df = fetchProducts()
+        fetchProducts()
     except requests.exceptions.RequestException as exc:
         ApiException.handleApiException(exc, "Test Open Food Facts")
         return None    
 
-    if df.empty:
-        logger.warning("No products retrieved.")
-        return
-
+"""
     try:
-        saved_count = DuckdbExporter.saveProductsToDuckDB(df, OFOODS_DB_PATH_STAGING)
+        saved_count = DuckdbExporter.saveProductsToDuckDB(df, OFOODS_JSON_PATH_STAGING)
         logger.info(
             "Processed %d product records into %s",
             saved_count,
-            OFOODS_DB_PATH_STAGING,
+            OFOODS_JSON_PATH_STAGING,
         )
     except Exception:
         logger.exception("Failed to save products to DuckDB.")
         raise
 
-    logger.info("Exported %d products to %s", len(df), OFOODS_DB_PATH_STAGING)
-
+    logger.info("Exported %d products to %s", len(df), OFOODS_JSON_PATH_STAGING)
+"""
 
 if __name__ == "__main__":
     main()

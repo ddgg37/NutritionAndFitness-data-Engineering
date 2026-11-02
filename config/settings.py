@@ -6,7 +6,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 """Json related constants"""
 FITNESS_JSON_PATH_RAW = PROJECT_ROOT / "data/raw/fitness"
-OFOODS_JSON_PATH_TEST = PROJECT_ROOT / "test/data/openfoodfacts"
+OFOODS_JSON_PATH_TEST = PROJECT_ROOT / "test/data/nutrition"
 
 """Fitness constants"""
 

@@ -33,6 +33,30 @@ def fitness_connection(tmp_path):
 
         yield con
 
+def test_fitness_table_structure(fitness_connection):
+    """To check table structure"""
+
+    tables = [
+        "raw.fitness_activities",
+        "staging.fitness_activities"
+    ]
+
+    for table_name in tables:
+        result = fitness_connection.execute(
+            f"DESCRIBE {table_name}"
+        ).fetchall()
+
+        print(f"\nTable structure: {table_name}")
+        print("-" * 70)
+
+        for column in result:
+            print(
+                f"Column: {column[0]:<25} "
+                f"Type: {column[1]:<15} "
+                f"Nullable: {column[2]}"
+            )
+
+        assert len(result) > 0
 
 def test_fitness_trim_description(fitness_connection):
     """Verify the resulting code activity description"""

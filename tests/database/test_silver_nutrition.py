@@ -50,9 +50,34 @@ def nutrition_connection(tmp_path):
 
         yield con
 
+def test_nutrition_table_structure(nutrition_connection):
+    """To check table structure"""
+
+    tables = [
+        "raw.nutrition",
+        "staging.nutrition"
+    ]
+
+    for table_name in tables:
+        result = nutrition_connection.execute(
+            f"DESCRIBE {table_name}"
+        ).fetchall()
+
+        print(f"\nTable structure: {table_name}")
+        print("-" * 70)
+
+        for column in result:
+            print(
+                f"Column: {column[0]:<25} "
+                f"Type: {column[1]:<15} "
+                f"Nullable: {column[2]}"
+            )
+
+        assert len(result) > 0
 
 def test_staging_valid_records(nutrition_connection):
-        # Verify the resulting staging table
+        """ Verify the resulting staging table returns all the records"""
+
         result = nutrition_connection.execute("""
             SELECT COUNT(*)
             FROM staging.nutrition

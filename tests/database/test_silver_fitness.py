@@ -1,0 +1,81 @@
+import duckdb
+import pytest
+from config.settings import PROJECT_ROOT
+
+@pytest.fixture
+def fitness_connection(tmp_path):
+    """Create a temporary DuckDB database with Fitness table."""
+
+    db_path = tmp_path / "test_fitness.duckdb"
+
+    with duckdb.connect(str(db_path)) as con:
+
+        con.execute("""
+            CREATE SCHEMA IF NOT EXISTS raw;
+
+            CREATE TABLE raw.fitness_activities (
+                major_heading VARCHAR,
+                activity_code VARCHAR,                
+                met_value DOUBLE,
+                activity_description VARCHAR
+            );
+
+            INSERT INTO raw.fitness_activities VALUES
+                ('Bicycling', '13030', 1.5, ' Eating, sitting '),
+                ('Bicycling', '15010', 4.3, 'Archery'),
+                ('Bicycling', '99999', -2.0, 'Invalid activity');
+        """)
+
+        sql_path = PROJECT_ROOT / "sql" / "02_staging_fitness.sql"
+        sql = sql_path.read_text(encoding="utf-8")
+
+        con.execute(sql)
+
+        yield con
+
+
+def test_fitness_trim_description(fitness_connection):
+    """Verify the resulting code activity description"""
+
+    result = fitness_connection.execute("""
+        SELECT activity_description
+        FROM staging.fitness_activities
+        WHERE activity_code = '13030'
+    """).fetchone()
+
+    assert result[0] == "Eating, sitting"
+
+def test_fitness_invalid_met_value(fitness_connection):
+    """Verify the number of result records for with met value is zero or negative"""
+
+    result = fitness_connection.execute("""
+        SELECT COUNT(*)
+        FROM staging.fitness_activities
+        WHERE met_value <= 0
+    """).fetchone()
+
+    assert result[0] == 0
+
+def test_fitness_empty_activity_description(fitness_connection):
+    """Insert an activity with an empty description into Bronze"""
+
+    fitness_connection.execute("""
+        INSERT INTO raw.fitness_activities (
+            activity_code,
+            activity_description,
+            met_value
+        )
+        VALUES ('99999', '', 2.5);
+    """)
+
+
+    # Check whether the invalid record reached Silver
+    result = fitness_connection.execute("""
+        SELECT COUNT(*)
+        FROM staging.fitness_activities
+        WHERE activity_code = '99999'
+    """).fetchone()[0]
+
+    assert result == 0, (
+        "Silver should exclude activities with empty descriptions"
+    )

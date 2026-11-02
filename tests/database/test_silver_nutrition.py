@@ -1,0 +1,85 @@
+import duckdb
+import pytest
+from config.settings import PROJECT_ROOT
+
+@pytest.fixture
+def nutrition_connection(tmp_path):
+    """Create a temporary DuckDB database with Nutrition table."""
+
+    db_path = tmp_path / "test.duckdb"
+
+    with duckdb.connect(str(db_path)) as con:
+
+        # Create a raw table with sample data
+        con.execute("""
+            CREATE SCHEMA IF NOT EXISTS raw;
+
+            CREATE TABLE raw.nutrition (
+                product_code VARCHAR,
+                product_name VARCHAR,
+                brands VARCHAR,
+                categories VARCHAR,
+                quantity VARCHAR,
+                serving_size VARCHAR,
+                countries VARCHAR,
+                energy_kcal_100g DOUBLE,
+                proteins_100g DOUBLE,
+                carbohydrates_100g DOUBLE,
+                fat_100g DOUBLE
+            );
+
+
+            INSERT INTO raw.nutrition VALUES
+            (
+                '123', ' Oat flakes ', 'Brand A',
+                'Breakfast cereals', '500g', '50g', 'UK',
+                380, 13, 67, 7
+            ),
+            (
+                '456', 'Banana', 'Brand B',
+                'Fruits', '100g', '100g', 'UK',
+                89, 1.1, 23, 0.3
+            );
+        """)
+
+        # Execute your actual staging SQL
+        sql_path = PROJECT_ROOT / "sql" / "02_staging_nutrition.sql"
+        sql = sql_path.read_text(encoding="utf-8")
+
+        con.execute(sql)
+
+        yield con
+
+
+def test_staging_valid_records(nutrition_connection):
+        # Verify the resulting staging table
+        result = nutrition_connection.execute("""
+            SELECT COUNT(*)
+            FROM staging.nutrition
+        """).fetchone()
+
+        assert result[0] == 2
+
+def test_staging_trim_product_name(nutrition_connection):
+    """Verify product name cleaning"""
+
+    result = nutrition_connection.execute("""
+        SELECT product_name
+        FROM staging.nutrition
+        WHERE product_code = '123'
+    """).fetchone()
+
+    assert result is not None
+    assert result[0] == "Oat flakes"
+
+def test_staging_negative_calories(nutrition_connection):
+    """Verify negative calories are excluded"""
+
+    result = nutrition_connection.execute("""
+        SELECT COUNT(*)
+        FROM staging.nutrition
+        WHERE energy_kcal_100g < 0
+    """).fetchone()[0]
+
+    assert result == 0
+

@@ -6,7 +6,7 @@ from config.settings import PROJECT_ROOT
 def fitness_connection(tmp_path):
     """Create a temporary DuckDB database with Fitness table."""
 
-    db_path = tmp_path / "test_fitness.duckdb"
+    db_path = tmp_path / "test.duckdb"
 
     with duckdb.connect(str(db_path)) as con:
 
@@ -14,10 +14,10 @@ def fitness_connection(tmp_path):
             CREATE SCHEMA IF NOT EXISTS raw;
 
             CREATE TABLE raw.fitness_activities (
-                major_heading VARCHAR,
-                activity_code VARCHAR,                
-                met_value DOUBLE,
-                activity_description VARCHAR
+                "Major Heading" VARCHAR,
+                "Activity Code" VARCHAR,                
+                "MET Value" DOUBLE,
+                "Activity Description" VARCHAR
             );
 
             INSERT INTO raw.fitness_activities VALUES
@@ -26,7 +26,7 @@ def fitness_connection(tmp_path):
                 ('Bicycling', '99999', -2.0, 'Invalid activity');
         """)
 
-        sql_path = PROJECT_ROOT / "sql" / "02_staging_fitness.sql"
+        sql_path = PROJECT_ROOT / "sql/02_staging_fitness.sql"
         sql = sql_path.read_text(encoding="utf-8")
 
         con.execute(sql)
@@ -85,11 +85,12 @@ def test_fitness_empty_activity_description(fitness_connection):
 
     fitness_connection.execute("""
         INSERT INTO raw.fitness_activities (
-            activity_code,
-            activity_description,
-            met_value
+            "Major Heading",
+            "Activity Code",
+            "Activity Description",
+            "MET Value"
         )
-        VALUES ('99999', '', 2.5);
+        VALUES ('Bicycling','99999', '', 2.5);
     """)
 
 

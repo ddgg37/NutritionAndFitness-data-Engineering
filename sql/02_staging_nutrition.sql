@@ -1,6 +1,9 @@
 CREATE SCHEMA IF NOT EXISTS staging;
 
---nutrition
+-- ==========================================
+-- SILVER: Nutrition 
+-- ==========================================
+
 CREATE OR REPLACE TABLE staging.nutrition AS
 SELECT
     TRIM(product_code) AS product_code,

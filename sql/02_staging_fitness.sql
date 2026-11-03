@@ -1,19 +1,22 @@
 CREATE SCHEMA IF NOT EXISTS staging;
 
---- fitness
+-- ==========================================
+-- SILVER: Fitness 
+-- ==========================================
+
 CREATE OR REPLACE TABLE staging.fitness_activities AS
 SELECT
-    TRIM(major_heading) AS major_heading,
-    TRIM(CAST(activity_code AS VARCHAR)) AS activity_code,
-    TRY_CAST(met_value AS DOUBLE) AS met_value,
-    TRIM(activity_description) AS activity_description
+    TRIM(CAST("Major Heading" AS VARCHAR)) AS major_heading,
+    TRIM(CAST("Activity Code" AS VARCHAR)) AS activity_code,
+    TRY_CAST("MET Value" AS DOUBLE) AS met_value,
+    TRIM("Activity Description") AS activity_description
 FROM raw.fitness_activities
-WHERE major_heading IS NOT NULL
-  AND TRIM(major_heading) <> ''
+WHERE "Major Heading" IS NOT NULL
+  AND TRIM("Major Heading") <> ''
   AND REGEXP_FULL_MATCH(
-      TRIM(CAST(activity_code AS VARCHAR)),
+      TRIM(CAST("Activity Code" AS VARCHAR)),
       '[0-9]{5}'
   )
-  AND TRY_CAST(met_value AS DOUBLE) > 0
-  AND activity_description IS NOT NULL
-  AND TRIM(activity_description) <> '';
+  AND TRY_CAST("MET Value" AS DOUBLE) > 0
+  AND "Activity Description" IS NOT NULL
+  AND TRIM("Activity Description") <> '';

@@ -43,7 +43,7 @@ def nutrition_connection(tmp_path):
         """)
 
         # Execute your actual staging SQL
-        sql_path = PROJECT_ROOT / "sql" / "02_staging_nutrition.sql"
+        sql_path = PROJECT_ROOT / "sql/02_staging_nutrition.sql"
         sql = sql_path.read_text(encoding="utf-8")
 
         con.execute(sql)

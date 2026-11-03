@@ -14,7 +14,7 @@ def raw_db_connection(tmp_path):
 
     print(f"Test database: {db_path}")
 
-    sql_path = PROJECT_ROOT / "sql" / "01_raw.sql"
+    sql_path = PROJECT_ROOT / "sql/01_raw.sql"
     sql = sql_path.read_text(encoding="utf-8")
 
     sql = sql.replace(

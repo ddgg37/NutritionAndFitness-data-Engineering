@@ -1,5 +1,6 @@
 CREATE SCHEMA IF NOT EXISTS app;
 
+-- we have to generate a new id number, activity_log_id, automatically for each new record
 CREATE SEQUENCE IF NOT EXISTS app.activity_log_seq
 START 1;
 

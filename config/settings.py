@@ -1,8 +1,41 @@
 """Centralised config file for constants"""
 
 from pathlib import Path
+from dotenv import dotenv_values
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+def load_environment(env: str) -> dict:
+    """It will load the settngs fron dev/prod environments configuration."""
+
+    if env not in ("dev", "prod"):
+        raise ValueError("Environment must be 'dev' or 'prod'")
+
+    env_file = PROJECT_ROOT / f".env.{env}"
+
+    if not env_file.is_file():
+        raise FileNotFoundError(
+            f"Environment file not found: {env_file}"
+        )
+
+    config = dotenv_values(env_file)
+
+    for key in ("API_URL", "API_USER_AGENT"):
+        if not config.get(key):
+            raise ValueError(f"Missing {key} in {env_file.name}")
+
+    if env == "dev":
+        for key in ("API_USERNAME", "API_PASSWORD"):
+            if not config.get(key):
+                raise ValueError(f"Missing {key} in {env_file.name}")
+
+    return {
+        "api_url": config["API_URL"],
+        "api_user_agent": config["API_USER_AGENT"],
+        "api_username": config.get("API_USERNAME"),
+        "api_password": config.get("API_PASSWORD"),
+        "ofoods_json_path": config.get("OFOODS_JSON_PATH")
+    }
 
 """Json related constants"""
 FITNESS_JSON_PATH_RAW = PROJECT_ROOT / "data/raw/fitness"
@@ -40,7 +73,11 @@ MAJOR_HEADINGS = {
 
 """Nutrition constants"""
 
-API_URL_MART = "https://world.openfoodfacts.org/api/v2/search"
+PAGE_SIZE_PRODUCTION = 100
+MAX_PAGES_PRODUCTION = 3
+
+
+"""Test constants"""
 
 API_URL_TEST = "https://world.openfoodfacts.net/api/v2/search"
 TABLE_NAME_TEST = "food_products"

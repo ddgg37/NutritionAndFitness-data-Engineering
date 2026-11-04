@@ -1,6 +1,9 @@
 #Visual Studio Code settings
 .vscode/
 
+#environment
+.env.*
+
 #Data folder with duckdb files 
 data/
 tests/data/

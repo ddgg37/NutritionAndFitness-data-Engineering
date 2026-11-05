@@ -4,7 +4,7 @@ import argparse
 
 from pathlib import Path
 from config.LoggingConfig import LoggingConfig
-from config.settings import load_environment,PROJECT_ROOT,SQL_FILES
+from config.settings import load_environment,PROJECT_ROOT,SQL_FILES,DB_PATH
 
 LoggingConfig.setupLogging(logging.INFO)
 logger = logging.getLogger(__name__)
@@ -20,7 +20,7 @@ def build_database(env: str) -> Path:
     config = load_environment(env)
 
     # Each environment has its own DuckDB database.
-    db_path = PROJECT_ROOT / f"nutrition_fitness_{env}.duckdb"
+    full_db_path = DB_PATH / f"nutrition_fitness_{env}.duckdb"
 
     # Separate nutrition JSON files by environment.
     foods_raw_glob = (
@@ -39,9 +39,9 @@ def build_database(env: str) -> Path:
     }
 
     logger.info("Environment: %s", env)
-    logger.info("Database: %s", db_path)
+    logger.info("Database: %s", full_db_path)
 
-    with duckdb.connect(str(db_path)) as conn:
+    with duckdb.connect(str(full_db_path)) as conn:
         conn.execute("BEGIN TRANSACTION")
 
         try:
@@ -63,7 +63,7 @@ def build_database(env: str) -> Path:
             logger.exception("Database build failed")
             raise
 
-    return db_path
+    return full_db_path
 
 
 def main():

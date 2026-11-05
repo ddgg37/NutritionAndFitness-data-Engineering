@@ -12,9 +12,9 @@ logger = logging.getLogger(__name__)
 
 def run_pipeline(
     env: str,
-    category: str = "breakfast-cereals",
-    page_size: int = 100, #load_environment["page_size"],
-    max_pages: int = 3 #load_environment["max_pages"]
+    category: str | None = None,
+    page_size: int | None = None,
+    max_pages: int | None = None
 ) -> None:
     """This is the main coordinator of your ETL process. 
     Its purpose is to automate the complete workflow, from 
@@ -22,6 +22,17 @@ def run_pipeline(
     DuckDB database."""
 
     logger.info("Starting pipeline: %s", env)
+
+    config = load_environment(env)
+
+    if category is None:
+        category = config["category"]
+
+    if page_size is None:
+        page_size = int(config["page_size"])
+
+    if max_pages is None:
+        max_pages = int(config["max_pages"])
 
     # Step 1: Retrieve API data and save JSON
     json_path = run_nutrition_ingestion(

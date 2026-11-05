@@ -28,10 +28,10 @@ def fetch_products(
         category = config["category"]
 
     if page_size is None:
-        page_size = config["page_size"]
+        page_size = int(config["page_size"])
 
     if max_pages is None:
-        max_pages = config["max_pages"]
+        max_pages = int(config["max_pages"])
 
 
     if page_size < 1 or max_pages < 1:

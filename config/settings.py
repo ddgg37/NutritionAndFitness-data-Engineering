@@ -49,6 +49,7 @@ SQL_FILES = [
     "04_activity_log.sql"
 ]
 
+DB_PATH = PROJECT_ROOT / "data/database"
 
 """Test constants"""
 FITNESS_JSON_PATH_TEST = PROJECT_ROOT / "tests/data/fitness"

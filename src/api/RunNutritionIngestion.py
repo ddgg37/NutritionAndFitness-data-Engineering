@@ -6,8 +6,7 @@ import requests
 
 from datetime import datetime, timezone
 from pathlib import Path
-from config.settings import PROJECT_ROOT
-from config.settings import load_environment
+from config.settings import PROJECT_ROOT,load_environment
 from config.LoggingConfig import LoggingConfig
 from src.api.ConnectOpenFoodFactsAPI import fetch_products
 from src.exceptions.ApiExceptions import ApiException
@@ -16,6 +15,42 @@ from src.exceptions.ApiExceptions import ApiException
 
 LoggingConfig.setupLogging(logging.INFO)
 logger = logging.getLogger(__name__)
+
+def run_nutrition_ingestion(
+    env: str,
+    category: str | None = None,
+    page_size: int | None = None,
+    max_pages: int | None = None
+) -> Path | None:
+
+    logger.info("Inside Run NutritionIngestion")
+
+    config = load_environment(env)
+
+    if category is None:
+        category = config["category"]
+
+    if page_size is None:
+        page_size = config["page_size"]
+
+    if max_pages is None:
+        max_pages = config["max_pages"]
+
+    products = fetch_products(
+        env=env,
+        category=category,
+        page_size=page_size,
+        max_pages=max_pages
+    )
+
+    if not products:
+        return None
+
+    return save_products_to_json(
+        products=products,
+        env=env,
+        category=category
+    )
 
 def save_products_to_json(
     products: list[dict],
@@ -54,7 +89,6 @@ def main():
     logger.info("Accessing main")
 
     parser = argparse.ArgumentParser()
-
 
     parser.add_argument(
         "--env",
@@ -105,8 +139,6 @@ def main():
     except requests.exceptions.RequestException as exc:
         ApiException.handleApiException(exc, "Open Food Facts API")
         return None    
-    
-
 
     if not products:
         logger.warning("No products returned. No JSON file created.")
@@ -118,9 +150,7 @@ def main():
         category=args.category
     )
 
-
     logger.info(f"Files path {output_path}")
-
 
 if __name__ == "__main__":
     main()

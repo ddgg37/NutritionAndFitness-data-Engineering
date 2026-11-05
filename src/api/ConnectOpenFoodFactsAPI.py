@@ -9,19 +9,30 @@ logger = logging.getLogger(__name__)
 
 def fetch_products(
     env: str,
-    category: str,
-    page_size: int = 100,
-    max_pages: int = 3,
+    category: str | None = None,
+    page_size: int | None = None,
+    max_pages: int | None = None,
     fields: list[str] | None = None
 ) -> list[dict]:
     """
     Retrieve products from Open Food Facts.
-
     Supports development and production environments.
     Returns a list of product dictionaries.
     """
 
     logger.info("Starting API")
+
+    config = load_environment(env)
+
+    if category is None:
+        category = config["category"]
+
+    if page_size is None:
+        page_size = config["page_size"]
+
+    if max_pages is None:
+        max_pages = config["max_pages"]
+
 
     if page_size < 1 or max_pages < 1:
         raise ValueError("page_size and max_pages must be positive")
@@ -77,20 +88,43 @@ def fetch_products(
                 timeout=30
             )
 
-            response.raise_for_status()
+            logger.info(f"API response: {response.status_code}")
 
+            #Checking the https status 
+            res = response.raise_for_status()
+            
             data = response.json()
-            products = data.get("products", [])
+            page_products = data.get("products", [])
 
-            all_products.extend(products)
+            # Transform the API response
+            for product in page_products:
+
+                nutriments = product.get("nutriments") or {}
+
+                all_products.append({
+                    "product_code": product.get("code"),
+                    "product_name": product.get("product_name"),
+                    "brands": product.get("brands"),
+                    "categories": product.get("categories"),
+                    "quantity": product.get("quantity"),
+                    "serving_size": product.get("serving_size"),
+                    "countries": product.get("countries"),
+                    "energy_kcal_100g": nutriments.get("energy-kcal_100g"),
+                    "proteins_100g": nutriments.get("proteins_100g"),
+                    "carbohydrates_100g": nutriments.get("carbohydrates_100g"),
+                    "fat_100g": nutriments.get("fat_100g"),
+                })
+
+
+
 
             logger.info(
                 "Retrieved %s products from page %s",
-                len(products), page
+                len(page_products), page
             )
 
             # Stop if the API returns no more products
-            if not products:
+            if not page_products:
                 break
 
             # Respect production search rate limits

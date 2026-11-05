@@ -34,17 +34,47 @@ def load_environment(env: str) -> dict:
         "api_user_agent": config["API_USER_AGENT"],
         "api_username": config.get("API_USERNAME"),
         "api_password": config.get("API_PASSWORD"),
-        "ofoods_json_path": config.get("OFOODS_JSON_PATH")
+        "ofoods_json_path": config.get("OFOODS_JSON_PATH"),
+        "compendium_json_path": config.get("COMPENDIUM_JSON_PATH"),
+        "category": config.get("CATEGORY"),
+        "max_pages": config.get("MAX_PAGES"),
+        "page_size": config.get("PAGE_SIZE")
     }
 
-"""Json related constants"""
-FITNESS_JSON_PATH_RAW = PROJECT_ROOT / "data/raw/fitness"
-OFOODS_JSON_PATH_TEST = PROJECT_ROOT / "test/data/nutrition"
+SQL_FILES = [
+    "01_raw.sql",
+    "02_staging_nutrition.sql",
+    "02_staging_fitness.sql",
+    "03_marts.sql",
+    "04_activity_log.sql"
+]
 
-"""Fitness constants"""
 
-FITNESS_PDF_PATH = PROJECT_ROOT / "data/raw/1_2024-adult-compendium_1_2024.pdf"
+"""Test constants"""
+FITNESS_JSON_PATH_TEST = PROJECT_ROOT / "tests/data/fitness"
+OFOODS_JSON_PATH_TEST = PROJECT_ROOT / "tests/data/nutrition"
+FITNESS_PDF_PATH_TEST = PROJECT_ROOT / "data/raw/1_2024-adult-compendium_1_2024.pdf"
 
+"""Test constants"""
+
+API_URL_TEST = "https://world.openfoodfacts.net/api/v2/search"
+CATEGORY_TEST = "breakfast-cereals"
+MAX_PAGES_TEST = 3
+PAGE_SIZE_TEST = 100
+
+FIELDS_TEST = [
+    "code",
+    "product_name",
+    "brands",
+    "categories",
+    "quantity",
+    "serving_size",
+    "countries",
+    "nutriments"
+]
+
+#category_code = activity_code[:2]
+#major_heading = MAJOR_HEADINGS.get(category_code)
 MAJOR_HEADINGS = {
     "01": "Bicycling",
     "02": "Conditioning exercises",
@@ -67,31 +97,5 @@ MAJOR_HEADINGS = {
     "19": "Winter activities",
     "20": "Religious activities",
     "21": "Volunteer activities",
-    "22": "Video games",
+    "22": "Video games"
 }
-
-
-"""Nutrition constants"""
-
-PAGE_SIZE_PRODUCTION = 100
-MAX_PAGES_PRODUCTION = 3
-
-
-"""Test constants"""
-
-API_URL_TEST = "https://world.openfoodfacts.net/api/v2/search"
-TABLE_NAME_TEST = "food_products"
-CATEGORY_TEST = "breakfast-cereals"
-MAX_PAGES_TEST = 3
-PAGE_SIZE_TEST = 100
-
-FIELDS_TEST = [
-    "code",
-    "product_name",
-    "brands",
-    "categories",
-    "quantity",
-    "serving_size",
-    "countries",
-    "nutriments",
-]

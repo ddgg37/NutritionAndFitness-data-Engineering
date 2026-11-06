@@ -2,7 +2,6 @@ import duckdb
 import pytest
 
 from config.settings import PROJECT_ROOT
-from src.ActivityLogger import add_activity
 
 
 @pytest.fixture

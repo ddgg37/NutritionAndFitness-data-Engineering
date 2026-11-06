@@ -28,15 +28,15 @@ env = st.sidebar.selectbox(
     ["dev", "prod"]
 )
 
-DB_PATH = DB_PATH / "nutrition_fitness_dev.duckdb"
+DUCKDB_DB_PATH = DB_PATH / f"nutrition_fitness_{env}.duckdb"
 
-if not DB_PATH.is_file():
-    st.error(f"Database not found: {DB_PATH}")
+if not DUCKDB_DB_PATH.is_file():
+    st.error(f"Database not found: {DUCKDB_DB_PATH}")
     st.stop()
 
 # Load Compendium activities
 try:
-    activities = get_activities(DB_PATH)
+    activities = get_activities(DUCKDB_DB_PATH)
 except duckdb.Error as exc:
     st.error(f"Could not load activities: {exc}")
     st.stop()
@@ -117,11 +117,12 @@ st.caption(f"Activity MET value: {met_value:g}")
 if st.button("Save activity", type="primary"):
     try:
         activity_id = save_activity(
-            DB_PATH=DB_PATH,
-            activity_date=selected_date,
+            db_path=DUCKDB_DB_PATH,
             activity_code=selected_code,
+            activity_date=selected_date,
             duration_minutes=duration_minutes,
-            weight_kg=weight_kg
+            weight_kg=weight_kg,
+            calories_burned=calories,
         )
         st.success(f"Activity saved successfully (ID: {activity_id})")
 
@@ -134,7 +135,7 @@ st.subheader("Activities recorded for selected date")
 
 try:
     activity_log = get_activity_log(
-        DB_PATH,
+        DUCKDB_DB_PATH,
         selected_date
     )
 

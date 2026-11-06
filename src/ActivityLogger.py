@@ -41,7 +41,8 @@ def save_activity(
     activity_date: date,
     activity_code: str,
     duration_minutes: int,
-    weight_kg: float
+    weight_kg: float,
+    calories_burned: float
 ) -> int:
     """Insert an activity into the persistent activity log."""
 
@@ -53,19 +54,21 @@ def save_activity(
 
     with duckdb.connect(str(db_path)) as conn:
         result = conn.execute("""
-            INSERT INTO app.activity_log (
-                activity_date,
+            INSERT INTO app.activity_log (                
                 activity_code,
+                activity_date,
                 duration_minutes,
-                weight_kg
+                weight_kg,
+                calories_burned
             )
-            VALUES (?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?)
             RETURNING activity_log_id
         """, [
-            activity_date,
             activity_code,
+            activity_date,
             duration_minutes,
-            weight_kg
+            weight_kg,
+            calories_burned
         ]).fetchone()
 
         return result[0]

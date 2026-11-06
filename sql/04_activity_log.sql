@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS app.activity_log (
 
     activity_date DATE NOT NULL,
 
-    activity_description VARCHAR NOT NULL,
+    --activity_description VARCHAR NOT NULL,
 
     duration_minutes INTEGER NOT NULL
         CHECK (duration_minutes > 0),

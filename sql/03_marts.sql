@@ -31,6 +31,7 @@ FROM staging.nutrition;
 
 CREATE OR REPLACE TABLE marts.fitness_activities AS
 SELECT
+    activity_code,
     major_heading,
     activity_description,
     ROUND(met_value, 2) AS met_value,

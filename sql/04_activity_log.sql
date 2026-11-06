@@ -8,6 +8,8 @@ CREATE TABLE IF NOT EXISTS app.activity_log (
     activity_log_id BIGINT PRIMARY KEY
         DEFAULT nextval('app.activity_log_seq'),
 
+    activity_code VARCHAR NOT NULL,
+
     activity_date DATE NOT NULL,
 
     activity_description VARCHAR NOT NULL,

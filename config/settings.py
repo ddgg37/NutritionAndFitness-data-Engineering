@@ -52,6 +52,7 @@ SQL_FILES = [
 DB_PATH = PROJECT_ROOT / "data/database"
 
 """Test constants"""
+DB_PATH_TEST = PROJECT_ROOT / "data/database/nutrition_fitness_dev.duckdb"
 FITNESS_JSON_PATH_TEST = PROJECT_ROOT / "tests/data/fitness"
 OFOODS_JSON_PATH_TEST = PROJECT_ROOT / "tests/data/nutrition"
 FITNESS_PDF_PATH_TEST = PROJECT_ROOT / "data/raw/1_2024-adult-compendium_1_2024.pdf"

@@ -1,13 +1,13 @@
 import duckdb
 import pytest
 
-from config.settings import DB_PATH
+from config.settings import DB_PATH_TEST
 
 @pytest.fixture
 def duckdb_connection():
 
     con = duckdb.connect(
-        DB_PATH / "nutrition_fitness_dev.duckdb",
+        DB_PATH_TEST,
         read_only=True
     )
     

@@ -3,52 +3,52 @@ import pytest
 from config.settings import PROJECT_ROOT
 
 @pytest.fixture
-def nutrition_connection(tmp_path):
+def nutrition_connection():
     """Create a temporary DuckDB database with Nutrition table."""
 
-    db_path = tmp_path / "test.duckdb"
+    with duckdb.connect(":memory:") as con:
+        try:
+            # Create a raw table with sample data
+            con.execute("""
+                CREATE SCHEMA IF NOT EXISTS raw;
 
-    with duckdb.connect(str(db_path)) as con:
-
-        # Create a raw table with sample data
-        con.execute("""
-            CREATE SCHEMA IF NOT EXISTS raw;
-
-            CREATE TABLE raw.nutrition (
-                product_code VARCHAR,
-                product_name VARCHAR,
-                brands VARCHAR,
-                categories VARCHAR,
-                quantity VARCHAR,
-                serving_size VARCHAR,
-                countries VARCHAR,
-                energy_kcal_100g DOUBLE,
-                proteins_100g DOUBLE,
-                carbohydrates_100g DOUBLE,
-                fat_100g DOUBLE
-            );
+                CREATE TABLE raw.nutrition (
+                    product_code VARCHAR,
+                    product_name VARCHAR,
+                    brands VARCHAR,
+                    categories VARCHAR,
+                    quantity VARCHAR,
+                    serving_size VARCHAR,
+                    countries VARCHAR,
+                    energy_kcal_100g DOUBLE,
+                    proteins_100g DOUBLE,
+                    carbohydrates_100g DOUBLE,
+                    fat_100g DOUBLE
+                );
 
 
-            INSERT INTO raw.nutrition VALUES
-            (
-                '123', ' Oat flakes ', 'Brand A',
-                'Breakfast cereals', '500g', '50g', 'UK',
-                380, 13, 67, 7
-            ),
-            (
-                '456', 'Banana', 'Brand B',
-                'Fruits', '100g', '100g', 'UK',
-                89, 1.1, 23, 0.3
-            );
-        """)
+                INSERT INTO raw.nutrition VALUES
+                (
+                    '123', ' Oat flakes ', 'Brand A',
+                    'Breakfast cereals', '500g', '50g', 'UK',
+                    380, 13, 67, 7
+                ),
+                (
+                    '456', 'Banana', 'Brand B',
+                    'Fruits', '100g', '100g', 'UK',
+                    89, 1.1, 23, 0.3
+                );
+            """)
 
-        # Execute your actual staging SQL
-        sql_path = PROJECT_ROOT / "sql/02_staging_nutrition.sql"
-        sql = sql_path.read_text(encoding="utf-8")
+            # Execute your actual staging SQL
+            sql_path = PROJECT_ROOT / "sql/02_staging_nutrition.sql"
+            sql = sql_path.read_text(encoding="utf-8")
 
-        con.execute(sql)
+            con.execute(sql)
 
-        yield con
+            yield con
+        finally:
+            con.close()     
 
 def test_nutrition_table_structure(nutrition_connection):
     """To check table structure"""

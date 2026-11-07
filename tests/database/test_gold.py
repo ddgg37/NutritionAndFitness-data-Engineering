@@ -4,11 +4,10 @@ import pytest
 from config.settings import PROJECT_ROOT
 
 @pytest.fixture
-def gold_db_connection(tmp_path):
+def gold_db_connection():
     """Create a temporary DuckDB database with Gold tables."""
 
-    db_path = tmp_path / "test.duckdb"
-    con = duckdb.connect(str(db_path))
+    con = duckdb.connect(":memory:")
 
     try:
         # 1. Load Bronze

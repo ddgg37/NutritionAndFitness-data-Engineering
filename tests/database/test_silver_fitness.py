@@ -3,35 +3,36 @@ import pytest
 from config.settings import PROJECT_ROOT
 
 @pytest.fixture
-def fitness_connection(tmp_path):
+def fitness_connection():
     """Create a temporary DuckDB database with Fitness table."""
 
-    db_path = tmp_path / "test.duckdb"
+    with duckdb.connect(":memory:") as con:
+        try:
+            con.execute("""
+                CREATE SCHEMA IF NOT EXISTS raw;
 
-    with duckdb.connect(str(db_path)) as con:
+                CREATE TABLE raw.fitness_activities (
+                    "Major Heading" VARCHAR,
+                    "Activity Code" VARCHAR,                
+                    "MET Value" DOUBLE,
+                    "Activity Description" VARCHAR
+                );
 
-        con.execute("""
-            CREATE SCHEMA IF NOT EXISTS raw;
+                INSERT INTO raw.fitness_activities VALUES
+                    ('Bicycling', '13030', 1.5, ' Eating, sitting '),
+                    ('Bicycling', '15010', 4.3, 'Archery'),
+                    ('Bicycling', '99999', -2.0, 'Invalid activity');
+            """)
 
-            CREATE TABLE raw.fitness_activities (
-                "Major Heading" VARCHAR,
-                "Activity Code" VARCHAR,                
-                "MET Value" DOUBLE,
-                "Activity Description" VARCHAR
-            );
+            sql_path = PROJECT_ROOT / "sql/02_staging_fitness.sql"
+            sql = sql_path.read_text(encoding="utf-8")
 
-            INSERT INTO raw.fitness_activities VALUES
-                ('Bicycling', '13030', 1.5, ' Eating, sitting '),
-                ('Bicycling', '15010', 4.3, 'Archery'),
-                ('Bicycling', '99999', -2.0, 'Invalid activity');
-        """)
+        
+            con.execute(sql)
 
-        sql_path = PROJECT_ROOT / "sql/02_staging_fitness.sql"
-        sql = sql_path.read_text(encoding="utf-8")
-
-        con.execute(sql)
-
-        yield con
+            yield con
+        finally:
+            con.close()    
 
 def test_fitness_table_structure(fitness_connection):
     """To check table structure"""

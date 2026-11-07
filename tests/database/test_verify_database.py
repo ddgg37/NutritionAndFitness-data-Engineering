@@ -1,15 +1,11 @@
 import duckdb
 import pytest
 
-from config.settings import DB_PATH_TEST
-
 @pytest.fixture
 def duckdb_connection():
 
-    con = duckdb.connect(
-        DB_PATH_TEST,
-        read_only=True
-    )
+
+    con = duckdb.connect(":memory:")
     
     yield con
 

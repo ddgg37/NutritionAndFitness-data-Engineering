@@ -6,9 +6,8 @@ from config.settings import PROJECT_ROOT
 
 @pytest.fixture
 def activity_db_connection(tmp_path):
-    db_path = tmp_path / "test.duckdb"
 
-    con = duckdb.connect(str(db_path))
+    con = duckdb.connect(":memory:")
 
     try:
         sql = (PROJECT_ROOT / "sql/04_activity_log.sql").read_text(

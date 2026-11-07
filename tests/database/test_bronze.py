@@ -9,11 +9,7 @@ logger = logging.getLogger(__name__)
 @pytest.fixture
 def raw_db_connection(tmp_path):
     """Create a temporary DuckDB database with Bronze tables."""
-
-    db_path = tmp_path / "test.duckdb"
-
-    print(f"Test database: {db_path}")
-
+    
     sql_path = PROJECT_ROOT / "sql/01_raw.sql"
     sql = sql_path.read_text(encoding="utf-8")
 
@@ -26,11 +22,14 @@ def raw_db_connection(tmp_path):
         "__FITNESS_RAW_GLOB__",
         (PROJECT_ROOT / "tests/data/fitness/*.json").as_posix()
     )
+    
+    con = duckdb.connect(":memory:")
 
-    with duckdb.connect(str(db_path)) as con:
+    try:
         con.execute(sql)
-
         yield con
+    finally:
+        con.close()    
 
 def test_raw_tables_exist(raw_db_connection):
     """Check that both Bronze tables exist."""

@@ -4,6 +4,8 @@ from calendar import monthrange, month_name
 
 import duckdb
 import streamlit as st
+import pandas as pd
+import altair as alt
 
 from config.settings import DB_PATH
 from src.ActivityLogger import (
@@ -418,23 +420,97 @@ with col4:
 
 
 # --------------------------------------------------
-# Monthly calendar
+# Monthly calendar (left) and daily calories chart (right)
 # --------------------------------------------------
-
-st.markdown("#### Activity calendar")
-
-render_calendar(
-    year,
-    month,
-    month_summary
-)
 
 selected_date = st.session_state.selected_date
 
-st.info(
-    f"Selected date: "
-    f"{selected_date.strftime('%A %d %B %Y')}"
-)
+calendar_col, chart_col = st.columns([3, 2], gap="large")
+
+with calendar_col:
+    st.markdown("#### Activity calendar")
+    render_calendar(year, month, month_summary)
+
+with chart_col:
+    st.markdown("#### Monthly calories burned")
+
+    # The daily summary includes all calendar dates, including zero-activity days.
+    chart_data = pd.DataFrame([
+        {
+            "day": day.day,
+            "date": day.strftime("%d %B %Y"),
+            "calories": float(values["calories"]),
+            "activities": int(values["count"]),
+        }
+        for day, values in sorted(month_summary.items())
+    ])
+
+    chart = (
+        alt.Chart(chart_data)
+        .mark_bar(color="#16a34a", cornerRadiusTopLeft=3, cornerRadiusTopRight=3)
+        .encode(
+            x=alt.X("day:O", title="Day of month", axis=alt.Axis(labelAngle=0, labelOverlap=True)),
+            y=alt.Y("calories:Q", title="Calories burned (kcal)", scale=alt.Scale(domainMin=0)),
+            tooltip=[
+                alt.Tooltip("date:N", title="Date"),
+                alt.Tooltip("activities:Q", title="Activities"),
+                alt.Tooltip("calories:Q", title="Calories (kcal)", format=",.1f"),
+            ],
+        )
+        .properties(height=360)
+    )
+    st.altair_chart(chart, use_container_width=True)
+    st.caption(f"Daily calories for {month_name[month]} {year}. Days without activities are shown as zero.")
+
+    st.divider()
+    # Activity history for the selected day, below the chart.
+    st.subheader(
+        f"Activities for "
+        f"{selected_date.strftime('%d %B %Y')}"
+    )
+
+    try:
+        activity_log = get_activity_log(
+            DUCKDB_DB_PATH,
+            selected_date
+        )
+
+        if activity_log.empty:
+            st.info("No activities recorded for this date.")
+
+        else:
+            total_calories = activity_log[
+                "calories_burned"
+            ].sum()
+
+            total_minutes = activity_log[
+                "duration_minutes"
+            ].sum()
+
+            col1, col2 = st.columns(2)
+
+            with col1:
+                st.metric(
+                    "Daily duration",
+                    f"{total_minutes} min"
+                )
+
+            with col2:
+                st.metric(
+                    "Daily calories",
+                    f"{total_calories:.1f} kcal"
+                )
+
+            st.dataframe(
+                activity_log,
+                hide_index=True,
+                use_container_width=True
+            )
+
+    except duckdb.Error as exc:
+        st.error(f"Unable to retrieve activity log: {exc}")
+
+st.info(f"Selected date: {selected_date.strftime('%A %d %B %Y')}")
 
 
 # --------------------------------------------------
@@ -547,54 +623,3 @@ if st.button(
         st.error(f"Unable to save activity: {exc}")
 
 
-# --------------------------------------------------
-# Activity history for selected day
-# --------------------------------------------------
-
-st.divider()
-
-st.subheader(
-    f"Activities for "
-    f"{selected_date.strftime('%d %B %Y')}"
-)
-
-try:
-    activity_log = get_activity_log(
-        DUCKDB_DB_PATH,
-        selected_date
-    )
-
-    if activity_log.empty:
-        st.info("No activities recorded for this date.")
-
-    else:
-        total_calories = activity_log[
-            "calories_burned"
-        ].sum()
-
-        total_minutes = activity_log[
-            "duration_minutes"
-        ].sum()
-
-        col1, col2 = st.columns(2)
-
-        with col1:
-            st.metric(
-                "Daily duration",
-                f"{total_minutes} min"
-            )
-
-        with col2:
-            st.metric(
-                "Daily calories",
-                f"{total_calories:.1f} kcal"
-            )
-
-        st.dataframe(
-            activity_log,
-            hide_index=True,
-            use_container_width=True
-        )
-
-except duckdb.Error as exc:
-    st.error(f"Unable to retrieve activity log: {exc}")

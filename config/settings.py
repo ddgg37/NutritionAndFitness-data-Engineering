@@ -41,7 +41,9 @@ def load_environment(env: str) -> dict:
         "compendium_json_path": config.get("COMPENDIUM_JSON_PATH"),
         "category": config.get("CATEGORY"),
         "max_pages": config.get("MAX_PAGES"),
-        "page_size": config.get("PAGE_SIZE")
+        "page_size": config.get("PAGE_SIZE"),
+        "request_delay": config.get("REQUEST_DELAY"),
+        "max_retries": config.get("MAX_RETRIES")
     }
 
 SQL_FILES = [

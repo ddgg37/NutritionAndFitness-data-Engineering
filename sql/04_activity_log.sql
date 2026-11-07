@@ -4,6 +4,7 @@ CREATE SCHEMA IF NOT EXISTS app;
 CREATE SEQUENCE IF NOT EXISTS app.activity_log_seq
 START 1;
 
+-- We record all the information introduced by user
 CREATE TABLE IF NOT EXISTS app.activity_log (
     activity_log_id BIGINT PRIMARY KEY
         DEFAULT nextval('app.activity_log_seq'),
@@ -25,3 +26,24 @@ CREATE TABLE IF NOT EXISTS app.activity_log (
 
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+-- This is a summary information that will run when loading each day
+CREATE OR REPLACE VIEW app.daily_activity_summary AS
+SELECT
+    activity_date,
+    COUNT(*) AS total_activities,
+    SUM(duration_minutes) AS total_minutes,
+    ROUND(SUM(calories_burned), 1) AS total_calories
+FROM app.activity_log
+GROUP BY activity_date;
+
+-- This is a summary information that will run when loading each month
+CREATE OR REPLACE VIEW app.monthly_activity_summary AS
+SELECT
+    DATE_TRUNC('month', activity_date)::DATE AS activity_month,
+    COUNT(*) AS total_activities,
+    COUNT(DISTINCT activity_date) AS active_days,
+    SUM(duration_minutes) AS total_minutes,
+    ROUND(SUM(calories_burned), 1) AS total_calories
+FROM app.activity_log
+GROUP BY DATE_TRUNC('month', activity_date);

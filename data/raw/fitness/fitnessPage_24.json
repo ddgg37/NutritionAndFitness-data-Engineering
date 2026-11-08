@@ -1,0 +1,254 @@
+[
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18114",
+        "MET Value":15.5,
+        "Activity Description":"Rowing, single scull, ergometer, ergometer on slides, racing speed (32+ strokes\/min, >10 mph)"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18120",
+        "MET Value":3.0,
+        "Activity Description":"Sailing, boat and board sailing, windsurfing, ice sailing, general (Taylor Code 235)"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18130",
+        "MET Value":4.5,
+        "Activity Description":"Sailing, in competition, general"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18132",
+        "MET Value":9.3,
+        "Activity Description":"Sailing, in competition, high effort"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18140",
+        "MET Value":3.3,
+        "Activity Description":"Sailing, Sunfish\/Laser\/Hobby Cat, Keel boats, ocean sailing, yachting, leisure"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18142",
+        "MET Value":2.0,
+        "Activity Description":"Sailing, dingy"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18150",
+        "MET Value":6.0,
+        "Activity Description":"Skiing, water or wake boarding (Taylor Code 220)"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18160",
+        "MET Value":7.0,
+        "Activity Description":"Jet skiing, driving, in water"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18180",
+        "MET Value":15.8,
+        "Activity Description":"Skindiving, fast"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18190",
+        "MET Value":11.8,
+        "Activity Description":"Skindiving, moderate"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18200",
+        "MET Value":7.0,
+        "Activity Description":"Skindiving, scuba diving, general (Taylor Code 310)"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18202",
+        "MET Value":5.3,
+        "Activity Description":"Scuba diving, general, light effort"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18204",
+        "MET Value":5.8,
+        "Activity Description":"Scuba diving, general, moderate effort"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18206",
+        "MET Value":5.5,
+        "Activity Description":"Scuba diving, professional diver"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18208",
+        "MET Value":6.8,
+        "Activity Description":"Scuba diving, recreational diver"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18210",
+        "MET Value":5.0,
+        "Activity Description":"Snorkeling (Taylor Code 320)"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18220",
+        "MET Value":3.0,
+        "Activity Description":"Surfing, body or board, general"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18221",
+        "MET Value":6.8,
+        "Activity Description":"Surfboard, paddling"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18222",
+        "MET Value":5.0,
+        "Activity Description":"Surfing, body or board, competitive"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18224",
+        "MET Value":6.5,
+        "Activity Description":"Stand up paddle boarding, general"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18225",
+        "MET Value":2.8,
+        "Activity Description":"Stand up Paddleboard, standing, 10-19 strokes\/min"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18226",
+        "MET Value":3.8,
+        "Activity Description":"Stand up Paddleboard, standing, 20-29 strokes\/min"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18227",
+        "MET Value":5.0,
+        "Activity Description":"Stand up Paddleboard, standing, 30-39 strokes\/min"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18228",
+        "MET Value":9.8,
+        "Activity Description":"Stand up Paddleboard, standing, 40-49 strokes\/min"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18229",
+        "MET Value":11.0,
+        "Activity Description":"Stand up Paddleboard, standing, 50-69 strokes\/min"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18230",
+        "MET Value":9.8,
+        "Activity Description":"Swimming laps, freestyle, fast, vigorous effort"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18240",
+        "MET Value":5.8,
+        "Activity Description":"Swimming laps, freestyle, slow, recreational"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18250",
+        "MET Value":9.5,
+        "Activity Description":"Swimming, backstroke, training or competition"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18255",
+        "MET Value":4.8,
+        "Activity Description":"Swimming, backstroke, recreational"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18260",
+        "MET Value":10.3,
+        "Activity Description":"Swimming, breaststroke, general, training or competition"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18265",
+        "MET Value":5.3,
+        "Activity Description":"Swimming breaststroke, recreational"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18270",
+        "MET Value":13.8,
+        "Activity Description":"Swimming, butterfly, general"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18280",
+        "MET Value":10.5,
+        "Activity Description":"Swimming, crawl, fast speed, ~75 yards\/minute, vigorous effort"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18285",
+        "MET Value":10.5,
+        "Activity Description":"Swimming, open water, 5k"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18290",
+        "MET Value":8.0,
+        "Activity Description":"Swimming, crawl, medium speed, ~50 yards\/minute, vigorous effort"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18292",
+        "MET Value":5.8,
+        "Activity Description":"Swimming, crawl, slow speed, 30-45 yards\/minute, moderate effort"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18294",
+        "MET Value":14.5,
+        "Activity Description":"Swimming, crawl, elite swimmers, competition, >90 yards\/minute"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18300",
+        "MET Value":6.0,
+        "Activity Description":"Swimming, lake, ocean, river (Taylor Codes 280, 295)"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18310",
+        "MET Value":6.0,
+        "Activity Description":"Swimming, leisurely, not lap swimming, general"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18320",
+        "MET Value":7.0,
+        "Activity Description":"Swimming, sidestroke, general"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18330",
+        "MET Value":8.0,
+        "Activity Description":"Swimming, synchronized"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18340",
+        "MET Value":9.8,
+        "Activity Description":"Swimming, treading water, fast, vigorous effort"
+    }
+]

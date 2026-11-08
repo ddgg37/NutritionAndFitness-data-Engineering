@@ -1,0 +1,254 @@
+[
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12145",
+        "MET Value":10.5,
+        "Activity Description":"Running, self-selected pace"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12150",
+        "MET Value":8.0,
+        "Activity Description":"Running (Taylor Code 200)"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12170",
+        "MET Value":15.0,
+        "Activity Description":"Running, stairs, up"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12180",
+        "MET Value":10.0,
+        "Activity Description":"Running, on a track, team practice"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12184",
+        "MET Value":18.0,
+        "Activity Description":"Running, on track, 500-1500m, competitive"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12186",
+        "MET Value":19.3,
+        "Activity Description":"Running, on track, 2000-3000m, competitive"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12190",
+        "MET Value":8.0,
+        "Activity Description":"Running, training, pushing a wheelchair or baby carrier"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12200",
+        "MET Value":13.3,
+        "Activity Description":"Running, marathon"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12255",
+        "MET Value":10.3,
+        "Activity Description":"Running uphill, 4.5mph, 5% incline"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12260",
+        "MET Value":13.3,
+        "Activity Description":"Running uphill, 6.0 mph, 5% incline"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12265",
+        "MET Value":15.5,
+        "Activity Description":"Running uphill, 7.0 mph, 5% incline"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12325",
+        "MET Value":17.5,
+        "Activity Description":"Running uphill, 5.0 to 5.9 mph, 15% incline"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12335",
+        "MET Value":8.8,
+        "Activity Description":"Running uphill, 0.6 to 0.79 mph, 30% incline"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12337",
+        "MET Value":10.3,
+        "Activity Description":"Running uphill, 0.8 to 0.99 mph, 30% incline"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12339",
+        "MET Value":11.8,
+        "Activity Description":"Running uphill, 1.0 to 1.19 mph, 30% incline"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12341",
+        "MET Value":13.5,
+        "Activity Description":"Running uphill, 1.2 to 1.39 mph, 30-40% incline"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12343",
+        "MET Value":14.8,
+        "Activity Description":"Running uphill, 1.4 to 1.59 mph, 30% incline"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12345",
+        "MET Value":16.3,
+        "Activity Description":"Running uphill, >1.6mph, 10-30% incline"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12350",
+        "MET Value":16.0,
+        "Activity Description":"Running, hilly terrain, ±100m change in elevation"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12352",
+        "MET Value":5.8,
+        "Activity Description":"Running downhill, 5.0 to 5.9 mph, -10% to -15%"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12353",
+        "MET Value":7.5,
+        "Activity Description":"Running downhill, 6.0 to 6.9 mph, -10% to -15%"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12355",
+        "MET Value":9.0,
+        "Activity Description":"Running downhill, 7.0 to 8.9 mph, -10% to -15%"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12358",
+        "MET Value":9.3,
+        "Activity Description":"Running downhill, 6.0 to 7.9 mph, -3% to -9%"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12361",
+        "MET Value":13.8,
+        "Activity Description":"Running downhill, 8.0 to 10.5 mph, -3% to -9%"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12405",
+        "MET Value":5.3,
+        "Activity Description":"Running\/jogging, curved treadmill, 3.0 to 3.9 mph"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12408",
+        "MET Value":6.5,
+        "Activity Description":"Running\/jogging, curved treadmill, 4.0 to 4.9 mph"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12410",
+        "MET Value":11.0,
+        "Activity Description":"Running curved treadmill, 5.0 to 5.9 mph"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12412",
+        "MET Value":12.0,
+        "Activity Description":"Running curved treadmill, 7.0 to 7.9 mph"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12414",
+        "MET Value":14.0,
+        "Activity Description":"Running curved treadmill, 8.0 to 8.9 mph"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12416",
+        "MET Value":16.8,
+        "Activity Description":"Running curved treadmill, 9.0 to 9.9 mph"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12508",
+        "MET Value":8.5,
+        "Activity Description":"Running, 5.0 - 5.9 mph, 1.0 to 3.0 kg backpack"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12510",
+        "MET Value":9.5,
+        "Activity Description":"Running, 6.0 - 6.9 mph, 1.0 to 3.0 kg backpack"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12512",
+        "MET Value":9.8,
+        "Activity Description":"Running, 7.0 - 7.9 mph, 1.0 to 3.0 kg backpack"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12514",
+        "MET Value":12.0,
+        "Activity Description":"Running, 8.0 - 8.9 mph, 1.0 to 3.0 kg backpack"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12555",
+        "MET Value":7.8,
+        "Activity Description":"Running, barefoot, 3.5-5.9 mph"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12560",
+        "MET Value":12.0,
+        "Activity Description":"Running, barefoot, 6.0-7.9 mph"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12565",
+        "MET Value":13.5,
+        "Activity Description":"Running, barefoot, 8.0-8.9 mph"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12585",
+        "MET Value":8.0,
+        "Activity Description":"Running, jogging stroller, indoors, 5 mph"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12588",
+        "MET Value":9.0,
+        "Activity Description":"Running, jogging stroller, indoors, 6 mph"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12593",
+        "MET Value":10.0,
+        "Activity Description":"Running, jogging stroller, outdoors, 5 mph"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12595",
+        "MET Value":11.5,
+        "Activity Description":"Running, jogging stroller, outdoors, 6 mph"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12600",
+        "MET Value":11.5,
+        "Activity Description":"Skipping, 5.5-6.0 mph"
+    }
+]

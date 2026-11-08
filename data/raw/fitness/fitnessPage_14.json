@@ -1,0 +1,206 @@
+[
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11530",
+        "MET Value":2.0,
+        "Activity Description":"Shoe repair, general"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11540",
+        "MET Value":7.3,
+        "Activity Description":"Shoveling, digging ditches"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11550",
+        "MET Value":8.8,
+        "Activity Description":"Shoveling, more than 16 lbs\/minute, deep digging, vigorous effort"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11560",
+        "MET Value":5.0,
+        "Activity Description":"Shoveling, less than 10 lbs\/minute, moderate effort"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11570",
+        "MET Value":6.5,
+        "Activity Description":"Shoveling, 10 to 15 lbs\/minute, vigorous effort"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11580",
+        "MET Value":1.5,
+        "Activity Description":"Sitting tasks, light effort (e.g., office work, chemistry lab work, light assembly repair, watch repair, reading, desk work)"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11582",
+        "MET Value":1.3,
+        "Activity Description":"Sitting, computer work"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11583",
+        "MET Value":1.3,
+        "Activity Description":"Standing workstation, typing, computer work"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11585",
+        "MET Value":1.3,
+        "Activity Description":"Sitting meetings, light effort, general, and\/or with talking involved (e.g., eating at a business meeting)"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11590",
+        "MET Value":2.5,
+        "Activity Description":"Sitting tasks, moderate effort (e.g. pushing heavy levers, riding mower\/forklift, crane operation)"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11593",
+        "MET Value":2.8,
+        "Activity Description":"Sitting, teaching stretching or yoga, or light effort exercise classes Standing tasks, light effort (e.g., bartending, store clerk, assembling, filing, duplicating, librarian, putting up a Christmas tree, Occupation 11600 1.8 standing and talking at work, changing clothes when teaching physical education) Standing, light\/moderate effort (e.g., assemble\/repair heavy parts, welding, stocking parts, auto repair, packing boxes, nursing Occupation 11610 3.3 patient care, laundry)"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11615",
+        "MET Value":4.5,
+        "Activity Description":"Standing, moderate effort, lifting items continuously, 10 – 20 lbs, with limited walking or resting"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11620",
+        "MET Value":3.8,
+        "Activity Description":"Standing, moderate effort, intermittent lifting 50 lbs, hitch or twisting ropes"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11630",
+        "MET Value":4.5,
+        "Activity Description":"Standing, moderate\/heavy tasks (e.g., lifting more than 50 lbs, masonry, painting, paper hanging)"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11650",
+        "MET Value":2.3,
+        "Activity Description":"Patient care, healthcare activites"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11660",
+        "MET Value":3.5,
+        "Activity Description":"Patient care, room cleaning\/preperation"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11708",
+        "MET Value":5.3,
+        "Activity Description":"Steel mill, moderate effort (e.g., fettling, forging, tipping molds)"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11710",
+        "MET Value":8.3,
+        "Activity Description":"Steel mill, vigorous effort (e.g., hand rolling, merchant mill rolling, removing slag, tending furnace)"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11720",
+        "MET Value":2.3,
+        "Activity Description":"Tailoring, cutting fabric"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11730",
+        "MET Value":2.5,
+        "Activity Description":"Tailoring, general"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11740",
+        "MET Value":1.8,
+        "Activity Description":"Tailoring, hand sewing"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11750",
+        "MET Value":2.5,
+        "Activity Description":"Tailoring, machine sewing"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11760",
+        "MET Value":3.5,
+        "Activity Description":"Tailoring, pressing"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11763",
+        "MET Value":2.0,
+        "Activity Description":"Tailoring, weaving, light effort (e.g., finishing operations, washing, dyeing, inspecting cloth, counting yards, paperwork) Tailoring, weaving, moderate effort (e.g., spinning and weaving operations, delivering boxes of yarn to spinners, loading of warp Occupation 11765 4.0 bean, pinwinding, conewinding, warping, cloth clutting)"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11766",
+        "MET Value":6.5,
+        "Activity Description":"Truck driving, loading and unloading truck, tying down load, standing, walking and carrying heavy loads"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11767",
+        "MET Value":2.0,
+        "Activity Description":"Truck driving, delivery truck, taxi, shuttlebus, school bus"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11770",
+        "MET Value":1.3,
+        "Activity Description":"Typing, electric, manual or computer"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11780",
+        "MET Value":6.3,
+        "Activity Description":"Using heavy power tools such as pneumatic tools (e.g., jackhammers, drills, etc.)"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11790",
+        "MET Value":7.8,
+        "Activity Description":"Using heavy tools (not power) such as shovel, pick, tunnel bar, spade"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11791",
+        "MET Value":2.0,
+        "Activity Description":"Walking on job, less than 2.0 mph, very slow speed, in office or lab area"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11792",
+        "MET Value":3.8,
+        "Activity Description":"Walking on job, 2.8 to 3.4 mph, in office, moderate speed, not carrying anything"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11793",
+        "MET Value":4.8,
+        "Activity Description":"Walking on job, 3.5 to 3.9 mph, in office, brisk speed, not carrying anything"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11795",
+        "MET Value":3.5,
+        "Activity Description":"Walking on job, 2.5 mph, slow speed, carrying light objects less than 25 lbs"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11796",
+        "MET Value":3.0,
+        "Activity Description":"Walking, gathering things at work, ready to leave"
+    }
+]

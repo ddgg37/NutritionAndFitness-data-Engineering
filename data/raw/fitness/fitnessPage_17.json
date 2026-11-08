@@ -1,0 +1,242 @@
+[
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12620",
+        "MET Value":13.0,
+        "Activity Description":"Triathlon, Running"
+    },
+    {
+        "Major Heading":"Self Care",
+        "Activity Code":"13000",
+        "MET Value":2.3,
+        "Activity Description":"Getting ready for bed, general, standing"
+    },
+    {
+        "Major Heading":"Self Care",
+        "Activity Code":"13009",
+        "MET Value":2.3,
+        "Activity Description":"Sitting on toilet, eliminating while standing or squatting"
+    },
+    {
+        "Major Heading":"Self Care",
+        "Activity Code":"13010",
+        "MET Value":1.5,
+        "Activity Description":"Bathing, sitting"
+    },
+    {
+        "Major Heading":"Self Care",
+        "Activity Code":"13020",
+        "MET Value":2.8,
+        "Activity Description":"Dressing, undressing, standing or sitting"
+    },
+    {
+        "Major Heading":"Self Care",
+        "Activity Code":"13030",
+        "MET Value":1.5,
+        "Activity Description":"Eating, sitting"
+    },
+    {
+        "Major Heading":"Self Care",
+        "Activity Code":"13035",
+        "MET Value":2.0,
+        "Activity Description":"Talking and eating or eating only, standing"
+    },
+    {
+        "Major Heading":"Self Care",
+        "Activity Code":"13036",
+        "MET Value":1.5,
+        "Activity Description":"Taking medication, sitting or standing"
+    },
+    {
+        "Major Heading":"Self Care",
+        "Activity Code":"13040",
+        "MET Value":2.0,
+        "Activity Description":"Grooming, washing hands, shaving, brushing teeth, putting on make-up, sitting or standing"
+    },
+    {
+        "Major Heading":"Self Care",
+        "Activity Code":"13045",
+        "MET Value":2.5,
+        "Activity Description":"Hairstyling, standing"
+    },
+    {
+        "Major Heading":"Self Care",
+        "Activity Code":"13046",
+        "MET Value":1.3,
+        "Activity Description":"Having hair or nails done by someone else, sitting"
+    },
+    {
+        "Major Heading":"Self Care",
+        "Activity Code":"13050",
+        "MET Value":2.0,
+        "Activity Description":"Showering, toweling off, standing"
+    },
+    {
+        "Major Heading":"Sexual Activity",
+        "Activity Code":"14010",
+        "MET Value":5.8,
+        "Activity Description":"Active, vigorous effort"
+    },
+    {
+        "Major Heading":"Sexual Activity",
+        "Activity Code":"14020",
+        "MET Value":3.0,
+        "Activity Description":"General, moderate effort"
+    },
+    {
+        "Major Heading":"Sexual Activity",
+        "Activity Code":"14030",
+        "MET Value":1.8,
+        "Activity Description":"Passive, light effort, kissing, hugging"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15000",
+        "MET Value":5.5,
+        "Activity Description":"Alaska Native Games, Eskimo Olympics, general"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15010",
+        "MET Value":4.3,
+        "Activity Description":"Archery (non-hunting)"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15020",
+        "MET Value":7.0,
+        "Activity Description":"Badminton, competitive (Taylor Code 450)"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15025",
+        "MET Value":9.0,
+        "Activity Description":"Badminton, competitive, match play"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15030",
+        "MET Value":5.5,
+        "Activity Description":"Badminton, social singles and doubles, general"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15040",
+        "MET Value":8.0,
+        "Activity Description":"Basketball, game (Taylor Code 490)"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15050",
+        "MET Value":6.0,
+        "Activity Description":"Basketball, non-game, general (Taylor Code 480)"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15055",
+        "MET Value":7.5,
+        "Activity Description":"Basketball, general"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15060",
+        "MET Value":7.0,
+        "Activity Description":"Basketball, officiating (Taylor Code 500)"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15062",
+        "MET Value":5.8,
+        "Activity Description":"Basketball, officiating"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15070",
+        "MET Value":5.0,
+        "Activity Description":"Basketball, shooting baskets"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15072",
+        "MET Value":9.3,
+        "Activity Description":"Basketball, drills, practice"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15080",
+        "MET Value":2.5,
+        "Activity Description":"Billiards"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15090",
+        "MET Value":3.0,
+        "Activity Description":"Bowling (Taylor Code 390)"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15092",
+        "MET Value":3.8,
+        "Activity Description":"Bowling, indoor, bowling alley"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15100",
+        "MET Value":12.3,
+        "Activity Description":"Boxing, in ring, general"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15110",
+        "MET Value":5.8,
+        "Activity Description":"Boxing, punching bag"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15113",
+        "MET Value":7.0,
+        "Activity Description":"Boxing, punching bag, 60 b\/min"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15115",
+        "MET Value":8.5,
+        "Activity Description":"Boxing, punching bag, 120 b\/min"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15118",
+        "MET Value":10.8,
+        "Activity Description":"Boxing, punching bag, 180 b\/min"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15120",
+        "MET Value":7.8,
+        "Activity Description":"Boxing, sparring"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15125",
+        "MET Value":9.3,
+        "Activity Description":"Boxing, simulated boxing round, exercise"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15130",
+        "MET Value":7.0,
+        "Activity Description":"Broomball Children’s games, adults playing (e.g., hopscotch, 4-square, dodge ball, playground apparatus, t-ball, tetherball, marbles, jacks, Sports 15135 5.8 arcade games), moderate effort"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15138",
+        "MET Value":6.0,
+        "Activity Description":"Cheerleading, gymnastic moves, competitive"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15140",
+        "MET Value":4.0,
+        "Activity Description":"Coaching, football, soccer, basketball, baseball, swimming, etc."
+    }
+]

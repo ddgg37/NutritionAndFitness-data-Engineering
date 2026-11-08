@@ -1,0 +1,254 @@
+[
+    {
+        "Major Heading":"Religious Activities",
+        "Activity Code":"20010",
+        "MET Value":1.5,
+        "Activity Description":"Sitting, reading religious materials at home"
+    },
+    {
+        "Major Heading":"Religious Activities",
+        "Activity Code":"20015",
+        "MET Value":1.3,
+        "Activity Description":"Standing quietly in church, attending a ceremony"
+    },
+    {
+        "Major Heading":"Religious Activities",
+        "Activity Code":"20020",
+        "MET Value":2.0,
+        "Activity Description":"Standing, singing in church, attending a ceremony, standing, active participation"
+    },
+    {
+        "Major Heading":"Religious Activities",
+        "Activity Code":"20025",
+        "MET Value":1.3,
+        "Activity Description":"Kneeling in church or at home, praying"
+    },
+    {
+        "Major Heading":"Religious Activities",
+        "Activity Code":"20030",
+        "MET Value":1.3,
+        "Activity Description":"Standing, talking in church"
+    },
+    {
+        "Major Heading":"Religious Activities",
+        "Activity Code":"20035",
+        "MET Value":2.0,
+        "Activity Description":"Walking in church"
+    },
+    {
+        "Major Heading":"Religious Activities",
+        "Activity Code":"20036",
+        "MET Value":2.0,
+        "Activity Description":"Walking, less than 2.0 mph, very slow"
+    },
+    {
+        "Major Heading":"Religious Activities",
+        "Activity Code":"20037",
+        "MET Value":3.8,
+        "Activity Description":"Walking, 2.8 to 3.4 mph, moderate speed, not carrying anything"
+    },
+    {
+        "Major Heading":"Religious Activities",
+        "Activity Code":"20038",
+        "MET Value":4.8,
+        "Activity Description":"Walking, 3.5 to 3.9 mph, brisk speed, not carrying anything"
+    },
+    {
+        "Major Heading":"Religious Activities",
+        "Activity Code":"20039",
+        "MET Value":2.0,
+        "Activity Description":"Walk\/stand combination for religious purposes, usher"
+    },
+    {
+        "Major Heading":"Religious Activities",
+        "Activity Code":"20040",
+        "MET Value":5.0,
+        "Activity Description":"Praise with dance or run, spiritual dancing in church"
+    },
+    {
+        "Major Heading":"Religious Activities",
+        "Activity Code":"20045",
+        "MET Value":2.3,
+        "Activity Description":"Serving food at church"
+    },
+    {
+        "Major Heading":"Religious Activities",
+        "Activity Code":"20046",
+        "MET Value":2.0,
+        "Activity Description":"Preparing food at church"
+    },
+    {
+        "Major Heading":"Religious Activities",
+        "Activity Code":"20047",
+        "MET Value":3.3,
+        "Activity Description":"Washing dishes, cleaning kitchen at church"
+    },
+    {
+        "Major Heading":"Religious Activities",
+        "Activity Code":"20050",
+        "MET Value":1.5,
+        "Activity Description":"Eating at church"
+    },
+    {
+        "Major Heading":"Religious Activities",
+        "Activity Code":"20055",
+        "MET Value":2.0,
+        "Activity Description":"Eating\/talking at church or standing eating, American Indian Feast days"
+    },
+    {
+        "Major Heading":"Religious Activities",
+        "Activity Code":"20060",
+        "MET Value":3.3,
+        "Activity Description":"Cleaning church"
+    },
+    {
+        "Major Heading":"Religious Activities",
+        "Activity Code":"20061",
+        "MET Value":4.0,
+        "Activity Description":"General yard work at church"
+    },
+    {
+        "Major Heading":"Religious Activities",
+        "Activity Code":"20065",
+        "MET Value":3.8,
+        "Activity Description":"Standing , moderate effort (e.g., lifting heavy objects, assembling at fast rate)"
+    },
+    {
+        "Major Heading":"Religious Activities",
+        "Activity Code":"20095",
+        "MET Value":4.5,
+        "Activity Description":"Standing, moderate-to-heavy effort, manual labor, lifting ≥ 50 lbs, heavy maintenance"
+    },
+    {
+        "Major Heading":"Religious Activities",
+        "Activity Code":"20100",
+        "MET Value":1.3,
+        "Activity Description":"Typing, electric, manual, or computer"
+    },
+    {
+        "Major Heading":"Volunteer Activities",
+        "Activity Code":"21000",
+        "MET Value":1.3,
+        "Activity Description":"Sitting, meeting, general, and\/or with talking involved"
+    },
+    {
+        "Major Heading":"Volunteer Activities",
+        "Activity Code":"21005",
+        "MET Value":1.5,
+        "Activity Description":"Sitting, light office work, in general"
+    },
+    {
+        "Major Heading":"Volunteer Activities",
+        "Activity Code":"21010",
+        "MET Value":2.5,
+        "Activity Description":"Sitting, moderate work"
+    },
+    {
+        "Major Heading":"Volunteer Activities",
+        "Activity Code":"21015",
+        "MET Value":1.8,
+        "Activity Description":"Standing, light work (filing, talking, assembling)"
+    },
+    {
+        "Major Heading":"Volunteer Activities",
+        "Activity Code":"21016",
+        "MET Value":2.0,
+        "Activity Description":"Sitting, child care, only active periods"
+    },
+    {
+        "Major Heading":"Volunteer Activities",
+        "Activity Code":"21017",
+        "MET Value":3.5,
+        "Activity Description":"Standing, child care, only active periods"
+    },
+    {
+        "Major Heading":"Volunteer Activities",
+        "Activity Code":"21018",
+        "MET Value":3.5,
+        "Activity Description":"Walk\/run play with children, moderate, only active periods"
+    },
+    {
+        "Major Heading":"Volunteer Activities",
+        "Activity Code":"21019",
+        "MET Value":5.8,
+        "Activity Description":"Walk\/run play with children, vigorous, only active periods"
+    },
+    {
+        "Major Heading":"Volunteer Activities",
+        "Activity Code":"21020",
+        "MET Value":3.3,
+        "Activity Description":"Standing, light\/moderate work (e.g., pack boxes, assemble\/repair, set up chairs\/furniture)"
+    },
+    {
+        "Major Heading":"Volunteer Activities",
+        "Activity Code":"21025",
+        "MET Value":3.5,
+        "Activity Description":"Standing, moderate (e.g., lifting 50 lbs., assembling at fast rate)"
+    },
+    {
+        "Major Heading":"Volunteer Activities",
+        "Activity Code":"21030",
+        "MET Value":4.5,
+        "Activity Description":"Standing, moderate\/heavy work"
+    },
+    {
+        "Major Heading":"Volunteer Activities",
+        "Activity Code":"21035",
+        "MET Value":1.3,
+        "Activity Description":"Typing, electric, manual, or computer"
+    },
+    {
+        "Major Heading":"Volunteer Activities",
+        "Activity Code":"21040",
+        "MET Value":2.3,
+        "Activity Description":"Walking, less than 2.0 mph, very slow"
+    },
+    {
+        "Major Heading":"Volunteer Activities",
+        "Activity Code":"21045",
+        "MET Value":3.8,
+        "Activity Description":"Walking, 2.8 to 3.4 mph, moderate speed, not carrying anything"
+    },
+    {
+        "Major Heading":"Volunteer Activities",
+        "Activity Code":"21050",
+        "MET Value":4.8,
+        "Activity Description":"Walking, 3.5 to 3.9 mph, brisk speed, not carrying anything"
+    },
+    {
+        "Major Heading":"Volunteer Activities",
+        "Activity Code":"21055",
+        "MET Value":3.5,
+        "Activity Description":"Walking, 2.5 mph slowly and carrying objects less than 25 pounds"
+    },
+    {
+        "Major Heading":"Volunteer Activities",
+        "Activity Code":"21060",
+        "MET Value":4.5,
+        "Activity Description":"Walking, 3.0 mph moderately and carrying objects less than 25 pounds, pushing something"
+    },
+    {
+        "Major Heading":"Volunteer Activities",
+        "Activity Code":"21065",
+        "MET Value":4.5,
+        "Activity Description":"Walking, 3.5 mph, briskly and carrying objects less than 25 pounds"
+    },
+    {
+        "Major Heading":"Volunteer Activities",
+        "Activity Code":"21070",
+        "MET Value":3.0,
+        "Activity Description":"Walk\/stand combination, for volunteer purposes"
+    },
+    {
+        "Major Heading":"Video Games",
+        "Activity Code":"22040",
+        "MET Value":1.3,
+        "Activity Description":"Seated, video game, handheld controller (inactive)"
+    },
+    {
+        "Major Heading":"Video Games",
+        "Activity Code":"22120",
+        "MET Value":1.5,
+        "Activity Description":"Video game, handheld controller (light effort)"
+    }
+]

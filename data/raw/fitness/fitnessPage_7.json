@@ -1,0 +1,236 @@
+[
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05125",
+        "MET Value":4.8,
+        "Activity Description":"Organizing a room"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05130",
+        "MET Value":3.5,
+        "Activity Description":"Scrubbing floors, on hands and knees, scrubbing bathroom, bathtub, moderate effort"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05131",
+        "MET Value":2.0,
+        "Activity Description":"Scrubbing floors, on hands and knees, scrubbing bathroom, bathtub, light effort"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05132",
+        "MET Value":6.5,
+        "Activity Description":"Scrubbing floors, on hands and knees, scrubbing bathroom, bathtub, vigorous effort"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05140",
+        "MET Value":3.0,
+        "Activity Description":"Sweeping garage, sidewalk, or outside house Standing, packing\/unpacking boxes, occasional lifting lightweight household items, loading or unloading items into a car, Home Activities 05146 3.8 moderate effort"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05147",
+        "MET Value":3.0,
+        "Activity Description":"Implied walking, putting away household items, moderate effort"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05148",
+        "MET Value":2.0,
+        "Activity Description":"Watering plants"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05149",
+        "MET Value":2.5,
+        "Activity Description":"Building a fire inside"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05150",
+        "MET Value":9.0,
+        "Activity Description":"Moving household items upstairs, carrying boxes or furniture"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05160",
+        "MET Value":2.0,
+        "Activity Description":"Standing, light effort tasks (pump gas, change light bulb, etc.)"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05165",
+        "MET Value":3.5,
+        "Activity Description":"Walking, moderate effort tasks, non-cleaning (readying to leave, shut\/lock doors, close windows, etc."
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05170",
+        "MET Value":2.3,
+        "Activity Description":"Sitting, playing with child(ren), light effort, only active periods"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05171",
+        "MET Value":2.8,
+        "Activity Description":"Standing, playing with child(ren), light effort, only active periods"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05175",
+        "MET Value":3.5,
+        "Activity Description":"Walking\/running, playing with child(ren), moderate effort, only active periods"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05180",
+        "MET Value":5.8,
+        "Activity Description":"Walking\/running, playing with child(ren), vigorous effort, only active periods"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05181",
+        "MET Value":3.0,
+        "Activity Description":"Walking and carrying small child, child weighing 15 lbs or more"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05182",
+        "MET Value":2.5,
+        "Activity Description":"Walking and carrying small child, child weighing less than 15 lbs"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05183",
+        "MET Value":2.0,
+        "Activity Description":"Standing, holding child"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05184",
+        "MET Value":2.5,
+        "Activity Description":"Child care, infant, general"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05185",
+        "MET Value":2.0,
+        "Activity Description":"Child care: sitting or kneeling, dressing, bathing, grooming, feeding, occasional lifting of child-light effort, general"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05186",
+        "MET Value":3.5,
+        "Activity Description":"Child care: standing, dressing, bathing, grooming, feeding, occasional lifting of child- light effort"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05188",
+        "MET Value":1.5,
+        "Activity Description":"Reclining with baby"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05189",
+        "MET Value":2.0,
+        "Activity Description":"Breastfeeding, sitting or reclining"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05190",
+        "MET Value":2.5,
+        "Activity Description":"Sit, playing with animals, light, only active period"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05191",
+        "MET Value":2.8,
+        "Activity Description":"Stand, playing with animals, light effort, only active periods"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05192",
+        "MET Value":2.8,
+        "Activity Description":"Walk or run, playing with animals, general, light effort, only active periods"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05193",
+        "MET Value":4.0,
+        "Activity Description":"Walk\/run, playing with animals, moderate effort, only active periods"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05194",
+        "MET Value":5.0,
+        "Activity Description":"Walk\/run, playing with animals, vigorous effort, only active periods"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05195",
+        "MET Value":3.5,
+        "Activity Description":"Standing, bathing dog"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05197",
+        "MET Value":2.3,
+        "Activity Description":"Animal care, household animals, general"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05200",
+        "MET Value":3.0,
+        "Activity Description":"Elder care, disabled adult, bathing, dressing, moving into and out of bed, only active periods"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05205",
+        "MET Value":1.8,
+        "Activity Description":"Elder care, disabled adult, feeding, combing hair, light effort, only active periods"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05300",
+        "MET Value":1.3,
+        "Activity Description":"Handwashing"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06010",
+        "MET Value":3.0,
+        "Activity Description":"Airplane repair"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06020",
+        "MET Value":4.0,
+        "Activity Description":"Automobile body work"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06030",
+        "MET Value":3.3,
+        "Activity Description":"Automobile repair, light or moderate effort"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06040",
+        "MET Value":3.0,
+        "Activity Description":"Carpentry, general, workshop (Taylor Code 620)"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06050",
+        "MET Value":6.0,
+        "Activity Description":"Carpentry, outside house, (Taylor Code 640)"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06052",
+        "MET Value":3.8,
+        "Activity Description":"Carpentry, outside house, building a fence"
+    }
+]

@@ -1,0 +1,254 @@
+[
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06060",
+        "MET Value":3.3,
+        "Activity Description":"Carpentry, finishing, varnishing, or refinishing cabinets or furniture"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06070",
+        "MET Value":6.0,
+        "Activity Description":"Carpentry, sawing hardwood, planing and drilling wood, moderate-to-vigorous effort"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06072",
+        "MET Value":4.0,
+        "Activity Description":"Carpentry, home remodeling tasks, moderate effort"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06074",
+        "MET Value":2.3,
+        "Activity Description":"Carpentry, home remodeling tasks, light effort"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06080",
+        "MET Value":5.0,
+        "Activity Description":"Caulking, chinking log cabin"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06090",
+        "MET Value":4.5,
+        "Activity Description":"Caulking, except log cabin"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06100",
+        "MET Value":5.0,
+        "Activity Description":"Cleaning gutters"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06110",
+        "MET Value":5.0,
+        "Activity Description":"Excavating garage"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06120",
+        "MET Value":5.0,
+        "Activity Description":"Hanging storm windows"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06122",
+        "MET Value":5.0,
+        "Activity Description":"Hanging sheet rock inside house"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06124",
+        "MET Value":3.0,
+        "Activity Description":"Hammering nails"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06126",
+        "MET Value":2.5,
+        "Activity Description":"Home repair, general, light effort"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06127",
+        "MET Value":4.5,
+        "Activity Description":"Home repair, general, moderate effort"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06128",
+        "MET Value":6.0,
+        "Activity Description":"Home repair, general, vigorous effort"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06130",
+        "MET Value":4.5,
+        "Activity Description":"Laying or removing carpet"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06140",
+        "MET Value":3.8,
+        "Activity Description":"Laying tile or linoleum"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06144",
+        "MET Value":3.0,
+        "Activity Description":"Repairing appliances"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06150",
+        "MET Value":5.0,
+        "Activity Description":"Painting, outside home (Taylor Code 650)"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06160",
+        "MET Value":3.3,
+        "Activity Description":"Painting inside house, wallpapering, scraping paint"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06165",
+        "MET Value":4.5,
+        "Activity Description":"Painting (Taylor Code 630)"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06167",
+        "MET Value":3.0,
+        "Activity Description":"Plumbing, general"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06170",
+        "MET Value":3.0,
+        "Activity Description":"Put on and removal of tarp – sailboat"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06180",
+        "MET Value":6.0,
+        "Activity Description":"Roofing"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06190",
+        "MET Value":4.5,
+        "Activity Description":"Sanding floors with a power sander"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06200",
+        "MET Value":4.5,
+        "Activity Description":"Scraping and painting sailboat or powerboat"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06205",
+        "MET Value":2.0,
+        "Activity Description":"Sharpening tools"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06210",
+        "MET Value":5.0,
+        "Activity Description":"Spreading dirt with a shovel"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06220",
+        "MET Value":4.5,
+        "Activity Description":"Washing and waxing hull of sailboat or airplane"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06225",
+        "MET Value":2.0,
+        "Activity Description":"Washing and waxing car"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06230",
+        "MET Value":4.5,
+        "Activity Description":"Washing fence, painting fence, moderate effort"
+    },
+    {
+        "Major Heading":"Home Repair",
+        "Activity Code":"06240",
+        "MET Value":3.3,
+        "Activity Description":"Wiring, tapping-splicing"
+    },
+    {
+        "Major Heading":"Inactivity",
+        "Activity Code":"07009",
+        "MET Value":1.0,
+        "Activity Description":"Lying quietly and watching television"
+    },
+    {
+        "Major Heading":"Inactivity",
+        "Activity Code":"07011",
+        "MET Value":1.0,
+        "Activity Description":"Lying quietly, doing nothing, lying in bed awake, listening to music (not talking or reading)"
+    },
+    {
+        "Major Heading":"Inactivity",
+        "Activity Code":"07020",
+        "MET Value":1.0,
+        "Activity Description":"Sit, watch television"
+    },
+    {
+        "Major Heading":"Inactivity",
+        "Activity Code":"07021",
+        "MET Value":1.0,
+        "Activity Description":"Sitting quietly, general"
+    },
+    {
+        "Major Heading":"Inactivity",
+        "Activity Code":"07022",
+        "MET Value":1.5,
+        "Activity Description":"Sitting quietly, fidgeting, general, fidgeting hands"
+    },
+    {
+        "Major Heading":"Inactivity",
+        "Activity Code":"07023",
+        "MET Value":1.8,
+        "Activity Description":"Sitting, fidget feet"
+    },
+    {
+        "Major Heading":"Inactivity",
+        "Activity Code":"07024",
+        "MET Value":1.3,
+        "Activity Description":"Sitting smoking"
+    },
+    {
+        "Major Heading":"Inactivity",
+        "Activity Code":"07025",
+        "MET Value":1.5,
+        "Activity Description":"Sitting, listening to music (not talking or reading) or watching a movie in a theater"
+    },
+    {
+        "Major Heading":"Inactivity",
+        "Activity Code":"07026",
+        "MET Value":1.3,
+        "Activity Description":"Sitting at a desk, resting head in hands"
+    },
+    {
+        "Major Heading":"Inactivity",
+        "Activity Code":"07030",
+        "MET Value":1.0,
+        "Activity Description":"Sleeping"
+    },
+    {
+        "Major Heading":"Inactivity",
+        "Activity Code":"07040",
+        "MET Value":1.3,
+        "Activity Description":"Standing quietly (standing in a line)"
+    }
+]

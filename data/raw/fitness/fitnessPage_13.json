@@ -1,0 +1,242 @@
+[
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11370",
+        "MET Value":4.8,
+        "Activity Description":"Furriery"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11375",
+        "MET Value":3.8,
+        "Activity Description":"Garbage collector, walking, dumping bins into truck, street cleaning"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11378",
+        "MET Value":1.8,
+        "Activity Description":"Hairstylist (e.g., plaiting hair, manicure, make up artist)"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11380",
+        "MET Value":7.3,
+        "Activity Description":"Horse grooming, including feeding, cleaning stalls, bathing, brushing, clipping, longeing and exercising horses."
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11381",
+        "MET Value":4.3,
+        "Activity Description":"Horse, feeding, watering, cleaning stalls, implied walking and lifting loads"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11383",
+        "MET Value":4.5,
+        "Activity Description":"Horseback riding, working, cutting cows"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11390",
+        "MET Value":7.8,
+        "Activity Description":"Horse racing, galloping, cantor"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11400",
+        "MET Value":6.3,
+        "Activity Description":"Horse racing, Jockey, trotting"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11410",
+        "MET Value":2.3,
+        "Activity Description":"Horse racing, Jockey, walking"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11413",
+        "MET Value":3.0,
+        "Activity Description":"Kitchen maid"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11415",
+        "MET Value":4.0,
+        "Activity Description":"Lawn keeper, yardwork, general"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11416",
+        "MET Value":3.0,
+        "Activity Description":"Lawn keeper, weeding, gas powered"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11418",
+        "MET Value":3.3,
+        "Activity Description":"Laundry worker"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11420",
+        "MET Value":3.0,
+        "Activity Description":"Locksmith"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11430",
+        "MET Value":3.0,
+        "Activity Description":"Machine tooling (e.g., machining, working sheet metal, machine fitter, operating lathe, welding) light-to-moderate effort"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11450",
+        "MET Value":5.0,
+        "Activity Description":"Machine tooling, operating punch press, moderate effort"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11472",
+        "MET Value":1.8,
+        "Activity Description":"Manager, property"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11475",
+        "MET Value":2.8,
+        "Activity Description":"Manual or unskilled labor, general, light effort"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11476",
+        "MET Value":4.5,
+        "Activity Description":"Manual or unskilled labor, general, moderate effort"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11477",
+        "MET Value":6.5,
+        "Activity Description":"Manual or unskilled labor, general, vigorous effort"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11480",
+        "MET Value":4.3,
+        "Activity Description":"Masonary, concrete, moderate effort"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11482",
+        "MET Value":2.5,
+        "Activity Description":"Masonry, concrete, light effort"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11485",
+        "MET Value":5.5,
+        "Activity Description":"Massage therapist, standing"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11486",
+        "MET Value":2.3,
+        "Activity Description":"Mail carrier, walking to deliver mail"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11487",
+        "MET Value":1.5,
+        "Activity Description":"Mail delivery, motorbike"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11488",
+        "MET Value":3.5,
+        "Activity Description":"Mail delivery, Electronically Assisted Bicycle"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11490",
+        "MET Value":7.5,
+        "Activity Description":"Moving, carrying or pushing heavy objects, 75 lbs or more, only active time (e.g., desks, moving van work)"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11493",
+        "MET Value":8.5,
+        "Activity Description":"Mining, general services, drilling, mining support jobs (mechanical, welding, pipe installation, general construction)"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11495",
+        "MET Value":12.0,
+        "Activity Description":"Skindiving or SCUBA diving as a frogman, Navy Seal"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11500",
+        "MET Value":2.5,
+        "Activity Description":"Operating heavy duty equipment, automated, not driving"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11510",
+        "MET Value":3.5,
+        "Activity Description":"Orange grove work, picking fruit"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11514",
+        "MET Value":3.3,
+        "Activity Description":"Painting, house, furniture, moderate effort"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11516",
+        "MET Value":3.0,
+        "Activity Description":"Plumbing activities"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11520",
+        "MET Value":2.0,
+        "Activity Description":"Printing, paper industry worker, standing"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11524",
+        "MET Value":3.8,
+        "Activity Description":"Police Officer, Walking"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11525",
+        "MET Value":2.5,
+        "Activity Description":"Police, directing traffic, standing"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11526",
+        "MET Value":2.0,
+        "Activity Description":"Police, driving a squad car, sitting"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11527",
+        "MET Value":1.3,
+        "Activity Description":"Police, riding in a squad car, sitting"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11528",
+        "MET Value":4.0,
+        "Activity Description":"Police, making an arrest, standing"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11529",
+        "MET Value":9.0,
+        "Activity Description":"Counter terrorism maneuvers, clearing building"
+    }
+]

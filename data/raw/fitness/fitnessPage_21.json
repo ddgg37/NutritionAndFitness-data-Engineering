@@ -1,0 +1,254 @@
+[
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15730",
+        "MET Value":6.0,
+        "Activity Description":"Wrestling, competitive (one match = 5 minutes)"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15731",
+        "MET Value":7.0,
+        "Activity Description":"Wallyball, general"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15732",
+        "MET Value":4.0,
+        "Activity Description":"Track and field (e.g., shot, discus, hammer throw)"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15733",
+        "MET Value":6.0,
+        "Activity Description":"Track and field (e.g., high jump, long jump, triple jump, javelin, pole vault)"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15734",
+        "MET Value":10.0,
+        "Activity Description":"Track and field (e.g., steeplechase, hurdles)"
+    },
+    {
+        "Major Heading":"Transportation",
+        "Activity Code":"16002",
+        "MET Value":6.8,
+        "Activity Description":"Bicycling for transportation, moderate effort"
+    },
+    {
+        "Major Heading":"Transportation",
+        "Activity Code":"16004",
+        "MET Value":9.3,
+        "Activity Description":"Bicycling for transportation, high effort"
+    },
+    {
+        "Major Heading":"Transportation",
+        "Activity Code":"16005",
+        "MET Value":6.8,
+        "Activity Description":"E-bike (electrically assisted) for transportation"
+    },
+    {
+        "Major Heading":"Transportation",
+        "Activity Code":"16010",
+        "MET Value":2.0,
+        "Activity Description":"Automobile or light truck (not a semi) driving"
+    },
+    {
+        "Major Heading":"Transportation",
+        "Activity Code":"16015",
+        "MET Value":1.3,
+        "Activity Description":"Riding in a car or truck"
+    },
+    {
+        "Major Heading":"Transportation",
+        "Activity Code":"16016",
+        "MET Value":1.3,
+        "Activity Description":"Riding in a bus or train"
+    },
+    {
+        "Major Heading":"Transportation",
+        "Activity Code":"16020",
+        "MET Value":1.8,
+        "Activity Description":"Flying airplane or helicoptor"
+    },
+    {
+        "Major Heading":"Transportation",
+        "Activity Code":"16030",
+        "MET Value":2.8,
+        "Activity Description":"Motor scooter, motorcycle"
+    },
+    {
+        "Major Heading":"Transportation",
+        "Activity Code":"16035",
+        "MET Value":6.3,
+        "Activity Description":"Pulling rickshaw"
+    },
+    {
+        "Major Heading":"Transportation",
+        "Activity Code":"16040",
+        "MET Value":6.0,
+        "Activity Description":"Pushing plane in and out of hangar"
+    },
+    {
+        "Major Heading":"Transportation",
+        "Activity Code":"16050",
+        "MET Value":2.5,
+        "Activity Description":"Truck, semi, tractor, ≥1 ton, or bus, driving"
+    },
+    {
+        "Major Heading":"Transportation",
+        "Activity Code":"16060",
+        "MET Value":3.5,
+        "Activity Description":"Walking for transportation, 2.8-3.2 mph, level, moderate pace, firm surface"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17010",
+        "MET Value":7.0,
+        "Activity Description":"Backpacking (Taylor Code 050)"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17011",
+        "MET Value":3.5,
+        "Activity Description":"Walking with a day pack, level ground, assumed in the city"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17012",
+        "MET Value":7.8,
+        "Activity Description":"Backpacking, hiking with a daypack, organized walking with daypack"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17016",
+        "MET Value":4.0,
+        "Activity Description":"Carrying 5 to 14 lb (2.3 to 6.4 kg) load (e.g. suitcase, boxes, groceries), level ground, moderate pace"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17018",
+        "MET Value":4.5,
+        "Activity Description":"Carrying 15 - 155 lb (6.8 - 70.4 kg) load (e.g. suitcase, boxes, furniture), level ground or downstairs, slow pace"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17019",
+        "MET Value":6.5,
+        "Activity Description":"Carrying 50 to 150 pound load (e.g., equine or bovine feed, fence pipes, furniture), level ground, moderate pace"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17021",
+        "MET Value":2.3,
+        "Activity Description":"Carrying ~10 lb child, slow walking"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17025",
+        "MET Value":8.3,
+        "Activity Description":"Carrying load upstairs, general"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17026",
+        "MET Value":5.5,
+        "Activity Description":"Carrying load, 1 to 15 lb load, upstairs"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17027",
+        "MET Value":6.0,
+        "Activity Description":"Carrying load, 16 to 24 lb load, upstairs"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17028",
+        "MET Value":8.0,
+        "Activity Description":"Carrying load, 25 to 49 lb load, upstairs"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17029",
+        "MET Value":10.0,
+        "Activity Description":"Carrying load, 50 to 74 lb load, upstairs"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17030",
+        "MET Value":12.0,
+        "Activity Description":"Carrying load, >74 lb load, upstairs"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17031",
+        "MET Value":3.8,
+        "Activity Description":"Loading and\/or unloading a car, implied walking"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17032",
+        "MET Value":5.0,
+        "Activity Description":"Climbing hills, no load, 5 to 20% grade, very slow pace"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17033",
+        "MET Value":3.8,
+        "Activity Description":"Climbing hills, 15-50 lb load, 1 to 2% grade, slow pace"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17034",
+        "MET Value":5.3,
+        "Activity Description":"Climbing hills, no load, 1 to 5% grade, moderate-to-brisk pace"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17035",
+        "MET Value":7.0,
+        "Activity Description":"Climbing hills, no load, 6 to 10% grade, moderate-to-brisk pace"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17036",
+        "MET Value":8.8,
+        "Activity Description":"Climbing hills, no load, 11 to 20% grade, slow-to-moderate pace"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17037",
+        "MET Value":10.0,
+        "Activity Description":"Climbing hills, no load, 4.0 to 5.0 mph, 3 to 5% grade, very fast pace"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17038",
+        "MET Value":8.5,
+        "Activity Description":"Climbing hills, no load, steep grade (30%), slow pace (less than 1.2 mph)"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17039",
+        "MET Value":15.5,
+        "Activity Description":"Climbing hills, no load, very steep grade (30-40%), 1.2 to 1.8 mph"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17040",
+        "MET Value":16.3,
+        "Activity Description":"Climbing hills, no load, steep grade (10-40%), 1.8 to 5.0 mph"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17045",
+        "MET Value":6.5,
+        "Activity Description":"Climbing hills, 10 to 20 lb load, 5 to 10% grade, moderate"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17050",
+        "MET Value":7.5,
+        "Activity Description":"Climbing hills, 21 to 40 lb load, 3 to 10% grade, moderate-to-brisk pace"
+    }
+]

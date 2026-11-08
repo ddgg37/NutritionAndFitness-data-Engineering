@@ -1,0 +1,254 @@
+[
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02072",
+        "MET Value":7.5,
+        "Activity Description":"Rowing, stationary, 100 to 149 watts, vigorous effort"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02073",
+        "MET Value":11.0,
+        "Activity Description":"Rowing, stationary, 150 to 199 watts, vigorous effort"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02074",
+        "MET Value":14.0,
+        "Activity Description":"Rowing, stationary, ≥ 200 watts, very vigorous effort"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02078",
+        "MET Value":11.0,
+        "Activity Description":"Shuttle running, forward\/backward\/lateral"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02080",
+        "MET Value":6.8,
+        "Activity Description":"Ski machine, general"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02082",
+        "MET Value":10.5,
+        "Activity Description":"Ski ergometer, cross country, double poling, slow to moderate speed"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02084",
+        "MET Value":18.0,
+        "Activity Description":"Ski ergometer, cross country, double poling, fast to maximum speed"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02085",
+        "MET Value":10.5,
+        "Activity Description":"Slide board exercise, general"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02090",
+        "MET Value":6.0,
+        "Activity Description":"Slimnastics, jazzercise"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02101",
+        "MET Value":2.3,
+        "Activity Description":"Stretching, mild"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02103",
+        "MET Value":1.8,
+        "Activity Description":"Pilates, traditional, mat"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02105",
+        "MET Value":2.8,
+        "Activity Description":"Pilates, general"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02107",
+        "MET Value":8.5,
+        "Activity Description":"Pound, combination of Pilates and body movements with drumming"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02108",
+        "MET Value":4.5,
+        "Activity Description":"Pole dancing, exercise class"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02110",
+        "MET Value":6.8,
+        "Activity Description":"Teaching exercise classes (e.g., aerobic, water)"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02112",
+        "MET Value":2.8,
+        "Activity Description":"Therapeutic exercise ball, Fitball exercise"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02114",
+        "MET Value":9.5,
+        "Activity Description":"Therapeutic exercise ball, Fitball exercise, high intensity"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02115",
+        "MET Value":2.8,
+        "Activity Description":"Upper body exercise, arm ergometer, general, light"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02116",
+        "MET Value":2.0,
+        "Activity Description":"Arm Ergometer, hand bike, 15W"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02117",
+        "MET Value":2.8,
+        "Activity Description":"Arm Ergometer, hand bike, 25-30W"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02118",
+        "MET Value":3.5,
+        "Activity Description":"Arm Ergometer, hand bike, 45W"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02119",
+        "MET Value":4.3,
+        "Activity Description":"Upper body exercise, stationary bicycle - Airdyne (arms only) 40 rpm, moderate intensity"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02120",
+        "MET Value":5.3,
+        "Activity Description":"Water aerobics, water calisthenics, water exercise"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02135",
+        "MET Value":1.3,
+        "Activity Description":"Whirlpool, sitting"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02140",
+        "MET Value":2.5,
+        "Activity Description":"Video, exercise workouts, TV conditioning programs (e.g., yoga, stretching, seated), light effort"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02143",
+        "MET Value":4.0,
+        "Activity Description":"Video, exercise workouts, TV conditioning programs (e.g., cardio-resistance training), moderate"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02145",
+        "MET Value":6.0,
+        "Activity Description":"Video, exercise workouts, TV conditioning programs (e.g., cardio-resistance training), vigorous"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02150",
+        "MET Value":2.3,
+        "Activity Description":"Yoga, Hatha"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02153",
+        "MET Value":8.0,
+        "Activity Description":"Yoga, Hatha, high intensity"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02155",
+        "MET Value":3.0,
+        "Activity Description":"Yoga, Hot"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02160",
+        "MET Value":4.0,
+        "Activity Description":"Yoga, Power"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02170",
+        "MET Value":2.0,
+        "Activity Description":"Yoga, Nadisodhana"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02175",
+        "MET Value":2.3,
+        "Activity Description":"Yoga, General"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02180",
+        "MET Value":3.5,
+        "Activity Description":"Yoga, Surya Namaskar"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02185",
+        "MET Value":2.7,
+        "Activity Description":"Yoga, Vinyasa"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02200",
+        "MET Value":5.3,
+        "Activity Description":"Native New Zealander PA, (e.g., Haka Powhiri, Poi, Moteatea, etc.), general moderate effort"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02205",
+        "MET Value":6.8,
+        "Activity Description":"Native New Zealander PA, general, vigorous effort"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02210",
+        "MET Value":7.0,
+        "Activity Description":"High intensity interval exercise, moderate effort"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02214",
+        "MET Value":11.0,
+        "Activity Description":"High intensity interval exercise, burpees, mountain climbers, squat jumps, Tabata, vigorous effort"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02225",
+        "MET Value":2.3,
+        "Activity Description":"Balance Exercise Assist Robot (BEAR), simulated skiing, tennis, rodeo"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02230",
+        "MET Value":5.8,
+        "Activity Description":"Hooping (formerly known as hula® hooping)"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02240",
+        "MET Value":9.0,
+        "Activity Description":"Impulse Training System, Inertial Exercise Trainer"
+    }
+]

@@ -1,0 +1,254 @@
+[
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11797",
+        "MET Value":3.8,
+        "Activity Description":"Walking, 2.5 mph, slow speed, carrying heavy objects more than 25 lbs"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11800",
+        "MET Value":4.5,
+        "Activity Description":"Walking, 3.0 mph, moderately and carrying light objects less than 25 lbs"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11805",
+        "MET Value":3.8,
+        "Activity Description":"Walking, pushing a wheelchair"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11810",
+        "MET Value":4.5,
+        "Activity Description":"Walking, 3.5 mph, briskly and carrying objects less than 25 lbs"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11820",
+        "MET Value":4.0,
+        "Activity Description":"Walking or walk downstairs or standing, carrying objects about 25 to 49 lbs"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11830",
+        "MET Value":5.5,
+        "Activity Description":"Walking or walk downstairs or standing, carrying objects about 50 to 74 lbs"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11840",
+        "MET Value":7.0,
+        "Activity Description":"Walking or walk downstairs or standing, carrying objects about 75 to 99 lbs"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11850",
+        "MET Value":7.3,
+        "Activity Description":"Walking or walk downstairs or standing, carrying objects about 100 lbs or more"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11860",
+        "MET Value":2.3,
+        "Activity Description":"Warehouse\/Shipping Center, Loading\/Unloading boxes"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11862",
+        "MET Value":4.3,
+        "Activity Description":"Warehouse\/Shipping Center, Moving boxes (~5kg)"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11870",
+        "MET Value":3.0,
+        "Activity Description":"Working in scene shop, theater actor, backstage employee"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11880",
+        "MET Value":3.5,
+        "Activity Description":"Soldiers, military marching, unloaded 1.5-2.5 mph"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11882",
+        "MET Value":4.0,
+        "Activity Description":"Soldiers, military marching, 1.5-2.5 mph, 10 to 30 kg load"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11884",
+        "MET Value":5.0,
+        "Activity Description":"Airborne Shuffle, 2.5 to 3.5 mph, 20-30 kg load"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11886",
+        "MET Value":6.3,
+        "Activity Description":"Soldiers, military loaded marching, varying terrain, 25-40 kg load"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11887",
+        "MET Value":6.0,
+        "Activity Description":"Soldiers, walking, 2.8 mph, 5% grade, up to 21.5 kg load"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11888",
+        "MET Value":8.5,
+        "Activity Description":"Soldiers, walking, 2.8 mph, 10% grade, up to 21.5 kg load"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11889",
+        "MET Value":11.0,
+        "Activity Description":"Soldiers, walking, 2.8 mph, 15% grade, up to 21.5 kg load"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11892",
+        "MET Value":6.0,
+        "Activity Description":"Military activities, arterial field preparation, digging defensive positions"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12010",
+        "MET Value":6.0,
+        "Activity Description":"Jog\/walk combination (jogging component of less than 10 minutes) (Taylor Code 180)"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12020",
+        "MET Value":7.5,
+        "Activity Description":"Jogging, general, self-selected pace"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12025",
+        "MET Value":4.8,
+        "Activity Description":"Jogging, in place"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12026",
+        "MET Value":3.3,
+        "Activity Description":"Jogging 2.6 to 3.7 mph"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12027",
+        "MET Value":4.5,
+        "Activity Description":"Jogging on a mini-tramp"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12028",
+        "MET Value":6.5,
+        "Activity Description":"Running, 4 to 4.2 mph (13 min\/mile)"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12029",
+        "MET Value":7.8,
+        "Activity Description":"Running 4.3 to 4.8 mph"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12030",
+        "MET Value":8.5,
+        "Activity Description":"Running, 5.0 to 5.2 mph (12 min\/mile)"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12045",
+        "MET Value":9.0,
+        "Activity Description":"Running, 5.5 -5.8 mph"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12050",
+        "MET Value":9.3,
+        "Activity Description":"Running, 6-6.3 mph (10 min\/mile)"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12060",
+        "MET Value":10.5,
+        "Activity Description":"Running, 6.7 mph (9 min\/mile)"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12070",
+        "MET Value":11.0,
+        "Activity Description":"Running, 7 mph (8.5 min\/mile)"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12080",
+        "MET Value":11.8,
+        "Activity Description":"Running, 7.5 mph (8 min\/mile)"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12090",
+        "MET Value":12.0,
+        "Activity Description":"Running, 8 mph (7.5 min\/mile)"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12100",
+        "MET Value":12.5,
+        "Activity Description":"Running, 8.6 mph (7 min\/mile)"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12110",
+        "MET Value":13.0,
+        "Activity Description":"Running, 9 mph (6.5 min\/mile)"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12115",
+        "MET Value":14.8,
+        "Activity Description":"Running, 9.3 to 9.6 mph"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12120",
+        "MET Value":14.8,
+        "Activity Description":"Running, 10 mph (6 min\/mile)"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12130",
+        "MET Value":16.8,
+        "Activity Description":"Running, 11 mph (5.5 min\/mile)"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12132",
+        "MET Value":18.5,
+        "Activity Description":"Running, 12 mph (5.0 min\/mile)"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12134",
+        "MET Value":19.8,
+        "Activity Description":"Running, 13 mph (4.6 min\/mile)"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12135",
+        "MET Value":23.0,
+        "Activity Description":"Running, 14 mph (4.3 min\/mile)"
+    },
+    {
+        "Major Heading":"Running",
+        "Activity Code":"12140",
+        "MET Value":9.3,
+        "Activity Description":"Running, cross country"
+    }
+]

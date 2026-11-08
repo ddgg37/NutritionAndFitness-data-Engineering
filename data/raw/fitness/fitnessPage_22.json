@@ -1,0 +1,254 @@
+[
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17060",
+        "MET Value":10.0,
+        "Activity Description":"Climbing hills, 20+ pound load, 5 to 20% grade, moderate to brisk pace"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17070",
+        "MET Value":3.5,
+        "Activity Description":"Descending stairs"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17076",
+        "MET Value":4.5,
+        "Activity Description":"Hauling water, head hauling, walking on flat surface"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17080",
+        "MET Value":6.0,
+        "Activity Description":"Hiking, cross country (Taylor Code 040)"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17081",
+        "MET Value":3.8,
+        "Activity Description":"Hiking slowly or ambling through fields and hillsides, no load"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17082",
+        "MET Value":5.3,
+        "Activity Description":"Hiking or walking at a normal pace through fields and hillsides, no load"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17085",
+        "MET Value":2.5,
+        "Activity Description":"Bird watching, walking and stopping"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17088",
+        "MET Value":4.5,
+        "Activity Description":"Marching, moderate speed, military, no pack"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17090",
+        "MET Value":8.0,
+        "Activity Description":"Marching rapidly, military, no pack"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17100",
+        "MET Value":3.8,
+        "Activity Description":"Pushing or pulling stroller with child or walking with children, 2.5 to 3.1 mph"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17105",
+        "MET Value":3.8,
+        "Activity Description":"Pushing a wheelchair, non-occupational"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17110",
+        "MET Value":6.5,
+        "Activity Description":"Race walking"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17130",
+        "MET Value":8.0,
+        "Activity Description":"Stair climbing, using or climbing up ladder (Taylor Code 030)"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17131",
+        "MET Value":6.8,
+        "Activity Description":"Stair climbing, general"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17133",
+        "MET Value":4.5,
+        "Activity Description":"Stair climbing, slow pace"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17134",
+        "MET Value":9.3,
+        "Activity Description":"Stair climbing, fast pace, one step at a time"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17136",
+        "MET Value":7.5,
+        "Activity Description":"Stair climbing, two steps at a time"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17138",
+        "MET Value":7.5,
+        "Activity Description":"Stair climbing, ascending and descending stairs"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17140",
+        "MET Value":4.5,
+        "Activity Description":"Using crutches, level ground, general"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17142",
+        "MET Value":7.0,
+        "Activity Description":"Using crutches, fast pace"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17145",
+        "MET Value":4.3,
+        "Activity Description":"Using medical knee scooter"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17150",
+        "MET Value":2.3,
+        "Activity Description":"Walking, household"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17151",
+        "MET Value":2.3,
+        "Activity Description":"Walking, less than 2.0 mph, level, strolling, very slow"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17152",
+        "MET Value":2.8,
+        "Activity Description":"Walking, 2.0 to 2.4 mph, level, slow pace, firm surface"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17160",
+        "MET Value":3.5,
+        "Activity Description":"Walking for pleasure (Taylor Code 010)"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17161",
+        "MET Value":2.5,
+        "Activity Description":"Walking from house to car or bus, from car or bus to go places, from car or bus to and from the worksite"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17162",
+        "MET Value":2.5,
+        "Activity Description":"Walking to neighbor’s house or family’s house for social reasons"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17165",
+        "MET Value":3.0,
+        "Activity Description":"Walking the dog"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17170",
+        "MET Value":3.0,
+        "Activity Description":"Walking, 2.5 mph, firm, level surface"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17180",
+        "MET Value":3.3,
+        "Activity Description":"Walking, 2.5 mph, downhill"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17190",
+        "MET Value":3.8,
+        "Activity Description":"Walking, 2.8 to 3.4 mph, level, moderate pace, firm surface"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17200",
+        "MET Value":4.8,
+        "Activity Description":"Walking, 3.5 to 3.9 mph, level, brisk, firm surface, walking for exercise"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17220",
+        "MET Value":5.5,
+        "Activity Description":"Walking, 4.0 to 4.4 mph (6.4 to 7.0 km\/h), level, firm surface, very brisk pace"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17230",
+        "MET Value":7.0,
+        "Activity Description":"Walking, 4.5 to 4.9 mph, level, firm surface, very, very brisk"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17231",
+        "MET Value":8.5,
+        "Activity Description":"Walking, 5.0 to 5.5 mph (8.8 to 8.9 km\/h), level, firm surface"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17250",
+        "MET Value":3.5,
+        "Activity Description":"Walking, for pleasure, work break (Taylor Code xxx)"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17255",
+        "MET Value":4.0,
+        "Activity Description":"Walking, self-selected speed, indoor track or outdoors, firm surface"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17260",
+        "MET Value":4.8,
+        "Activity Description":"Walking, grass track"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17262",
+        "MET Value":4.5,
+        "Activity Description":"Walking, normal pace, plowed field or sand"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17270",
+        "MET Value":4.0,
+        "Activity Description":"Walking, to work or class (Taylor Code 015)"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17280",
+        "MET Value":2.5,
+        "Activity Description":"Walking, to and from an outhouse"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17302",
+        "MET Value":4.3,
+        "Activity Description":"Walking, for exercise, 2.5 to 3.5 mph (4.0 to 5.6 km\/h), with ski poles, Nordic walking, level, moderate pace"
+    }
+]

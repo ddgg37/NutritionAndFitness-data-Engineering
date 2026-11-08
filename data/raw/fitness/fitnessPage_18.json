@@ -1,0 +1,254 @@
+[
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15142",
+        "MET Value":8.0,
+        "Activity Description":"Coaching, actively playing sport with players"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15150",
+        "MET Value":4.8,
+        "Activity Description":"Cricket, batting, bowling, fielding"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15160",
+        "MET Value":3.3,
+        "Activity Description":"Croquet"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15170",
+        "MET Value":4.0,
+        "Activity Description":"Curling"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15180",
+        "MET Value":2.5,
+        "Activity Description":"Darts, wall or lawn"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15190",
+        "MET Value":6.0,
+        "Activity Description":"Drag racing, pushing or driving a car"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15192",
+        "MET Value":8.5,
+        "Activity Description":"Auto racing, open wheel"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15195",
+        "MET Value":7.8,
+        "Activity Description":"Futsal"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15200",
+        "MET Value":6.0,
+        "Activity Description":"Fencing, general"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15203",
+        "MET Value":9.8,
+        "Activity Description":"Fencing, epee, competitive"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15205",
+        "MET Value":10.5,
+        "Activity Description":"Floorball"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15210",
+        "MET Value":8.0,
+        "Activity Description":"Football, competitive"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15230",
+        "MET Value":8.0,
+        "Activity Description":"Football, touch, flag, general (Taylor Code 510)"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15232",
+        "MET Value":4.0,
+        "Activity Description":"Football, touch, flag, light effort"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15235",
+        "MET Value":2.5,
+        "Activity Description":"Football or baseball, playing catch"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15240",
+        "MET Value":3.0,
+        "Activity Description":"Frisbee playing, general"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15250",
+        "MET Value":8.0,
+        "Activity Description":"Frisbee, ultimate"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15252",
+        "MET Value":3.8,
+        "Activity Description":"Frisbee golf"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15255",
+        "MET Value":4.5,
+        "Activity Description":"Golf, general"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15265",
+        "MET Value":4.3,
+        "Activity Description":"Golf, walking, carrying clubs"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15270",
+        "MET Value":3.5,
+        "Activity Description":"Golf, miniature, driving range"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15285",
+        "MET Value":4.5,
+        "Activity Description":"Golf, walking, pulling clubs"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15290",
+        "MET Value":3.5,
+        "Activity Description":"Golf, using power cart (Taylor Code 070)"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15300",
+        "MET Value":3.8,
+        "Activity Description":"Gymnastics, general"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15310",
+        "MET Value":4.0,
+        "Activity Description":"Hacky sack"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15320",
+        "MET Value":12.0,
+        "Activity Description":"Handball, general (Taylor Code 520)"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15330",
+        "MET Value":8.0,
+        "Activity Description":"Handball, team"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15335",
+        "MET Value":4.0,
+        "Activity Description":"High ropes course, multiple elements"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15340",
+        "MET Value":3.5,
+        "Activity Description":"Hang gliding"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15350",
+        "MET Value":7.8,
+        "Activity Description":"Hockey, field"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15360",
+        "MET Value":8.0,
+        "Activity Description":"Hockey, ice, general"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15362",
+        "MET Value":10.0,
+        "Activity Description":"Hockey, ice, competitive"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15370",
+        "MET Value":5.5,
+        "Activity Description":"Horseback riding, general"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15380",
+        "MET Value":4.5,
+        "Activity Description":"Horse grooming, maintenance, saddling tasks"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15390",
+        "MET Value":5.8,
+        "Activity Description":"Horseback riding, trotting"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15395",
+        "MET Value":7.3,
+        "Activity Description":"Horseback riding, canter or gallop"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15400",
+        "MET Value":3.8,
+        "Activity Description":"Horseback riding, walking"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15402",
+        "MET Value":9.0,
+        "Activity Description":"Horseback riding, jumping"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15403",
+        "MET Value":6.0,
+        "Activity Description":"Horseback riding, reining"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15406",
+        "MET Value":2.1,
+        "Activity Description":"Horseback riding, simulator"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15408",
+        "MET Value":1.8,
+        "Activity Description":"Horse cart, driving, standing or sitting"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15410",
+        "MET Value":3.0,
+        "Activity Description":"Horseshoe pitching, quoits"
+    }
+]

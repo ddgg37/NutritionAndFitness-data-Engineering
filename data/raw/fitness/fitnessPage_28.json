@@ -1,0 +1,38 @@
+[
+    {
+        "Major Heading":"Video Games",
+        "Activity Code":"22160",
+        "MET Value":2.3,
+        "Activity Description":"Video game, light effort (Wii Fit, yoga, bowling, etc)"
+    },
+    {
+        "Major Heading":"Video Games",
+        "Activity Code":"22200",
+        "MET Value":3.0,
+        "Activity Description":"Active video game, motion sensing game\/using upper body (light to moderate effort)"
+    },
+    {
+        "Major Heading":"Video Games",
+        "Activity Code":"22240",
+        "MET Value":4.0,
+        "Activity Description":"Active video game, motion sensing game\/using total body (moderate effort)"
+    },
+    {
+        "Major Heading":"Video Games",
+        "Activity Code":"22280",
+        "MET Value":5.0,
+        "Activity Description":"Active video game, motion sensing game\/using total body (moderate-to-vigorous effort)"
+    },
+    {
+        "Major Heading":"Video Games",
+        "Activity Code":"22320",
+        "MET Value":7.5,
+        "Activity Description":"Active video game, motion sensing game\/using total body, exergames, workouts, dancing (vigorous effort)"
+    },
+    {
+        "Major Heading":"Video Games",
+        "Activity Code":"22360",
+        "MET Value":9.8,
+        "Activity Description":"Conditioning\/exercise virtual reality fitness, vigorous intensity"
+    }
+]

@@ -1,0 +1,254 @@
+[
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18350",
+        "MET Value":3.5,
+        "Activity Description":"Swimming, treading water, moderate effort, general"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18352",
+        "MET Value":2.3,
+        "Activity Description":"Tubing, floating on a river, general"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18355",
+        "MET Value":5.5,
+        "Activity Description":"Water aerobics, water calisthenics, general"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18356",
+        "MET Value":3.8,
+        "Activity Description":"Water aerobics, resistance exercises"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18358",
+        "MET Value":7.5,
+        "Activity Description":"Water aerobics, high intensity"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18360",
+        "MET Value":10.0,
+        "Activity Description":"Water polo"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18365",
+        "MET Value":3.0,
+        "Activity Description":"Water volleyball"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18366",
+        "MET Value":9.8,
+        "Activity Description":"Water jogging, vigorous effort"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18367",
+        "MET Value":2.5,
+        "Activity Description":"Water walking, light effort, slow pace"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18368",
+        "MET Value":4.8,
+        "Activity Description":"Water walking, moderate effort, moderate pace"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18369",
+        "MET Value":6.8,
+        "Activity Description":"Water walking, vigorous effort, brisk pace"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18370",
+        "MET Value":5.0,
+        "Activity Description":"Whitewater rafting, kayaking, or canoeing"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18374",
+        "MET Value":6.5,
+        "Activity Description":"Water running, 30 steps\/min, slow"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18375",
+        "MET Value":7.5,
+        "Activity Description":"Water running, 40 steps\/min, moderate"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18376",
+        "MET Value":8.5,
+        "Activity Description":"Water running, 50 steps\/min, fast"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18377",
+        "MET Value":9.8,
+        "Activity Description":"Water running, 60 steps\/min, very fast"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18380",
+        "MET Value":5.0,
+        "Activity Description":"Windsurfing, not pumping for speed"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18385",
+        "MET Value":11.0,
+        "Activity Description":"Windsurfing or kitesurfing, crossing trial"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18390",
+        "MET Value":14.0,
+        "Activity Description":"Windsurfing, competition, pumping for speed"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18404",
+        "MET Value":2.8,
+        "Activity Description":"Aquatic cycling, 25 W, 40-50 RPM"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18408",
+        "MET Value":4.8,
+        "Activity Description":"Aquatic cycling, 25 W, 60-70 RPM"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18412",
+        "MET Value":3.8,
+        "Activity Description":"Aquatic cycling, 50 W, 40-50 RPM"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18416",
+        "MET Value":6.0,
+        "Activity Description":"Aquatic cycling, 50 W, 60-70 RPM"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18420",
+        "MET Value":5.0,
+        "Activity Description":"Aquatic cycling, 75 W, 40-50 RPM"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18424",
+        "MET Value":6.3,
+        "Activity Description":"Aquatic cycling, 75 W, 60-70 RPM"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18428",
+        "MET Value":6.3,
+        "Activity Description":"Aquatic cycling, 100 W, 40-50 RPM"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18432",
+        "MET Value":7.5,
+        "Activity Description":"Aquatic cycling, 100 W, 60-70 RPM"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18436",
+        "MET Value":8.5,
+        "Activity Description":"Aquatic cycling, 80-89 RPM"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18440",
+        "MET Value":10.3,
+        "Activity Description":"Aquatic cycling, 90+ RPM"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19005",
+        "MET Value":7.5,
+        "Activity Description":"Dog sledding, mushing"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19006",
+        "MET Value":2.5,
+        "Activity Description":"Dog sledding, passenger"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19010",
+        "MET Value":6.0,
+        "Activity Description":"Moving icehouse, set up\/drill holes"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19011",
+        "MET Value":2.0,
+        "Activity Description":"Ice fishing"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19018",
+        "MET Value":14.0,
+        "Activity Description":"Skating, ice dancing"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19020",
+        "MET Value":5.5,
+        "Activity Description":"Skating, ice, 9 mph or less"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19030",
+        "MET Value":7.0,
+        "Activity Description":"Skating, ice, general (Taylor Code 360)"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19040",
+        "MET Value":9.0,
+        "Activity Description":"Skating, ice, rapidly, more than 9 mph but not competitive"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19045",
+        "MET Value":9.0,
+        "Activity Description":"Skating Treadmill, 6 - 6.9 mph, 2% grade"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19046",
+        "MET Value":10.0,
+        "Activity Description":"Skating Treadmill, 7 - 7.9 mph, 2% grade"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19047",
+        "MET Value":10.5,
+        "Activity Description":"Skating Treadmill, 8 - 8.9 mph, 2% grade"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19048",
+        "MET Value":11.0,
+        "Activity Description":"Skating Treadmill, 9 - 9.9 mph, 2% grade"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19050",
+        "MET Value":13.8,
+        "Activity Description":"Skating, speed, competitive"
+    }
+]

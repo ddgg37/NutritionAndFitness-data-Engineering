@@ -1,0 +1,254 @@
+[
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19060",
+        "MET Value":7.0,
+        "Activity Description":"Ski jumping, climb up carrying skis"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19075",
+        "MET Value":7.0,
+        "Activity Description":"Skiing, general"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19080",
+        "MET Value":6.8,
+        "Activity Description":"Skiing, cross country, 2.5 mph, slow or light effort, ski walking"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19090",
+        "MET Value":8.5,
+        "Activity Description":"Skiing, cross country, 4.0-4.9 mph, moderate speed and effort, general"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19100",
+        "MET Value":11.3,
+        "Activity Description":"Skiing, cross country, 5.0-7.9 mph, brisk speed, vigorous effort"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19110",
+        "MET Value":14.0,
+        "Activity Description":"Skiing, cross country, elite skier, >8.0-11.9 mph, racing"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19112",
+        "MET Value":16.0,
+        "Activity Description":"Skiing, cross country, 12-16 mph, elite skier, racing"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19115",
+        "MET Value":9.5,
+        "Activity Description":"Skiing, cross-country skiing high-intensity training"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19130",
+        "MET Value":15.5,
+        "Activity Description":"Skiing, cross country, hard snow, uphill, maximum, snow mountaineering"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19135",
+        "MET Value":13.3,
+        "Activity Description":"Skiing, cross-country, skating"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19140",
+        "MET Value":13.5,
+        "Activity Description":"Skiing, cross-country, biathlon, skating technique"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19142",
+        "MET Value":12.8,
+        "Activity Description":"Biathlon training, 5 degree incline, 8 km\/h (5 mph), with\/without rifle"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19144",
+        "MET Value":12.8,
+        "Activity Description":"Biathlon training, 5 degree incline, 10.7 km\/h (5 mph), with\/without rifle"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19146",
+        "MET Value":9.3,
+        "Activity Description":"Skiing, slalom"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19150",
+        "MET Value":4.3,
+        "Activity Description":"Skiing, downhill, alpine or snowboarding, light effort, active time only"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19160",
+        "MET Value":6.3,
+        "Activity Description":"Skiing, downhill, alpine or snowboarding, moderate effort, general, active time only"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19170",
+        "MET Value":8.0,
+        "Activity Description":"Skiing, downhill, alpine or snowboarding, vigorous effort, active time only"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19174",
+        "MET Value":7.3,
+        "Activity Description":"Skiing, Alpine skiing high-intensity training"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19180",
+        "MET Value":7.0,
+        "Activity Description":"Sledding, tobogganing, bobsledding, luge (Taylor Code 370)"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19190",
+        "MET Value":5.3,
+        "Activity Description":"Snow shoeing, moderate effort"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19192",
+        "MET Value":10.0,
+        "Activity Description":"Snow shoeing, vigorous effort"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19200",
+        "MET Value":3.8,
+        "Activity Description":"Snowmobiling, driving, moderate pace, flat land"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19201",
+        "MET Value":7.5,
+        "Activity Description":"Snowboarding, recreational, moderate pace, mountain"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19202",
+        "MET Value":2.0,
+        "Activity Description":"Snowmobiling, passenger, light"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19252",
+        "MET Value":5.3,
+        "Activity Description":"Snow shoveling, by hand, moderate effort"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19254",
+        "MET Value":7.5,
+        "Activity Description":"Snow shoveling, by hand, vigorous effort"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19260",
+        "MET Value":2.5,
+        "Activity Description":"Snow blower, walking and pushing"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19300",
+        "MET Value":12.5,
+        "Activity Description":"Skiing, roller, elite racers"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19305",
+        "MET Value":5.5,
+        "Activity Description":"Rollerskiing, 10 - 12.9 km\/h, no incline"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19310",
+        "MET Value":6.8,
+        "Activity Description":"Rollerskiing, 13 - 16.9 km\/h, no incline"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19315",
+        "MET Value":8.3,
+        "Activity Description":"Rollerskiing, 17 - 19.9 km\/h, no incline"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19320",
+        "MET Value":10.5,
+        "Activity Description":"Rollerskiing, 20 - 23.9 km\/h, no incline"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19325",
+        "MET Value":15.0,
+        "Activity Description":"Rollerskiing, 24 - 27.9 km\/h, no incline"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19330",
+        "MET Value":12.5,
+        "Activity Description":"Rollerskiing, 10-15 km\/h, 2-5 degree incline"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19335",
+        "MET Value":14.3,
+        "Activity Description":"Rollerskiing, 16-22 km\/h, 2-5 degree incline"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19340",
+        "MET Value":12.3,
+        "Activity Description":"Rollerskiing, 6-9 km\/h, 6-10 degree incline"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19345",
+        "MET Value":16.0,
+        "Activity Description":"Rollerskiing, >10 km\/h, 6-10 degree incline"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19400",
+        "MET Value":9.0,
+        "Activity Description":"Mountaineering, downhill climbing, walking down with rope"
+    },
+    {
+        "Major Heading":"Winter Activities",
+        "Activity Code":"19405",
+        "MET Value":10.3,
+        "Activity Description":"Mountaineering, downhill climbing\/cross-country skiing"
+    },
+    {
+        "Major Heading":"Religious Activities",
+        "Activity Code":"20000",
+        "MET Value":1.0,
+        "Activity Description":"Sitting in church, in service, attending a ceremony, sitting quietly"
+    },
+    {
+        "Major Heading":"Religious Activities",
+        "Activity Code":"20001",
+        "MET Value":2.0,
+        "Activity Description":"Sitting, playing an instrument at church"
+    },
+    {
+        "Major Heading":"Religious Activities",
+        "Activity Code":"20005",
+        "MET Value":1.8,
+        "Activity Description":"Sitting in church, talking or singing, attending a ceremony, sitting, active participation"
+    }
+]

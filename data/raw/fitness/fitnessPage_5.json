@@ -1,0 +1,254 @@
+[
+    {
+        "Major Heading":"Dancing",
+        "Activity Code":"03093",
+        "MET Value":5.5,
+        "Activity Description":"Square Dancing, American Western, country"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04001",
+        "MET Value":3.5,
+        "Activity Description":"Fishing, general"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04005",
+        "MET Value":4.5,
+        "Activity Description":"Fishing, crab fishing"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04007",
+        "MET Value":4.0,
+        "Activity Description":"Fishing, catching fish with hands"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04010",
+        "MET Value":4.3,
+        "Activity Description":"Fishing related, digging worms, with shovel"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04020",
+        "MET Value":4.0,
+        "Activity Description":"Fishing from river bank and walking"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04030",
+        "MET Value":2.0,
+        "Activity Description":"Fishing from boat or canoe, sitting"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04040",
+        "MET Value":3.5,
+        "Activity Description":"Fishing from river bank, standing (Taylor Code 660)"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04050",
+        "MET Value":6.0,
+        "Activity Description":"Fishing in stream, in waders (Taylor Code 670)"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04060",
+        "MET Value":2.0,
+        "Activity Description":"Fishing, ice, sitting"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04061",
+        "MET Value":1.8,
+        "Activity Description":"Fishing, jig or line, standing, general"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04062",
+        "MET Value":3.5,
+        "Activity Description":"Fishing, dip net, setting net and retrieving fish, general"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04063",
+        "MET Value":3.8,
+        "Activity Description":"Fishing, set net, setting net and retrieving fish, general"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04064",
+        "MET Value":3.0,
+        "Activity Description":"Fishing, fishing wheel, setting net and retrieving fish, general"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04065",
+        "MET Value":2.3,
+        "Activity Description":"Fishing with a spear, standing"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04070",
+        "MET Value":2.5,
+        "Activity Description":"Hunting, bow and arrow or crossbow"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04080",
+        "MET Value":6.0,
+        "Activity Description":"Hunting, deer, elk, large game (Taylor Code 170)"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04081",
+        "MET Value":9.8,
+        "Activity Description":"Hunting large game, dragging carcass"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04083",
+        "MET Value":4.0,
+        "Activity Description":"Hunting large marine animals"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04085",
+        "MET Value":2.5,
+        "Activity Description":"Hunting, large game from a hunting stand, limited walking"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04086",
+        "MET Value":2.0,
+        "Activity Description":"Hunting large game from a car, plane, or boat"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04090",
+        "MET Value":2.5,
+        "Activity Description":"Hunting, duck, wading"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04095",
+        "MET Value":3.0,
+        "Activity Description":"Hunting flying fox, squirrel"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04100",
+        "MET Value":5.0,
+        "Activity Description":"Hunting, general"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04110",
+        "MET Value":6.0,
+        "Activity Description":"Hunting, pheasants or grouse (Taylor Code 680)"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04115",
+        "MET Value":3.3,
+        "Activity Description":"Hunting birds"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04120",
+        "MET Value":5.0,
+        "Activity Description":"Hunting, rabbit, squirrel, prairie chick, raccoon, small game (Taylor Code 690)"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04123",
+        "MET Value":3.3,
+        "Activity Description":"Hunting pigs, wild"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04124",
+        "MET Value":2.0,
+        "Activity Description":"Trapping game, general"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04125",
+        "MET Value":9.5,
+        "Activity Description":"Hunting - hiking with hunting gear"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04130",
+        "MET Value":2.5,
+        "Activity Description":"Pistol shooting or trap shooting, standing"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04140",
+        "MET Value":2.3,
+        "Activity Description":"Rifle exercises, shooting, lying down"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04145",
+        "MET Value":2.5,
+        "Activity Description":"Rifle exercises, shooting, kneeling or standing"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04150",
+        "MET Value":2.8,
+        "Activity Description":"Foraging, 0-9.9kg backpack"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04152",
+        "MET Value":3.0,
+        "Activity Description":"Foraging, 10-15kg backpack"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04160",
+        "MET Value":1.0,
+        "Activity Description":"Sitting in boat, passenger"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04164",
+        "MET Value":1.5,
+        "Activity Description":"Standing in boat"
+    },
+    {
+        "Major Heading":"Fishing & Hunting",
+        "Activity Code":"04168",
+        "MET Value":3.3,
+        "Activity Description":"Activities in a boat, lifting, lowering"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05010",
+        "MET Value":3.3,
+        "Activity Description":"Cleaning, sweeping carpet or floors, general"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05011",
+        "MET Value":2.3,
+        "Activity Description":"Cleaning, sweeping, slow, light effort"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05012",
+        "MET Value":3.8,
+        "Activity Description":"Cleaning, sweeping, fast, moderate effort"
+    },
+    {
+        "Major Heading":"Home Activities",
+        "Activity Code":"05020",
+        "MET Value":3.5,
+        "Activity Description":"Cleaning heavy or major (e.g., wash car, clean garage), moderate effort"
+    }
+]

@@ -1,0 +1,200 @@
+[
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02280",
+        "MET Value":7.9,
+        "Activity Description":"Virtual Reality Fitness, Supernatural™ “Flow”, “Boxing\" vigorous intensity"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02284",
+        "MET Value":9.3,
+        "Activity Description":"ExerCube, workout series"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02288",
+        "MET Value":13.0,
+        "Activity Description":"Blackbox Immersive virtual reality exergaming system, vigorous intensity"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02300",
+        "MET Value":3.0,
+        "Activity Description":"Wand exercise, Life-Build-Line"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02310",
+        "MET Value":6.5,
+        "Activity Description":"Zumba, group class"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02315",
+        "MET Value":5.5,
+        "Activity Description":"Zumba, home video"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02340",
+        "MET Value":2.8,
+        "Activity Description":"Sit to stand exercise, 6-12 times\/min"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02344",
+        "MET Value":4.0,
+        "Activity Description":"Sit to stand exercise, 18-24 times\/min"
+    },
+    {
+        "Major Heading":"Dancing",
+        "Activity Code":"03005",
+        "MET Value":6.0,
+        "Activity Description":"Afro-Cuban salsa (Cuban cha-cha-cha, mambo, Afro rumba, contratiempo son steps, orisha\/santo movements)"
+    },
+    {
+        "Major Heading":"Dancing",
+        "Activity Code":"03010",
+        "MET Value":5.0,
+        "Activity Description":"Ballet, modern, or jazz general, rehearsal or class"
+    },
+    {
+        "Major Heading":"Dancing",
+        "Activity Code":"03011",
+        "MET Value":6.3,
+        "Activity Description":"Ballet exercises (plie, tendus, jetes, rond de Jambes, fondus, grand battement, grand adage, sautes, temp Leve's)"
+    },
+    {
+        "Major Heading":"Dancing",
+        "Activity Code":"03012",
+        "MET Value":6.8,
+        "Activity Description":"Ballet, modern, or jazz, performance, vigorous effort"
+    },
+    {
+        "Major Heading":"Dancing",
+        "Activity Code":"03014",
+        "MET Value":4.8,
+        "Activity Description":"Tap"
+    },
+    {
+        "Major Heading":"Dancing",
+        "Activity Code":"03025",
+        "MET Value":4.5,
+        "Activity Description":"Ethnic or cultural dancing (e.g. Greek, Middle Eastern, hula, salsa, merengue, bamba y plena, flamenco, belly, and swing)"
+    },
+    {
+        "Major Heading":"Dancing",
+        "Activity Code":"03028",
+        "MET Value":5.5,
+        "Activity Description":"Chinese square dance, Ballet & Tibetan dance"
+    },
+    {
+        "Major Heading":"Dancing",
+        "Activity Code":"03029",
+        "MET Value":7.3,
+        "Activity Description":"Chinese square dance, aerobic dance"
+    },
+    {
+        "Major Heading":"Dancing",
+        "Activity Code":"03030",
+        "MET Value":5.5,
+        "Activity Description":"Ballroom dancing, fast (Taylor Code 125)"
+    },
+    {
+        "Major Heading":"Dancing",
+        "Activity Code":"03031",
+        "MET Value":9.8,
+        "Activity Description":"Nightclub or folk dancing, vigorous effort (e.g., nightclub, disco, folk, line dancing, Irish step dancing, polka, contra)"
+    },
+    {
+        "Major Heading":"Dancing",
+        "Activity Code":"03033",
+        "MET Value":5.0,
+        "Activity Description":"Folk dancing, moderate effort"
+    },
+    {
+        "Major Heading":"Dancing",
+        "Activity Code":"03038",
+        "MET Value":11.3,
+        "Activity Description":"Ballroom dancing, competitive, general ballroom dance, DanceSport competition (modern waltz, tango, Viennese waltz, slow fox, quick step, samba, chacha, rumba, Dancing 03039 13.0 paso doble, jive)"
+    },
+    {
+        "Major Heading":"Dancing",
+        "Activity Code":"03040",
+        "MET Value":3.0,
+        "Activity Description":"Ballroom, slow, examples: waltz, foxtrot, slow dancing, samba tango, rumba, 19th century dance, mambo, cha cha"
+    },
+    {
+        "Major Heading":"Dancing",
+        "Activity Code":"03042",
+        "MET Value":6.0,
+        "Activity Description":"Ballroom Dance, Recreational (Waltz, Foxtrot, Cha-cha, Swing)"
+    },
+    {
+        "Major Heading":"Dancing",
+        "Activity Code":"03050",
+        "MET Value":5.5,
+        "Activity Description":"Anishinaabe Jingle dancing, brisk pace, other traditional American Indian dancing performed by women, moderate effort Caribbean dance (Abakua, Beguine, Bellair, Bongo, Brukin’s, Caribbean Quadrills, Dinki Mini, Gere, Gumbay, Ibo, Jonkonnu, Dancing 03060 3.5 Kumina, Oreisha, Jambu)"
+    },
+    {
+        "Major Heading":"Dancing",
+        "Activity Code":"03070",
+        "MET Value":3.8,
+        "Activity Description":"Contemporary dancing, general"
+    },
+    {
+        "Major Heading":"Dancing",
+        "Activity Code":"03072",
+        "MET Value":4.3,
+        "Activity Description":"Contemporary dancing, nightclub"
+    },
+    {
+        "Major Heading":"Dancing",
+        "Activity Code":"03075",
+        "MET Value":8.5,
+        "Activity Description":"Flamenco dance"
+    },
+    {
+        "Major Heading":"Dancing",
+        "Activity Code":"03078",
+        "MET Value":4.5,
+        "Activity Description":"Jazz dancing, general"
+    },
+    {
+        "Major Heading":"Dancing",
+        "Activity Code":"03080",
+        "MET Value":10.3,
+        "Activity Description":"Musical Theater, Singing\/dancing"
+    },
+    {
+        "Major Heading":"Dancing",
+        "Activity Code":"03085",
+        "MET Value":5.8,
+        "Activity Description":"Polynesian dance, Hawaiian hula slow, Maori haka, Tongan"
+    },
+    {
+        "Major Heading":"Dancing",
+        "Activity Code":"03086",
+        "MET Value":7.0,
+        "Activity Description":"Polynesian dance, Hawaiian hula fast, Samoan sasa, Fijian style fast, Filipino Tinikling"
+    },
+    {
+        "Major Heading":"Dancing",
+        "Activity Code":"03087",
+        "MET Value":8.8,
+        "Activity Description":"Polynesian dance, Samoan slap, Tahitian"
+    },
+    {
+        "Major Heading":"Dancing",
+        "Activity Code":"03090",
+        "MET Value":4.8,
+        "Activity Description":"Salsa Dancing, with partner"
+    },
+    {
+        "Major Heading":"Dancing",
+        "Activity Code":"03091",
+        "MET Value":6.3,
+        "Activity Description":"Salsa dancing, to a video"
+    }
+]

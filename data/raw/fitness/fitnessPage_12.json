@@ -1,0 +1,206 @@
+[
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11050",
+        "MET Value":8.0,
+        "Activity Description":"Carrying heavy loads (e.g., bricks, tools)"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11060",
+        "MET Value":8.0,
+        "Activity Description":"Carrying moderate loads up stairs, moving boxes, 25-49 lbs"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11070",
+        "MET Value":4.0,
+        "Activity Description":"Chambermaid, hotel housekeeper, making bed, cleaning bathroom, pushing cart"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11072",
+        "MET Value":4.3,
+        "Activity Description":"Cleaning, vacuuming commercial space"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11080",
+        "MET Value":5.3,
+        "Activity Description":"Coal mining, drilling coal, rock"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11090",
+        "MET Value":5.0,
+        "Activity Description":"Coal mining, erecting supports"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11100",
+        "MET Value":5.5,
+        "Activity Description":"Coal mining, general"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11110",
+        "MET Value":6.3,
+        "Activity Description":"Coal mining, shoveling coal, by hand"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11115",
+        "MET Value":2.5,
+        "Activity Description":"Cook, chef"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11120",
+        "MET Value":4.0,
+        "Activity Description":"Construction, outside, remodeling, new structures (e.g., roof repair, miscellaneous)"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11124",
+        "MET Value":2.3,
+        "Activity Description":"Construction, rebar, bar bending\/fixing"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11125",
+        "MET Value":2.3,
+        "Activity Description":"Custodial work, light effort (e.g., cleaning sink and toilet, dusting, vacuuming, light cleaning) Custodial work, moderate effort (e.g., buffing floors with electric buffer, feathering or sweeping arena floors, mopping, taking Occupation 11126 3.8 out the trash, vaccuming)"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11130",
+        "MET Value":3.3,
+        "Activity Description":"Electrical work (e.g., hook up wire, tapping splicing); plumbing moved to11516"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11135",
+        "MET Value":1.8,
+        "Activity Description":"Engineer (e.g., mechanical or electrical)"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11145",
+        "MET Value":7.8,
+        "Activity Description":"Farming, vigorous effort (e.g., baling hay, cleaning barn), includes former code 11200 Farming, moderate effort (e.g., feeding animals, chasing cattle by walking and\/or horseback, spreading manure, harvesting Occupation 11146 4.8 crops)"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11147",
+        "MET Value":2.0,
+        "Activity Description":"Farming, light effort, (e.g., cleaning animal sheds, preparing animal feed)"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11170",
+        "MET Value":2.8,
+        "Activity Description":"Farming, driving tasks (e.g., driving tractor or harvester)"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11180",
+        "MET Value":3.5,
+        "Activity Description":"Farming, feeding small animals"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11190",
+        "MET Value":4.3,
+        "Activity Description":"Farming, feeding cattle, horses"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11191",
+        "MET Value":4.3,
+        "Activity Description":"Farming, hauling water for animals, fetching water from well or stream Farming, taking care of animals (e.g., grooming, brushing, shearing sheep, assisting with birthing, medical care, branding), Occupation 11192 4.5 general"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11195",
+        "MET Value":3.8,
+        "Activity Description":"Farming, rice, planting, grain milling activities"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11210",
+        "MET Value":3.5,
+        "Activity Description":"Farming, milking by hand, cleaning pails, moderate effort"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11220",
+        "MET Value":1.3,
+        "Activity Description":"Farming, milking by machine, light effort"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11222",
+        "MET Value":3.0,
+        "Activity Description":"Farming, milking Cows, full milking process, modern milking parlor with milking machines"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11240",
+        "MET Value":8.0,
+        "Activity Description":"Fire fighter, general"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11244",
+        "MET Value":6.8,
+        "Activity Description":"Fire fighter, rescue victim, automobile accident, using pike pole"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11245",
+        "MET Value":8.0,
+        "Activity Description":"Fire fighter, raising and climbing ladder with full gear, simulated fire suppression"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11246",
+        "MET Value":9.0,
+        "Activity Description":"Fire fighter, hauling hoses on ground, carrying\/hoisting equipment, breaking down walls etc., wearing full gear"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11247",
+        "MET Value":3.5,
+        "Activity Description":"Fishing, commercial, light effort"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11248",
+        "MET Value":5.0,
+        "Activity Description":"Fishing, commercial, moderate effort"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11250",
+        "MET Value":17.5,
+        "Activity Description":"Forestry, ax chopping, very fast, 1.25 kg axe, 51 blows\/min, extremely vigorous effort"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11260",
+        "MET Value":5.0,
+        "Activity Description":"Forestry, ax chopping, slow, 1.25 kg axe, 19 blows\/min, moderate effort"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11262",
+        "MET Value":8.0,
+        "Activity Description":"Forestry, ax chopping, fast, 1.25 kg axe, 35 blows\/min, vigorous effort"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11264",
+        "MET Value":5.0,
+        "Activity Description":"Forestry, moderate effort (e.g., sawing wood with power saw, weeding, hoeing) Forestry, vigorous effort (e.g., barking, felling, or trimming trees, carrying or stacking logs, planting seeds, sawing lumber by Occupation 11266 8.5 hand )"
+    }
+]

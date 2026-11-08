@@ -1,0 +1,248 @@
+[
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15420",
+        "MET Value":12.0,
+        "Activity Description":"Jai alai"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15425",
+        "MET Value":5.3,
+        "Activity Description":"Martial Arts, different types, slower pace, novice performers, practice"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15430",
+        "MET Value":10.3,
+        "Activity Description":"Martial Arts, different types, moderate pace (e.g., judo, jujitsu, karate, kick boxing, tae kwon do, tai-bo, Muay Thai boxing)"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15432",
+        "MET Value":14.3,
+        "Activity Description":"Taekwondo, combat simulation"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15433",
+        "MET Value":11.3,
+        "Activity Description":"Judo"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15440",
+        "MET Value":4.0,
+        "Activity Description":"Juggling"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15444",
+        "MET Value":6.5,
+        "Activity Description":"Kendo, kihon-keiko style, moderate intensity"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15445",
+        "MET Value":9.6,
+        "Activity Description":"Kendo, kirikaeshi style, high intensity"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15446",
+        "MET Value":11.3,
+        "Activity Description":"Kendo, kakari keiko style, very high intensity"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15450",
+        "MET Value":7.0,
+        "Activity Description":"Kickball"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15455",
+        "MET Value":5.5,
+        "Activity Description":"Kung Fu Gymnastics"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15457",
+        "MET Value":7.3,
+        "Activity Description":"Kickboxing"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15460",
+        "MET Value":8.0,
+        "Activity Description":"Lacrosse"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15465",
+        "MET Value":3.3,
+        "Activity Description":"Lawn bowling, bocce ball, outdoor"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15470",
+        "MET Value":4.0,
+        "Activity Description":"Motocross, off-road motor sports, all-terrain vehicle, general"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15475",
+        "MET Value":5.3,
+        "Activity Description":"Motorcycle racing, Supormoto racing"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15477",
+        "MET Value":7.0,
+        "Activity Description":"Netball"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15480",
+        "MET Value":9.0,
+        "Activity Description":"Orienteering"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15490",
+        "MET Value":10.0,
+        "Activity Description":"Paddleball, competitive"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15500",
+        "MET Value":6.0,
+        "Activity Description":"Paddleball, casual, general (Taylor Code 460)"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15503",
+        "MET Value":1.8,
+        "Activity Description":"Paragliding, moderate altitude"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15506",
+        "MET Value":6.5,
+        "Activity Description":"Prusik climbing"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15510",
+        "MET Value":8.0,
+        "Activity Description":"Polo, on horseback"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15520",
+        "MET Value":10.0,
+        "Activity Description":"Racquetball, competitive"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15525",
+        "MET Value":10.3,
+        "Activity Description":"Race Walking, 3.1 m\/s (6.9 mph)"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15527",
+        "MET Value":13.8,
+        "Activity Description":"Race Walking, 3.7 m\/s (8.3 mph)"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15528",
+        "MET Value":15.5,
+        "Activity Description":"Race Walking, racing speed, 4.0 m\/s (8.95 mph)"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15530",
+        "MET Value":7.0,
+        "Activity Description":"Racquetball, general (Taylor Code 470)"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15533",
+        "MET Value":8.0,
+        "Activity Description":"Rock or mountain climbing (Taylor Code 060), (formerly code 17120)"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15534",
+        "MET Value":8.8,
+        "Activity Description":"Rock climbing, free boulder"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15535",
+        "MET Value":7.3,
+        "Activity Description":"Rock climbing, ascending rock, high difficulty"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15536",
+        "MET Value":10.5,
+        "Activity Description":"Rock climbing, speed climbing, very difficult"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15537",
+        "MET Value":5.8,
+        "Activity Description":"Rock climbing, ascending or traversing rock, low-to-moderate difficulty"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15538",
+        "MET Value":10.5,
+        "Activity Description":"Rock climbing, treadwall, 4-6 m\/min"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15539",
+        "MET Value":10.5,
+        "Activity Description":"Rock climbing, treadwall, 7-10 m\/min"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15540",
+        "MET Value":5.0,
+        "Activity Description":"Rock climbing, rappelling,"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15542",
+        "MET Value":4.0,
+        "Activity Description":"Rodeo sports, general, light effort"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15544",
+        "MET Value":5.5,
+        "Activity Description":"Rodeo sports, general, moderate effort"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15546",
+        "MET Value":7.0,
+        "Activity Description":"Rodeo sports, general, vigorous effort"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15550",
+        "MET Value":12.3,
+        "Activity Description":"Rope jumping, fast pace, 120-160 skips\/min"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15551",
+        "MET Value":11.8,
+        "Activity Description":"Rope jumping, moderate pace, general, 100 to 120 skips\/min, 2 foot skip, plain bounce"
+    }
+]

@@ -1,0 +1,254 @@
+[
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15552",
+        "MET Value":8.3,
+        "Activity Description":"Rope jumping, slow pace, < 100 skips\/min, 2 foot skip, rhythm bounce"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15554",
+        "MET Value":10.0,
+        "Activity Description":"Rope jumping, double under or more"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15560",
+        "MET Value":8.3,
+        "Activity Description":"Rugby, union, team, competitive"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15562",
+        "MET Value":6.3,
+        "Activity Description":"Rugby, touch, non-competitive"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15570",
+        "MET Value":3.0,
+        "Activity Description":"Shuffleboard"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15580",
+        "MET Value":5.0,
+        "Activity Description":"Skateboarding, general, moderate effort"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15582",
+        "MET Value":6.0,
+        "Activity Description":"Skateboarding, competitive, vigorous effort"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15590",
+        "MET Value":7.0,
+        "Activity Description":"Skating, roller (Taylor Code 360)"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15591",
+        "MET Value":7.5,
+        "Activity Description":"Roller blading, in-line skating, 14.4 km\/h (9.0 mph), recreational pace"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15592",
+        "MET Value":9.8,
+        "Activity Description":"Roller blading, in-line skating, 17.7 km\/h (11.0 mph), moderate pace, exercise training"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15593",
+        "MET Value":12.3,
+        "Activity Description":"Roller blading, in-line skating, 21.0 to 21.7 km\/h (13.0 to 13.6 mph), fast pace, exercise training"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15594",
+        "MET Value":15.5,
+        "Activity Description":"Rollerblading, in-line skating, 24.0 km\/h (15.0 mph), maximal effort"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15595",
+        "MET Value":6.8,
+        "Activity Description":"Skateboard, longboard, 13.3 km\/h, slow speed"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15596",
+        "MET Value":8.3,
+        "Activity Description":"Skateboard, longboard, 16.2 km\/h, typical speed"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15597",
+        "MET Value":10.5,
+        "Activity Description":"Skateboard, longboard, 18.4 km\/h, fast speed"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15600",
+        "MET Value":3.5,
+        "Activity Description":"Skydiving, base-jumping, bungee jumping"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15605",
+        "MET Value":9.5,
+        "Activity Description":"Soccer, competitive"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15610",
+        "MET Value":7.0,
+        "Activity Description":"Soccer, casual, general (Taylor Code 540)"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15615",
+        "MET Value":3.5,
+        "Activity Description":"Walking football\/soccer"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15620",
+        "MET Value":5.0,
+        "Activity Description":"Softball or baseball, fast or slow pitch, general, moderate effort (Taylor Code 440)"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15625",
+        "MET Value":4.0,
+        "Activity Description":"Softball, practice"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15630",
+        "MET Value":4.0,
+        "Activity Description":"Softball, officiating"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15640",
+        "MET Value":6.0,
+        "Activity Description":"Softball, pitching"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15645",
+        "MET Value":3.3,
+        "Activity Description":"Sports spectator, very excited, emotional, physically moving"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15650",
+        "MET Value":12.0,
+        "Activity Description":"Squash (Taylor Code 530)"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15652",
+        "MET Value":7.3,
+        "Activity Description":"Squash, general"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15660",
+        "MET Value":4.0,
+        "Activity Description":"Table tennis, ping pong (Taylor Code 410)"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15670",
+        "MET Value":3.3,
+        "Activity Description":"Tai chi, qi gong, general"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15672",
+        "MET Value":1.5,
+        "Activity Description":"Tai chi, qi gong, sitting, light effort"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15674",
+        "MET Value":6.0,
+        "Activity Description":"Tai chi chuan, Yang style"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15675",
+        "MET Value":6.8,
+        "Activity Description":"Tennis, general, moderate effort"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15676",
+        "MET Value":8.0,
+        "Activity Description":"Tennis, general, competitive"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15680",
+        "MET Value":6.0,
+        "Activity Description":"Tennis, doubles (Taylor Code 430)"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15685",
+        "MET Value":4.5,
+        "Activity Description":"Tennis, doubles"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15690",
+        "MET Value":8.0,
+        "Activity Description":"Tennis, singles (Taylor Code 420)"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15695",
+        "MET Value":5.0,
+        "Activity Description":"Tennis, hitting balls, non-game play, moderate effort"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15700",
+        "MET Value":6.3,
+        "Activity Description":"Trampoline, recreational"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15702",
+        "MET Value":10.3,
+        "Activity Description":"Trampoline, competitive"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15710",
+        "MET Value":4.0,
+        "Activity Description":"Volleyball (Taylor Code 400)"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15711",
+        "MET Value":6.0,
+        "Activity Description":"Volleyball, competitive, in gymnasium"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15720",
+        "MET Value":3.0,
+        "Activity Description":"Volleyball, non-competitive, 6 - 9 member team, general"
+    },
+    {
+        "Major Heading":"Sports",
+        "Activity Code":"15725",
+        "MET Value":8.0,
+        "Activity Description":"Volleyball, beach, in sand"
+    }
+]

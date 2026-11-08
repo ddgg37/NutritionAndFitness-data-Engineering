@@ -1,0 +1,254 @@
+[
+    {
+        "Major Heading":"Inactivity",
+        "Activity Code":"07041",
+        "MET Value":1.5,
+        "Activity Description":"Standing (fidgeting)"
+    },
+    {
+        "Major Heading":"Inactivity",
+        "Activity Code":"07045",
+        "MET Value":1.3,
+        "Activity Description":"Standing watching television"
+    },
+    {
+        "Major Heading":"Inactivity",
+        "Activity Code":"07050",
+        "MET Value":1.5,
+        "Activity Description":"Reclining, writing"
+    },
+    {
+        "Major Heading":"Inactivity",
+        "Activity Code":"07060",
+        "MET Value":1.3,
+        "Activity Description":"Reclining, talking or talking on phone"
+    },
+    {
+        "Major Heading":"Inactivity",
+        "Activity Code":"07070",
+        "MET Value":1.3,
+        "Activity Description":"Reclining, reading"
+    },
+    {
+        "Major Heading":"Inactivity",
+        "Activity Code":"07075",
+        "MET Value":1.0,
+        "Activity Description":"Meditating"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08009",
+        "MET Value":4.1,
+        "Activity Description":"Carrying, loading or stacking wood, loading\/unloading or carrying lumber, light-to- moderate effort"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08010",
+        "MET Value":5.5,
+        "Activity Description":"Carrying, loading or stacking wood, loading\/unloading or carrying lumber, moderate effort"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08019",
+        "MET Value":4.5,
+        "Activity Description":"Chopping wood, splitting logs, moderate effort"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08020",
+        "MET Value":6.5,
+        "Activity Description":"Chopping wood, splitting logs, vigorous effort"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08025",
+        "MET Value":3.5,
+        "Activity Description":"Clearing light brush, thinning garden, moderate effort"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08030",
+        "MET Value":6.3,
+        "Activity Description":"Clearing land, haul brush, undergrowth, or ground, vigorous effort"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08040",
+        "MET Value":5.0,
+        "Activity Description":"Digging sandbox, shoveling sand"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08045",
+        "MET Value":3.5,
+        "Activity Description":"Digging, spading, filling garden, composting, light-to-moderate effort"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08050",
+        "MET Value":5.0,
+        "Activity Description":"Digging, spading, filling garden, composting (Taylor Code 590)"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08052",
+        "MET Value":7.3,
+        "Activity Description":"Digging, spading, filling garden, composting, vigorous effort"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08055",
+        "MET Value":2.8,
+        "Activity Description":"Driving tractor"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08057",
+        "MET Value":8.3,
+        "Activity Description":"Felling trees, large size"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08058",
+        "MET Value":5.3,
+        "Activity Description":"Felling trees, small-medium size"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08060",
+        "MET Value":5.8,
+        "Activity Description":"Gardening with heavy power tools, using chain saw, tilling a garden"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08066",
+        "MET Value":2.0,
+        "Activity Description":"gardening, general"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08070",
+        "MET Value":4.0,
+        "Activity Description":"Irrigation channels, opening and closing ports"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08080",
+        "MET Value":6.3,
+        "Activity Description":"Laying crushed rock or gravel"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08090",
+        "MET Value":5.0,
+        "Activity Description":"Laying sod"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08095",
+        "MET Value":5.5,
+        "Activity Description":"Mowing lawn, general, walking, moderate effort"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08100",
+        "MET Value":2.5,
+        "Activity Description":"Mowing lawn, riding mower (Taylor Code 550)"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08110",
+        "MET Value":6.0,
+        "Activity Description":"Mowing lawn, hand mower, vigorous effort (Taylor Code 570)"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08120",
+        "MET Value":5.0,
+        "Activity Description":"Mowing lawn, walk, power mower, moderate or vigorous effort"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08125",
+        "MET Value":4.5,
+        "Activity Description":"Mowing lawn, power mower, light or moderate effort (Taylor Code 590)"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08130",
+        "MET Value":2.5,
+        "Activity Description":"Operating snow blower, walking"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08135",
+        "MET Value":2.6,
+        "Activity Description":"Planting, potting, transplanting seedlings or plants, light effort"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08140",
+        "MET Value":4.3,
+        "Activity Description":"Planting seedlings, shrubs, stooping, moderate effort"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08145",
+        "MET Value":4.3,
+        "Activity Description":"Planting crops or garden, stooping, moderate effort"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08150",
+        "MET Value":4.5,
+        "Activity Description":"Planting trees"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08160",
+        "MET Value":4.0,
+        "Activity Description":"Raking lawn or leaves, moderate effort"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08165",
+        "MET Value":4.0,
+        "Activity Description":"Raking lawn (Taylor Code 600)"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08170",
+        "MET Value":4.0,
+        "Activity Description":"Raking roof with snow rake"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08180",
+        "MET Value":3.0,
+        "Activity Description":"Riding snow blower"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08190",
+        "MET Value":4.0,
+        "Activity Description":"Sacking grass, leaves"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08192",
+        "MET Value":5.5,
+        "Activity Description":"Shoveling dirt or mud"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08195",
+        "MET Value":5.3,
+        "Activity Description":"Shoveling snow, by hand, moderate effort"
+    },
+    {
+        "Major Heading":"Lawn & Garden",
+        "Activity Code":"08200",
+        "MET Value":6.0,
+        "Activity Description":"Shoveling snow, by hand (Taylor Code 610)"
+    }
+]

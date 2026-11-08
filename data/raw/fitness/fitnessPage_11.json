@@ -1,0 +1,254 @@
+[
+    {
+        "Major Heading":"Miscellaneous",
+        "Activity Code":"09101",
+        "MET Value":2.5,
+        "Activity Description":"Retreat\/family reunion activities involving playing games with children"
+    },
+    {
+        "Major Heading":"Miscellaneous",
+        "Activity Code":"09105",
+        "MET Value":2.0,
+        "Activity Description":"Touring\/traveling\/vacation involving riding in vehicle"
+    },
+    {
+        "Major Heading":"Miscellaneous",
+        "Activity Code":"09106",
+        "MET Value":3.5,
+        "Activity Description":"Touring\/traveling\/vacation involving walking"
+    },
+    {
+        "Major Heading":"Miscellaneous",
+        "Activity Code":"09110",
+        "MET Value":2.5,
+        "Activity Description":"Camping involving standing, walking, sitting, light-to-moderate effort"
+    },
+    {
+        "Major Heading":"Miscellaneous",
+        "Activity Code":"09115",
+        "MET Value":1.5,
+        "Activity Description":"Sitting at a sporting event, spectator"
+    },
+    {
+        "Major Heading":"Music Playing",
+        "Activity Code":"10010",
+        "MET Value":1.8,
+        "Activity Description":"Accordion, sitting"
+    },
+    {
+        "Major Heading":"Music Playing",
+        "Activity Code":"10020",
+        "MET Value":2.3,
+        "Activity Description":"Cello, sitting"
+    },
+    {
+        "Major Heading":"Music Playing",
+        "Activity Code":"10030",
+        "MET Value":2.3,
+        "Activity Description":"Conducting orchestra, standing"
+    },
+    {
+        "Major Heading":"Music Playing",
+        "Activity Code":"10035",
+        "MET Value":2.5,
+        "Activity Description":"Double bass, standing"
+    },
+    {
+        "Major Heading":"Music Playing",
+        "Activity Code":"10040",
+        "MET Value":3.8,
+        "Activity Description":"Drums, sitting"
+    },
+    {
+        "Major Heading":"Music Playing",
+        "Activity Code":"10045",
+        "MET Value":3.0,
+        "Activity Description":"Drumming (e.g., bongo, conga, benbe), moderate, sitting"
+    },
+    {
+        "Major Heading":"Music Playing",
+        "Activity Code":"10048",
+        "MET Value":8.3,
+        "Activity Description":"Drumming, concert\/live show"
+    },
+    {
+        "Major Heading":"Music Playing",
+        "Activity Code":"10050",
+        "MET Value":2.0,
+        "Activity Description":"Flute, sitting"
+    },
+    {
+        "Major Heading":"Music Playing",
+        "Activity Code":"10060",
+        "MET Value":1.8,
+        "Activity Description":"Horn, standing"
+    },
+    {
+        "Major Heading":"Music Playing",
+        "Activity Code":"10070",
+        "MET Value":2.3,
+        "Activity Description":"Piano, sitting"
+    },
+    {
+        "Major Heading":"Music Playing",
+        "Activity Code":"10074",
+        "MET Value":2.0,
+        "Activity Description":"Playing musical instruments, general"
+    },
+    {
+        "Major Heading":"Music Playing",
+        "Activity Code":"10077",
+        "MET Value":2.0,
+        "Activity Description":"Organ, sitting"
+    },
+    {
+        "Major Heading":"Music Playing",
+        "Activity Code":"10080",
+        "MET Value":3.5,
+        "Activity Description":"Trombone, standing"
+    },
+    {
+        "Major Heading":"Music Playing",
+        "Activity Code":"10090",
+        "MET Value":2.5,
+        "Activity Description":"Trumpet, standing"
+    },
+    {
+        "Major Heading":"Music Playing",
+        "Activity Code":"10100",
+        "MET Value":2.5,
+        "Activity Description":"Violin, sitting"
+    },
+    {
+        "Major Heading":"Music Playing",
+        "Activity Code":"10110",
+        "MET Value":1.8,
+        "Activity Description":"Woodwind instruments, sitting"
+    },
+    {
+        "Major Heading":"Music Playing",
+        "Activity Code":"10115",
+        "MET Value":1.8,
+        "Activity Description":"Brass instruments, sitting"
+    },
+    {
+        "Major Heading":"Music Playing",
+        "Activity Code":"10120",
+        "MET Value":2.0,
+        "Activity Description":"Guitar, classical, folk, sitting"
+    },
+    {
+        "Major Heading":"Music Playing",
+        "Activity Code":"10125",
+        "MET Value":3.0,
+        "Activity Description":"Guitar, rock and roll band, standing"
+    },
+    {
+        "Major Heading":"Music Playing",
+        "Activity Code":"10130",
+        "MET Value":4.0,
+        "Activity Description":"Marching band, baton twirling, walking, moderate pace, general"
+    },
+    {
+        "Major Heading":"Music Playing",
+        "Activity Code":"10131",
+        "MET Value":5.5,
+        "Activity Description":"Marching band, playing an instrument, walking, brisk pace, general"
+    },
+    {
+        "Major Heading":"Music Playing",
+        "Activity Code":"10135",
+        "MET Value":3.5,
+        "Activity Description":"Marching band, drum major, walking"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11000",
+        "MET Value":2.0,
+        "Activity Description":"Active workstation, Pedal desk, balance chair\/ball, General, light effort"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11001",
+        "MET Value":3.5,
+        "Activity Description":"Active workstation, Pedal desk (40 watts)"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11002",
+        "MET Value":5.3,
+        "Activity Description":"Active workstation, Pedal desk (80 watts)"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11003",
+        "MET Value":2.0,
+        "Activity Description":"Active workstation, treadmill desk, walking slowly 1.0 mph or less"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11004",
+        "MET Value":2.8,
+        "Activity Description":"Active workstation, treadmill desk, walking 1.0 - 2.0 mph"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11006",
+        "MET Value":3.0,
+        "Activity Description":"Airline flight attendant"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11008",
+        "MET Value":4.8,
+        "Activity Description":"Apple Harvesting"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11010",
+        "MET Value":4.0,
+        "Activity Description":"Bakery, general, moderate effort"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11015",
+        "MET Value":2.0,
+        "Activity Description":"Bakery, light effort"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11020",
+        "MET Value":2.3,
+        "Activity Description":"Bookbinding"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11030",
+        "MET Value":6.0,
+        "Activity Description":"Building road, driving heavy machinery"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11035",
+        "MET Value":2.0,
+        "Activity Description":"Building road, directing traffic, standing"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11038",
+        "MET Value":2.5,
+        "Activity Description":"Carpentry, general, light effort"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11040",
+        "MET Value":4.3,
+        "Activity Description":"Carpentry, general, moderate effort"
+    },
+    {
+        "Major Heading":"Occupation",
+        "Activity Code":"11042",
+        "MET Value":7.0,
+        "Activity Description":"Carpentry, general, heavy or vigorous effort"
+    }
+]

@@ -1,0 +1,254 @@
+[
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17304",
+        "MET Value":5.3,
+        "Activity Description":"Walking, for exercise, 3.6 to 4.4 mph (5.8 to 7.1 km\/h), with ski poles, Nordic walking, level, moderate pace"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17305",
+        "MET Value":8.5,
+        "Activity Description":"Walking, for exercise, 4.5 to 5.0 mph, with ski poles, Nordic walking, level, fast pace"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17310",
+        "MET Value":8.8,
+        "Activity Description":"Walking, for exercise, with ski poles, Nordic walking, uphill, moderate pace"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17313",
+        "MET Value":10.8,
+        "Activity Description":"Walking, for exercise, with ski poles, Nordic walking, level ground, carrying 20 to 30 lb load (9.0 to 15.0 kg)"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17315",
+        "MET Value":12.3,
+        "Activity Description":"Walking, for exercise, with ski poles, Nordic walking, uphill, carrying 20 to 30 lb load (9.0 to 15.0 kg)"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17320",
+        "MET Value":6.0,
+        "Activity Description":"Walking, backward, 3.5 mph, level"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17325",
+        "MET Value":7.8,
+        "Activity Description":"Walking, backward, 3.5 mph, uphill, 5% grade"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17330",
+        "MET Value":8.0,
+        "Activity Description":"Walking, Teabag walk, Monty Python Ministry of Silly Walks"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17332",
+        "MET Value":3.5,
+        "Activity Description":"Walking, Putey walk, Monty Python Ministry of Silly Walks"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17340",
+        "MET Value":2.1,
+        "Activity Description":"Walking, treadmill, less than 1.0 mph, 0% grade"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17343",
+        "MET Value":2.3,
+        "Activity Description":"Walking, treadmill, 1.0 mph, 0% grade"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17346",
+        "MET Value":2.8,
+        "Activity Description":"Walking, treadmill, 1.2 to 1.9 mph, 0% grade (1.9 to 3.0 km\/h)"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17349",
+        "MET Value":3.0,
+        "Activity Description":"Walking, treadmill, 2.0 to 2.4 mph (3.2 to 3.9 km\/h), 0% grade"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17352",
+        "MET Value":3.5,
+        "Activity Description":"Walking, treadmill, 2.5 to 2.9 mph (4.0 to 4.7 km\/h), 0% grade"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17355",
+        "MET Value":3.8,
+        "Activity Description":"Walking, treadmill, 3.0 to 3.4 mph (4.8 to 5.5 km\/h), 0% grade"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17358",
+        "MET Value":4.8,
+        "Activity Description":"Walking, treadmill, 3.5 to 3.9 mph (5.6 to 6.3 km\/h), 0% grade"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17361",
+        "MET Value":5.8,
+        "Activity Description":"Walking, treadmill, 4.0 to 4.4 mph (6.4 to 7.1 km\/h), 0% grade"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17364",
+        "MET Value":6.8,
+        "Activity Description":"Walking, treadmill, 4.5 to 4.9 mph (7.2 to 7.9 km\/h), 0% grade"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17367",
+        "MET Value":8.3,
+        "Activity Description":"Walking, treadmill, 5.0 to 5.5 mph (8.0 to 8.9 km\/h), 0% grade"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17382",
+        "MET Value":3.3,
+        "Activity Description":"Walking, treadmill, downhill (-3% to -12% grade), 2.8 to 3.1 mph"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17412",
+        "MET Value":3.3,
+        "Activity Description":"Walking, treadmill, downhill (-5% to -25% grade), 2.8 mph, with Nordic Poles"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17434",
+        "MET Value":4.8,
+        "Activity Description":"Walking, treadmill, 2.5 mph, 0% grade, 5 to 20 degrees C, 40 lb (18.2 kg) load"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17438",
+        "MET Value":5.8,
+        "Activity Description":"Walking, treadmill, 2.5 mph, 0% grade, -10 to 0 degrees C, 40 lb (18.2 kg) load"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17455",
+        "MET Value":8.3,
+        "Activity Description":"Walking, Curved treadmill, 3.0 to 5.0 mph, brisk pace"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17475",
+        "MET Value":7.8,
+        "Activity Description":"Walking treadmill, backwards, 2.5 mph, +10% grade"
+    },
+    {
+        "Major Heading":"Walking",
+        "Activity Code":"17492",
+        "MET Value":1.5,
+        "Activity Description":"Walking, with a walker or step-to gait on treadmill, 0.7 mph (1.1 km\/h), 0% grade"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18010",
+        "MET Value":2.5,
+        "Activity Description":"Boating, power, driving"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18012",
+        "MET Value":1.3,
+        "Activity Description":"Boating, power, passenger, light"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18020",
+        "MET Value":4.0,
+        "Activity Description":"Canoeing, on camping trip (Taylor Code 270)"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18025",
+        "MET Value":3.3,
+        "Activity Description":"Canoeing, harvesting wild rice, knocking rice off the stalks"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18030",
+        "MET Value":7.0,
+        "Activity Description":"Canoeing, portaging"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18040",
+        "MET Value":2.8,
+        "Activity Description":"Canoeing, rowing, 2.0-3.9 mph, light effort"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18050",
+        "MET Value":5.8,
+        "Activity Description":"Canoeing, rowing, 4.0-5.9 mph, moderate effort"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18060",
+        "MET Value":12.5,
+        "Activity Description":"Canoeing, rowing, kayaking, competition, > 6 mph, vigorous effort"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18070",
+        "MET Value":3.5,
+        "Activity Description":"Canoeing, rowing, for pleasure, general (Taylor Code 250)"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18080",
+        "MET Value":12.0,
+        "Activity Description":"Canoeing or rowing, in competition, crew or sculling (Taylor Code 260)"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18090",
+        "MET Value":3.0,
+        "Activity Description":"Diving, springboard or platform"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18100",
+        "MET Value":5.0,
+        "Activity Description":"Kayaking, moderate effort"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18104",
+        "MET Value":13.5,
+        "Activity Description":"Kayaking, competition"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18106",
+        "MET Value":9.0,
+        "Activity Description":"Kayaking, slalom, flat water"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18110",
+        "MET Value":4.0,
+        "Activity Description":"Paddle boat"
+    },
+    {
+        "Major Heading":"Water Activities",
+        "Activity Code":"18112",
+        "MET Value":15.5,
+        "Activity Description":"Rowing, simulated crew in a water tank, single oar, 33 strokes\/min,"
+    }
+]

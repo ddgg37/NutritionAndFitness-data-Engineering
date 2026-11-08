@@ -1,6 +1,7 @@
 
 import logging
 import argparse
+import json
 
 from src.api.RunNutritionIngestion import run_nutrition_ingestion
 from src.BuildDatabase import build_database
@@ -12,7 +13,7 @@ logger = logging.getLogger(__name__)
 
 def run_pipeline(
     env: str,
-    category: str | None = None,
+    #category: str | None = None,
     page_size: int | None = None,
     max_pages: int | None = None
 ) -> None:
@@ -25,8 +26,8 @@ def run_pipeline(
 
     config = load_environment(env)
 
-    if category is None:
-        category = config["category"]
+    #if category is None:
+    #    category = config["category"]
 
     if page_size is None:
         page_size = int(config["page_size"])
@@ -37,17 +38,25 @@ def run_pipeline(
     logger.warning(f"Running mode {PIPELINE_MODE}")
 
     if PIPELINE_MODE=="online":
-        # Step 1: Retrieve API data and save JSON
-        json_path = run_nutrition_ingestion(
-            env,
-            category,
-            page_size,
-            max_pages
-        )
+        meal_categories = config["meal_categories"]
+        meal_categories_json =  json.loads(meal_categories)
 
-        if json_path is None:
-            logger.warning("No JSON generated. Pipeline stopped.")
-            return
+        print(f"--- {type(meal_categories_json)}")
+        for meal_type, categories in meal_categories_json.items():
+            
+            for category in categories:
+                logger.info(f"Importing Meal type {meal_type} - {category}")
+                # Step 1: Retrieve API data and save JSON
+                json_path = run_nutrition_ingestion(
+                    env,
+                    category,
+                    page_size,
+                    max_pages
+                )
+
+                if json_path is None:
+                    logger.warning("No JSON generated. Pipeline stopped.")
+                    return
 
     # Step 2: Update DuckDB
     build_database(env)
@@ -65,12 +74,12 @@ def main():
         default="dev"
     )
 
-    parser.add_argument(
-        "--category",
-        type=str,
-        default="breakfast-cereals",
-        help="Open Food Facts product category"
-    )
+    #parser.add_argument(
+    #    "--category",
+    #    type=str,
+    #    default="breakfast-cereals",
+    #    help="Open Food Facts product category"
+    #)
 
     parser.add_argument(
         "--page-size",
@@ -92,7 +101,7 @@ def main():
 
     run_pipeline(
         env=args.env,
-        category=args.category,
+        #category=args.category,
         page_size=args.page_size,
         max_pages=args.max_pages
     )

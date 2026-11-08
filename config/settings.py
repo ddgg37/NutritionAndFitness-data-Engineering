@@ -43,7 +43,8 @@ def load_environment(env: str) -> dict:
         "max_pages": config.get("MAX_PAGES"),
         "page_size": config.get("PAGE_SIZE"),
         "request_delay": config.get("REQUEST_DELAY"),
-        "max_retries": config.get("MAX_RETRIES")
+        "max_retries": config.get("MAX_RETRIES"),
+        "meal_categories": config.get("MEAL_CATEGORIES")
     }
 
 SQL_FILES = [
@@ -55,54 +56,3 @@ SQL_FILES = [
 ]
 
 DB_PATH = PROJECT_ROOT / "data/database"
-
-"""Test constants"""
-DB_PATH_TEST = PROJECT_ROOT / "data/database/nutrition_fitness_dev.duckdb"
-FITNESS_JSON_PATH_TEST = PROJECT_ROOT / "tests/data/fitness"
-OFOODS_JSON_PATH_TEST = PROJECT_ROOT / "tests/data/nutrition"
-FITNESS_PDF_PATH_TEST = PROJECT_ROOT / "data/raw/1_2024-adult-compendium_1_2024.pdf"
-
-"""Test constants"""
-
-API_URL_TEST = "https://world.openfoodfacts.net/api/v2/search"
-CATEGORY_TEST = "breakfast-cereals"
-MAX_PAGES_TEST = 3
-PAGE_SIZE_TEST = 100
-
-FIELDS_TEST = [
-    "code",
-    "product_name",
-    "brands",
-    "categories",
-    "quantity",
-    "serving_size",
-    "countries",
-    "nutriments"
-]
-
-#category_code = activity_code[:2]
-#major_heading = MAJOR_HEADINGS.get(category_code)
-MAJOR_HEADINGS = {
-    "01": "Bicycling",
-    "02": "Conditioning exercises",
-    "03": "Dancing",
-    "04": "Fishing and hunting",
-    "05": "Home activities",
-    "06": "Home repair",
-    "07": "Inactivity",
-    "08": "Lawn and garden",
-    "09": "Miscellaneous",
-    "10": "Music playing",
-    "11": "Occupation",
-    "12": "Running",
-    "13": "Self-care",
-    "14": "Sexual activity",
-    "15": "Sports",
-    "16": "Transportation",
-    "17": "Walking",
-    "18": "Water activities",
-    "19": "Winter activities",
-    "20": "Religious activities",
-    "21": "Volunteer activities",
-    "22": "Video games"
-}

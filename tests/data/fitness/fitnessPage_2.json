@@ -1,0 +1,236 @@
+[
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01264",
+        "MET Value":4.0,
+        "Activity Description":"Bicycling, eccentric only, 200 W"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01270",
+        "MET Value":9.0,
+        "Activity Description":"Bicycling, stationary, RPM\/Spin bike class"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01290",
+        "MET Value":8.8,
+        "Activity Description":"Bicycling, interactive virtual cycling, indoor cycle ergometer"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01305",
+        "MET Value":8.8,
+        "Activity Description":"Bicycling, high intensity interval training"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02000",
+        "MET Value":7.3,
+        "Activity Description":"Aerobic, general"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02001",
+        "MET Value":5.5,
+        "Activity Description":"Aerobic, step, with 4-inch step"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02002",
+        "MET Value":7.3,
+        "Activity Description":"Aerobic, step, with 6 – 8 inch step"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02003",
+        "MET Value":9.0,
+        "Activity Description":"Aerobic, step, with 10 – 12 inch step"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02004",
+        "MET Value":7.8,
+        "Activity Description":"Bench step class, general"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02005",
+        "MET Value":4.8,
+        "Activity Description":"Aerobic dance, low impact, moderate effort"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02006",
+        "MET Value":8.0,
+        "Activity Description":"Aerobic dance, high impact, vigorous effort"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02007",
+        "MET Value":10.0,
+        "Activity Description":"Aerobic dance wearing 10-15 lb weights"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02008",
+        "MET Value":5.0,
+        "Activity Description":"Army type obstacle course exercise, boot camp training program"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02020",
+        "MET Value":7.5,
+        "Activity Description":"Calisthenics (e.g., pushups, sit ups, pull-ups, jumping jacks, burpees, battling ropes), vigorous effort"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02022",
+        "MET Value":3.8,
+        "Activity Description":"Calisthenics (e.g., pushups, sit ups, pull-ups, lunges), moderate effort"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02024",
+        "MET Value":2.8,
+        "Activity Description":"Calisthenics (e.g., curl ups, abdominal crunches, plank), light effort"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02030",
+        "MET Value":3.5,
+        "Activity Description":"Calisthenics, light or moderate effort, general (e.g., back exercises), going up & down from floor (Taylor Code 150)"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02032",
+        "MET Value":6.0,
+        "Activity Description":"Circuit training, body weight exercises"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02034",
+        "MET Value":3.5,
+        "Activity Description":"Circuit training, light effort"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02035",
+        "MET Value":5.0,
+        "Activity Description":"Circuit training, moderate effort"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02040",
+        "MET Value":7.5,
+        "Activity Description":"Circuit training, including kettlebells, some aerobic movement with minimal rest, general, vigorous intensity"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02045",
+        "MET Value":3.5,
+        "Activity Description":"Curves™ exercise routines in women"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02048",
+        "MET Value":5.0,
+        "Activity Description":"Elliptical trainer, moderate effort"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02049",
+        "MET Value":9.0,
+        "Activity Description":"Elliptical trainer, vigorous effort Resistance (weight lifting - free weight, nautilus or universal-type), power lifting or body building, vigorous effort (Taylor Code Conditioning Exercise 02050 6.0 210)"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02052",
+        "MET Value":5.0,
+        "Activity Description":"Resistance (weight) training, squats, deadlift, slow or explosive effort"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02054",
+        "MET Value":3.5,
+        "Activity Description":"Resistance (weight) training, multiple exercises, 8-15 reps at varied resistance"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02055",
+        "MET Value":5.8,
+        "Activity Description":"Resistance Training, circuit, reciprocol supersets, peripheral hear action training"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02056",
+        "MET Value":3.0,
+        "Activity Description":"Body weight resistance exercises (e.g., squat, lunge, push-up, crunch), general"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02057",
+        "MET Value":6.5,
+        "Activity Description":"Body weight resistance exercises (e.g., squat, lunge, push-up, crunch), high intensity"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02058",
+        "MET Value":9.8,
+        "Activity Description":"Kettle bell swings"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02060",
+        "MET Value":5.5,
+        "Activity Description":"Health club exercise, general (Taylor Code 160)"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02061",
+        "MET Value":5.0,
+        "Activity Description":"Health club exercise classes general, gym\/weight training combined in one visit"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02062",
+        "MET Value":7.8,
+        "Activity Description":"Health club exercise, conditioning classes"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02064",
+        "MET Value":3.8,
+        "Activity Description":"Home exercise, general"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02065",
+        "MET Value":9.3,
+        "Activity Description":"Stair treadmill ergometer, general"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02068",
+        "MET Value":11.0,
+        "Activity Description":"Rope skipping exercise, general"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02069",
+        "MET Value":9.0,
+        "Activity Description":"Jumping rope, Digi-Jump Maching, 120 jumps\/minute"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02070",
+        "MET Value":7.3,
+        "Activity Description":"Rowing, stationary ergometer, general, vigorous effort"
+    },
+    {
+        "Major Heading":"Conditioning Exercise",
+        "Activity Code":"02071",
+        "MET Value":5.0,
+        "Activity Description":"Rowing, stationary ergometer, general, <100 watts, moderate effort"
+    }
+]

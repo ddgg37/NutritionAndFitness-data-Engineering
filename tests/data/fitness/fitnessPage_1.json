@@ -1,0 +1,242 @@
+[
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01003",
+        "MET Value":14.0,
+        "Activity Description":"Bicycling, mountain, uphill, vigorous"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01004",
+        "MET Value":16.0,
+        "Activity Description":"Bicycling, mountain, competitive racing"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01008",
+        "MET Value":8.5,
+        "Activity Description":"Bicycling, BMX"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01009",
+        "MET Value":8.5,
+        "Activity Description":"Bicycling, mountain, general"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01010",
+        "MET Value":4.0,
+        "Activity Description":"Bicycling, <10 mph, leisure, to work or for pleasure (Taylor Code 115)"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01011",
+        "MET Value":6.8,
+        "Activity Description":"Bicycling, to\/from work, self selected pace"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01013",
+        "MET Value":5.8,
+        "Activity Description":"Bicycling, on dirt or farm road, moderate pace"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01014",
+        "MET Value":7.0,
+        "Activity Description":"Bicycling, general"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01015",
+        "MET Value":4.3,
+        "Activity Description":"Bicycling, self-selected easy pace"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01016",
+        "MET Value":7.0,
+        "Activity Description":"Bicycling, self-selected moderate pace"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01017",
+        "MET Value":9.0,
+        "Activity Description":"Bicycling, self-selected vigorous pace"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01018",
+        "MET Value":3.5,
+        "Activity Description":"Bicycling, leisure 5.5 mph"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01019",
+        "MET Value":5.8,
+        "Activity Description":"Bicycling, leisure, 9.4 mph"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01020",
+        "MET Value":6.8,
+        "Activity Description":"Bicycling, 10-11.9 mph, leisure, slow, light effort"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01030",
+        "MET Value":8.0,
+        "Activity Description":"Bicycling, 12-13.9 mph, leisure, moderate effort"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01040",
+        "MET Value":10.0,
+        "Activity Description":"Bicycling, 14-15.9 mph, racing or leisure, fast, vigorous effort"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01050",
+        "MET Value":12.0,
+        "Activity Description":"Bicycling, 16-19 mph, racing\/not drafting or >19 mph drafting, very fast, racing general"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01060",
+        "MET Value":16.8,
+        "Activity Description":"Bicycling, >20 mph, racing, not drafting"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01065",
+        "MET Value":8.5,
+        "Activity Description":"Bicycling, 12 mph, seated, hands on brake hoods or bar drops, 80 rpm"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01066",
+        "MET Value":9.0,
+        "Activity Description":"Bicycling, 12 mph, standing, hands on brake hoods, 60 rpm"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01070",
+        "MET Value":5.0,
+        "Activity Description":"Unicycling"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01080",
+        "MET Value":6.8,
+        "Activity Description":"E-bike (electrically assisted) without electronic support"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01084",
+        "MET Value":6.0,
+        "Activity Description":"E-bike (electrically assisted) with light electronic support"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01088",
+        "MET Value":4.0,
+        "Activity Description":"E-bike (electrically assisted) with high electronic support"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01200",
+        "MET Value":6.8,
+        "Activity Description":"Bicycling, stationary, general"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01210",
+        "MET Value":3.5,
+        "Activity Description":"Bicycling, stationary, 25-30 watts, very light to light effort"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01214",
+        "MET Value":4.0,
+        "Activity Description":"Bicycling, stationary, 50 watts, light effort"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01216",
+        "MET Value":5.0,
+        "Activity Description":"Bicycling, stationary, 60 watts, light to moderate effort"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01218",
+        "MET Value":5.8,
+        "Activity Description":"Bicycling, stationary, 70-80 watts"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01220",
+        "MET Value":6.0,
+        "Activity Description":"Bicycling, stationary, 90-100 watts, moderate to vigorous"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01224",
+        "MET Value":6.8,
+        "Activity Description":"Bicycling, stationary, 101-125 watts"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01228",
+        "MET Value":8.0,
+        "Activity Description":"Bicycling, stationary, 126-150 watts"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01232",
+        "MET Value":10.3,
+        "Activity Description":"Bicycling, stationary, 151-199 watts"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01236",
+        "MET Value":10.8,
+        "Activity Description":"Bicycling, stationary, 200-229 watts, vigorous"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01240",
+        "MET Value":12.5,
+        "Activity Description":"Bicycling, stationary, 230-250 watts, very vigorous"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01244",
+        "MET Value":13.8,
+        "Activity Description":"Bicycling, stationary, 270-305 watts, very vigorous"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01248",
+        "MET Value":16.3,
+        "Activity Description":"Bicycling, stationary, >325 watts, very vigorous"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01252",
+        "MET Value":5.5,
+        "Activity Description":"Bicycling, concentric only, 100 W"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01254",
+        "MET Value":11.0,
+        "Activity Description":"Bicycling, concentric only, 200 W"
+    },
+    {
+        "Major Heading":"Bicycling",
+        "Activity Code":"01262",
+        "MET Value":2.3,
+        "Activity Description":"Bicycling, eccentric only, 100 to 149 W"
+    }
+]

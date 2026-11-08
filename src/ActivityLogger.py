@@ -1,6 +1,7 @@
 
 from datetime import date
 from pathlib import Path
+from src.exceptions.DuckdbExceptions import DuckDBExceptionHandler
 
 import duckdb
 
@@ -8,18 +9,21 @@ import duckdb
 def get_activities(db_path: Path) -> list[tuple]:
     """Return available Compendium activities."""
 
-    with duckdb.connect(str(db_path)) as conn:
-        return conn.execute("""
-            SELECT
-                activity_code,
-                major_heading,
-                activity_description,
-                met_value
-            FROM marts.fitness_activities
-            WHERE met_value > 0
-            ORDER BY major_heading, activity_description
-        """).fetchall()
-
+    try:
+        with duckdb.connect(str(db_path)) as conn:
+            return conn.execute("""
+                SELECT
+                    activity_code,
+                    major_heading,
+                    activity_description,
+                    met_value
+                FROM marts.fitness_activities
+                WHERE met_value > 0
+                ORDER BY major_heading, activity_description
+            """).fetchall()
+    except duckdb.Error as exc:
+        DuckDBExceptionHandler.handle_exception(exc)
+        raise
 
 def calculate_calories(
     met_value: float,
@@ -52,26 +56,30 @@ def save_activity(
     if weight_kg <= 0:
         raise ValueError("Weight must be greater than zero")
 
-    with duckdb.connect(str(db_path)) as conn:
-        result = conn.execute("""
-            INSERT INTO app.activity_log (                
+    try:
+        with duckdb.connect(str(db_path)) as conn:
+            result = conn.execute("""
+                INSERT INTO app.activity_log (                
+                    activity_code,
+                    activity_date,
+                    duration_minutes,
+                    weight_kg,
+                    calories_burned
+                )
+                VALUES (?, ?, ?, ?, ?)
+                RETURNING activity_log_id
+            """, [
                 activity_code,
                 activity_date,
                 duration_minutes,
                 weight_kg,
                 calories_burned
-            )
-            VALUES (?, ?, ?, ?, ?)
-            RETURNING activity_log_id
-        """, [
-            activity_code,
-            activity_date,
-            duration_minutes,
-            weight_kg,
-            calories_burned
-        ]).fetchone()
+            ]).fetchone()
 
-        return result[0]
+            return result[0]
+    except duckdb.Error as exc:
+        DuckDBExceptionHandler.handle_exception(exc)
+        raise
 
 
 def get_activity_log(
@@ -80,25 +88,29 @@ def get_activity_log(
 ):
     """Retrieve activities and calculated calories for a date."""
 
-    with duckdb.connect(str(db_path)) as conn:
-        return conn.execute("""
-            SELECT
-                l.activity_log_id,
-                l.activity_date,
-                f.major_heading,
-                f.activity_description,
-                l.duration_minutes,
-                l.weight_kg,
-                f.met_value,
-                ROUND(
-                    f.met_value
-                    * l.weight_kg
-                    * l.duration_minutes / 60.0,
-                    1
-                ) AS calories_burned
-            FROM app.activity_log AS l
-            JOIN marts.fitness_activities AS f
-                ON l.activity_code = f.activity_code
-            WHERE l.activity_date = ?
-            ORDER BY l.created_at DESC, l.activity_log_id DESC
-        """, [selected_date]).df()
+    try:
+        with duckdb.connect(str(db_path)) as conn:
+            return conn.execute("""
+                SELECT
+                    l.activity_log_id,
+                    l.activity_date,
+                    f.major_heading,
+                    f.activity_description,
+                    l.duration_minutes,
+                    l.weight_kg,
+                    f.met_value,
+                    ROUND(
+                        f.met_value
+                        * l.weight_kg
+                        * l.duration_minutes / 60.0,
+                        1
+                    ) AS calories_burned
+                FROM app.activity_log AS l
+                JOIN marts.fitness_activities AS f
+                    ON l.activity_code = f.activity_code
+                WHERE l.activity_date = ?
+                ORDER BY l.created_at DESC, l.activity_log_id DESC
+            """, [selected_date]).df()
+    except duckdb.Error as exc:
+        DuckDBExceptionHandler.handle_exception(exc)
+        raise

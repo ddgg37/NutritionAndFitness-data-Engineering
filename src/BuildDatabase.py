@@ -5,6 +5,7 @@ import argparse
 from pathlib import Path
 from config.LoggingConfig import LoggingConfig
 from config.settings import load_environment,PROJECT_ROOT,SQL_FILES,DB_PATH
+from src.exceptions.DuckdbExceptions import DuckDBExceptionHandler
 
 LoggingConfig.setupLogging(logging.INFO)
 logger = logging.getLogger(__name__)
@@ -58,9 +59,10 @@ def build_database(env: str) -> Path:
             conn.execute("COMMIT")
             logger.info("Database successfully updated")
 
-        except Exception:
+        except duckdb.Error as exc:            
             conn.execute("ROLLBACK")
             logger.exception("Database build failed")
+            DuckDBExceptionHandler.handle_exception(exc)
             raise
 
     return full_db_path

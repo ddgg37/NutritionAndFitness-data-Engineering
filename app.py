@@ -7,6 +7,7 @@ import streamlit as st
 import pandas as pd
 import altair as alt
 
+from src.exceptions.DuckdbExceptions import DuckDBExceptionHandler
 from config.settings import DB_PATH
 from src.ActivityLogger import (
     get_activities,
@@ -106,10 +107,14 @@ def get_month_activity_summary(
         for day in range(1, days_in_month + 1)
     }
 
-    conn = duckdb.connect(
-        str(db_path),
-        read_only=True
-    )
+    try:
+        conn = duckdb.connect(
+            str(db_path),
+            read_only=True
+        )
+    except duckdb.Error as exc:
+        DuckDBExceptionHandler.handle_exception(exc)
+        raise
 
     try:
         rows = conn.execute("""
@@ -152,10 +157,14 @@ def get_monthly_totals(
 
     first_day = date(year, month, 1)
 
-    conn = duckdb.connect(
-        str(db_path),
-        read_only=True
-    )
+    try:
+        conn = duckdb.connect(
+            str(db_path),
+            read_only=True
+        )
+    except duckdb.Error as exc:
+        DuckDBExceptionHandler.handle_exception(exc)
+        raise
 
     try:
         row = conn.execute("""

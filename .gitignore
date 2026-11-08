@@ -5,8 +5,7 @@
 .env.*
 
 #Data folder with duckdb files 
-data/
-tests/data/
+data/database
 
 #Python generated files
 **/__pycache__/

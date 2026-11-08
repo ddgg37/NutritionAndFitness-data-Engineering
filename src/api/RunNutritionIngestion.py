@@ -37,7 +37,7 @@ def run_nutrition_ingestion(
         logger.warning("No products returned. No JSON file created.")
         return
 
-    output_path = save_products_to_json(
+    return save_products_to_json(
         products=products,
         env=env,
         category=category

@@ -2,7 +2,7 @@
 .vscode/
 
 #environment
-.env.*
+#.env.*
 
 #Data folder with duckdb files 
 data/database

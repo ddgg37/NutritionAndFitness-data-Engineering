@@ -6,7 +6,7 @@ from dotenv import dotenv_values
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 # Pipeline configuration online or offline
-PIPELINE_MODE = "offline" 
+PIPELINE_MODE = "online" 
 
 def load_environment(env: str) -> dict:
     """It will load the settngs fron dev/prod environments configuration."""

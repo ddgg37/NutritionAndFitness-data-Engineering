@@ -42,7 +42,7 @@ def build_database(env: str) -> Path:
     logger.info("Environment: %s", env)
     logger.info("Database: %s", full_db_path)
 
-    with duckdb.connect(str(full_db_path)) as conn:
+    with duckdb.connect(full_db_path) as conn:
         conn.execute("BEGIN TRANSACTION")
 
         try:

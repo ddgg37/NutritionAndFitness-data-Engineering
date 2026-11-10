@@ -30,7 +30,7 @@ From now on, I'll follow PEP 8 naming conventions in your Python examples:
 
 Pythest run
 
-python -m pytest tests/ -v
+python -m pytest
 
 
 Technical reasons
@@ -39,4 +39,23 @@ Technical reasons
 - why test cases
 
 To create database:
+
+python -m src.RunPipeline
+
+Virtual environment
+
+python3 -m venv .venv
+sudo apt update
+sudo apt install python3-venv python3-pip
+source .venv/bin/activate
+
+Installing Requirements
+
+python -m pip install --upgrade pip
+
+python -m pip install -r requirements.txt
+
+run application
+
+python -m streamlit run app.py
 

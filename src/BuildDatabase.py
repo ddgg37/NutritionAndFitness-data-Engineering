@@ -26,7 +26,7 @@ def build_database(env: str) -> Path:
     # Separate nutrition JSON files by environment.
     foods_raw_glob = (
         PROJECT_ROOT / config["ofoods_json_path"] /
-        f"openfoodfacts_{env}_*.json"
+        f"openfoodfacts_*.json"
     ).as_posix()
 
     # Compendium fitness data is shared between environments.

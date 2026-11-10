@@ -48,28 +48,53 @@ def save_products_to_json(
     env: str,
     category: str
 ) -> Path:
-    """Save API products to a JSON file for Bronze ingestion."""
+    """Save API products to a JSON file for Bronze ingestion.
+    We are going to create a unique json file from each category"""
 
-    logger.info(f"Environment: {env}")
-    config = load_environment(env) 
+    config = load_environment(env)
 
     output_dir = PROJECT_ROOT / config["ofoods_json_path"]
-
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    timestamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S_%f")
+    # One file per environment and category
+    output_path = output_dir / f"openfoodfacts_{env}_{category}.json"
 
-    filename = f"openfoodfacts_{env}_{category}_{timestamp}.json"
-    output_path = output_dir / filename
+    # Load existing products
+    existing_products = []
 
+    if output_path.exists():
+        with output_path.open("r", encoding="utf-8") as file:
+            existing_products = json.load(file)
+
+    # Merge existing and new products, using barcode as unique identifier
+    products_by_code = {
+        product["product_code"]: product
+        for product in existing_products
+        if product.get("product_code")
+    }
+
+    for product in products:
+        code = product.get("product_code")
+
+        if code:
+            products_by_code[code] = product
+
+    # Convert dictionary back to a list
+    merged_products = list(products_by_code.values())
+
+    # Save updated JSON
     with output_path.open("w", encoding="utf-8") as file:
         json.dump(
-            products,
+            merged_products,
             file,
             ensure_ascii=False,
             indent=2
         )
 
-    logger.info("Saved %s products to %s", len(products), output_path)
+    logger.info(
+        "Saved %s unique products to %s",
+        len(merged_products),
+        output_path
+    )
 
     return output_path

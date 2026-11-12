@@ -9,19 +9,19 @@
     },
     "duckdb.databases": [
         {
-            "alias": "openfoodfacts_staging",
+            "alias": "nutrition_fitness_prod",
             "type": "file",
-            "path": "./data/database/nutrition_fitness_dev.duckdb",
+            "path": "data/database/nutrition_fitness_prod.duckdb",
             "readOnly": true,
             "attached": false
         },
         {
-            "alias": "nutrition_fitness_prod",
+            "alias": "nutrition_fitness_dev",
             "type": "file",
-            "path": "c:\\Users\\aDesktop\\Development\\NutritionAndFitness-data-Engineering\\data\\database\\nutrition_fitness_prod.duckdb",
+            "path": "data/database/nutrition_fitness_dev.duckdb",
             "readOnly": true,
             "attached": false
         }
     ],
-    "duckdb.defaultDatabase": "nutrition_fitness_prod"
+    "duckdb.defaultDatabase": "nutrition_fitness_dev"
 }

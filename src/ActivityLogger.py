@@ -2,6 +2,7 @@
 from datetime import date
 from pathlib import Path
 from src.exceptions.DuckdbExceptions import DuckDBExceptionHandler
+from src.queries.SqlHelper import GET_ACTIVITIES
 
 import duckdb
 
@@ -11,16 +12,7 @@ def get_activities(db_path: Path) -> list[tuple]:
 
     try:
         with duckdb.connect(str(db_path)) as conn:
-            return conn.execute("""
-                SELECT
-                    activity_code,
-                    major_heading,
-                    activity_description,
-                    met_value
-                FROM marts.fitness_activities
-                WHERE met_value > 0
-                ORDER BY major_heading, activity_description
-            """).fetchall()
+            return conn.execute(GET_ACTIVITIES).fetchall()
     except duckdb.Error as exc:
         DuckDBExceptionHandler.handle_exception(exc)
         raise

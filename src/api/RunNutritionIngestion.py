@@ -3,7 +3,7 @@ import json
 import logging
 import requests
 
-from datetime import datetime, timezone
+#from datetime import datetime, timezone
 from pathlib import Path
 from config.settings import PROJECT_ROOT,load_environment
 from config.LoggingConfig import LoggingConfig

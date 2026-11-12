@@ -1,21 +1,24 @@
 
-from datetime import date
-from calendar import monthrange, month_name
-
+import logging
 import duckdb
 import streamlit as st
 import pandas as pd
 import altair as alt
 
+from datetime import date
+from calendar import monthrange, month_name
+from config.LoggingConfig import LoggingConfig
+from src.front_end.app_controller import generate_food_menu,create_save_button
 from src.exceptions.DuckdbExceptions import DuckDBExceptionHandler
 from config.settings import DB_PATH
 from src.ActivityLogger import (
     get_activities,
     calculate_calories,
-    save_activity,
     get_activity_log,
 )
 
+LoggingConfig.setupLogging(logging.INFO)
+logger = logging.getLogger(__name__)
 
 st.set_page_config(
     page_title="Nutrition & Fitness",
@@ -85,7 +88,6 @@ def get_month_activity_summary(
 ) -> dict:
     """
     Retrieve daily totals for the selected month.
-
     Days without activities are added with zero values.
     """
 
@@ -201,13 +203,20 @@ def get_monthly_totals(
 # Render monthly calendar
 # --------------------------------------------------
 
-
 def render_calendar(
     year: int,
     month: int,
     activity_summary: dict
 ):
     """Display a monthly calendar with styled day cards."""
+
+    st.html("""
+        <style>
+            .st-key-calendar_today {
+                background-color: #ADD8E6;
+            }
+        </style>
+    """)
 
     first_weekday, days_in_month = monthrange(year, month)
 
@@ -276,7 +285,14 @@ def render_calendar(
 
                 today_label = " • Today" if is_today else ""
 
-                with st.container(border=True):
+                with st.container(
+                    border=True,
+                    key=(
+                        "calendar_today"
+                        if is_today
+                        else f"calendar_day_{current_date.isoformat()}"
+                    ),
+                ):
 
                     st.html(
                         f"""
@@ -294,7 +310,7 @@ def render_calendar(
                     if st.button(
                         "Selected" if is_selected else "Select",
                         key=f"calendar_{current_date.isoformat()}",
-                        use_container_width=True,
+                        width='stretch',
                         type="primary" if is_selected else "secondary"
                     ):
                         select_day(current_date)
@@ -337,6 +353,81 @@ if not activities:
 
 
 # --------------------------------------------------
+# Nutrition menu dialog
+# --------------------------------------------------
+
+@st.dialog("Generate nutrition menu", width="large")
+def generate_menu_dialog():
+    st.write("Select an exercise to estimate energy expenditure and calculate meal targets.")
+
+    menu_categories = sorted({row[1] for row in activities if row[1]})
+    menu_category = st.selectbox("Exercise category", menu_categories, key="menu_category")
+    menu_activities = {row[0]: row for row in activities if row[1] == menu_category}
+    menu_code = st.selectbox(
+        "Exercise",
+        options=list(menu_activities),
+        format_func=lambda code: menu_activities[code][2],
+        key="menu_activity",
+    )
+    menu_met = float(menu_activities[menu_code][3])
+    activity = menu_activities[menu_code][2]
+
+    duration_col, weight_col = st.columns(2)
+    with duration_col:
+        menu_minutes = st.number_input(
+            "Duration (minutes)", min_value=1, max_value=1440,
+            value=60, step=5, key="menu_duration",
+        )
+    with weight_col:
+        menu_weight = st.number_input(
+            "Body weight (kg)", min_value=1.0, max_value=500.0,
+            value=70.0, step=0.5, key="menu_weight",
+        )   
+
+    # Reuse the project's existing calculation for consistency.
+    gross_calories = calculate_calories(menu_met, menu_weight, menu_minutes)
+
+    logger.info(f"calculate_calories {gross_calories}")
+
+    st.metric("Estimated exercise energy expenditure", f"{gross_calories:,.1f} kcal")
+    st.caption(f"MET value: {menu_met:g}. This is an estimate, not a dietary target.")
+
+    if st.button(
+        "Save activity",
+        type="primary"
+    ):
+        
+        logger.info(f"save activity gross calories: {gross_calories}")
+
+        #Save button to store the activity
+        create_save_button(env,
+            menu_code,
+            st.session_state.selected_date,
+            st.session_state.menu_duration,
+            st.session_state.menu_weight,
+            gross_calories
+        )
+
+    if st.button(
+        "Get menu suggestions", 
+        type="secondary"
+    ):
+        logger.info(f"Get menu suggestions gross calories: {gross_calories}")
+
+        #creates the breakfast, lunch and dinner energy necessary
+        generate_food_menu(env,
+            menu_code,
+            activity,
+            menu_met,
+            st.session_state.menu_duration,
+            st.session_state.menu_weight,
+            gross_calories
+        )
+
+if st.button("🍽️ Record an activity", type="primary", key="open_menu_dialog"):
+    generate_menu_dialog()
+
+# --------------------------------------------------
 # Calendar navigation
 # --------------------------------------------------
 
@@ -349,7 +440,7 @@ nav_left, nav_title, nav_right = st.columns(
 with nav_left:
     if st.button(
         "◀ Previous",
-        use_container_width=True
+        width='stretch'
     ):
         change_month(-1)
         st.rerun()
@@ -363,7 +454,7 @@ with nav_title:
 with nav_right:
     if st.button(
         "Next ▶",
-        use_container_width=True
+        width='stretch'
     ):
         change_month(1)
         st.rerun()
@@ -433,6 +524,7 @@ with col4:
 # --------------------------------------------------
 
 selected_date = st.session_state.selected_date
+st.info(f"Selected date: {selected_date.strftime('%A %d %B %Y')}")
 
 calendar_col, chart_col = st.columns([3, 2], gap="large")
 
@@ -468,7 +560,7 @@ with chart_col:
         )
         .properties(height=360)
     )
-    st.altair_chart(chart, use_container_width=True)
+    st.altair_chart(chart, width='stretch')
     st.caption(f"Daily calories for {month_name[month]} {year}. Days without activities are shown as zero.")
 
     st.divider()
@@ -513,13 +605,11 @@ with chart_col:
             st.dataframe(
                 activity_log,
                 hide_index=True,
-                use_container_width=True
+                width='stretch'
             )
 
     except duckdb.Error as exc:
         st.error(f"Unable to retrieve activity log: {exc}")
-
-st.info(f"Selected date: {selected_date.strftime('%A %d %B %Y')}")
 
 
 # --------------------------------------------------
@@ -529,106 +619,4 @@ st.info(f"Selected date: {selected_date.strftime('%A %d %B %Y')}")
 if st.session_state.save_message:
     st.success(st.session_state.save_message)
     st.session_state.save_message = None
-
-
-# --------------------------------------------------
-# Record an activity
-# --------------------------------------------------
-
-st.divider()
-
-st.subheader("Record an activity")
-
-categories = sorted({
-    row[1] for row in activities if row[1]
-})
-
-category = st.selectbox(
-    "Activity category",
-    categories
-)
-
-filtered_activities = [
-    row for row in activities
-    if row[1] == category
-]
-
-activity_lookup = {
-    row[0]: row for row in filtered_activities
-}
-
-selected_code = st.selectbox(
-    "Activity",
-    options=list(activity_lookup),
-    format_func=lambda code: activity_lookup[code][2]
-)
-
-selected_activity = activity_lookup[selected_code]
-
-met_value = float(selected_activity[3])
-
-col1, col2 = st.columns(2)
-
-with col1:
-    duration_minutes = st.number_input(
-        "Duration (minutes)",
-        min_value=1,
-        max_value=1440,
-        value=30,
-        step=5
-    )
-
-with col2:
-    weight_kg = st.number_input(
-        "Body weight (kg)",
-        min_value=1.0,
-        max_value=500.0,
-        value=70.0,
-        step=0.5
-    )
-
-calories = calculate_calories(
-    met_value,
-    weight_kg,
-    duration_minutes
-)
-
-st.metric(
-    "Estimated energy expenditure",
-    f"{calories:.1f} kcal"
-)
-
-st.caption(f"Activity MET value: {met_value:g}")
-
-
-# --------------------------------------------------
-# Save activity
-# --------------------------------------------------
-
-if st.button(
-    "Save activity",
-    type="primary"
-):
-
-    try:
-        activity_id = save_activity(
-            db_path=DUCKDB_DB_PATH,
-            activity_code=selected_code,
-            activity_date=selected_date,
-            duration_minutes=duration_minutes,
-            weight_kg=weight_kg,
-            calories_burned=calories
-        )
-
-        st.session_state.save_message = (
-            f"Activity saved successfully "
-            f"(ID: {activity_id})"
-        )
-
-        # Refresh calendar and monthly metrics.
-        st.rerun()
-
-    except (duckdb.Error, ValueError) as exc:
-        st.error(f"Unable to save activity: {exc}")
-
 

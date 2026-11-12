@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 
 def run_pipeline(
     env: str,
-    #category: str | None = None,
+    pipeline_mode: str | None = None,
     page_size: int | None = None,
     max_pages: int | None = None
 ) -> None:
@@ -26,18 +26,15 @@ def run_pipeline(
 
     config = load_environment(env)
 
-    #if category is None:
-    #    category = config["category"]
-
     if page_size is None:
         page_size = int(config["page_size"])
 
     if max_pages is None:
         max_pages = int(config["max_pages"])
 
-    logger.warning(f"Running mode {PIPELINE_MODE}")
+    logger.warning(f"Running mode {pipeline_mode}")
 
-    if PIPELINE_MODE=="online":
+    if pipeline_mode==PIPELINE_MODE:
         meal_categories = config["meal_categories"]
         meal_categories_json =  json.loads(meal_categories)
 
@@ -74,12 +71,12 @@ def main():
         default="dev"
     )
 
-    #parser.add_argument(
-    #    "--category",
-    #    type=str,
-    #    default="breakfast-cereals",
-    #    help="Open Food Facts product category"
-    #)
+    parser.add_argument(
+        "--pipeline_mode",
+        type=str,
+        default="offline",
+        help="offline or online mode"
+    )
 
     parser.add_argument(
         "--page-size",
@@ -101,7 +98,7 @@ def main():
 
     run_pipeline(
         env=args.env,
-        #category=args.category,
+        pipeline_mode=args.pipeline_mode,
         page_size=args.page_size,
         max_pages=args.max_pages
     )

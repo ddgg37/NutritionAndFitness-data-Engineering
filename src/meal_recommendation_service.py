@@ -1,7 +1,7 @@
 import duckdb
 import logging
 
-from src.queries.MealRecommendationQueries import GET_MEAL_TARGETS
+from src.queries.MealRecommendationQueries import GET_MEAL_TARGETS, GET_MEAL_RECOMMENDATIONS
 from src.exceptions.DuckdbExceptions import DuckDBExceptionHandler
 from config.LoggingConfig import LoggingConfig
 
@@ -49,3 +49,23 @@ def db_generate_food_menu(
         DuckDBExceptionHandler.handle_exception(exc)
         raise
     return result
+
+def get_meal_recommendations(db_path, meal_targets):
+    """
+    Accepts your existing meal-target DataFrame containing 
+    meal_type and target_kcal
+    """
+
+    targets = meal_targets.set_index("meal_type")["target_kcal"]
+
+    with duckdb.connect(str(db_path), read_only=True) as conn:
+        return conn.execute(
+            GET_MEAL_RECOMMENDATIONS,
+            [
+                float(targets["Breakfast"]),
+                float(targets["Lunch"]),
+                float(targets["Dinner"])
+            ]
+        ).fetchdf()
+
+    

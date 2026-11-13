@@ -85,23 +85,7 @@ WHERE product_code IS NOT NULL
   AND energy_kcal_100g > 0;
 
 -- ==========================================
--- GOLD 5: VIEW - Daily exercise 
--- ==========================================
-
-CREATE OR REPLACE VIEW marts.daily_exercise AS
-SELECT
-    activity_date,
-    COUNT(*) AS total_activities,
-    COALESCE(SUM(duration_minutes), 0) AS total_minutes,
-    ROUND(
-        COALESCE(SUM(calories_burned), 0),
-        1
-    ) AS total_calories_burned
-FROM app.activity_log
-GROUP BY activity_date;
-
--- ==========================================
--- GOLD 6: Category mapping with breakfast, lunch and dinner 
+-- GOLD 6: Classify food categories into breakfast, lunch and dinner 
 -- ==========================================
 
 CREATE OR REPLACE TABLE marts.meal_category_mapping AS
@@ -115,7 +99,7 @@ UNION ALL SELECT 'prepared-meals', 'Dinner'
 UNION ALL SELECT 'pasta-dishes', 'Dinner';
 
 -- ==========================================
--- GOLD 6: Category mapping with breakfast, lunch and dinner 
+-- GOLD 7: 	Identify products suitable for each meal
 -- ==========================================
 
 CREATE OR REPLACE VIEW marts.meal_candidates AS
@@ -130,20 +114,56 @@ SELECT DISTINCT
 FROM staging.nutrition n
 JOIN marts.meal_category_mapping m
     ON list_contains(
-        string_split(
-            replace(
-                lower(n.categories),
-                'en:',
-                ''
+        list_transform(
+            string_split(
+                replace(lower(n.categories), 'en:', ''),
+                ','
             ),
-            ','
+            x -> trim(x)
         ),
-        m.category
+        lower(m.category)
     )
-WHERE n.energy_kcal_100g > 0;
+WHERE n.energy_kcal_100g > 0
+  AND n.product_name IS NOT NULL;
 
 -- ==========================================
--- GOLD 7: Meal templates with ingredients
+-- GOLD 9: Meal portions
+-- ==========================================
+
+CREATE OR REPLACE VIEW marts.meal_portions AS
+SELECT
+    m.product_code,
+    m.product_name,
+    m.meal_type,
+    p.portion_grams,
+
+    ROUND(
+        m.energy_kcal_100g * p.portion_grams / 100.0,
+        1
+    ) AS portion_kcal,
+
+    ROUND(
+        m.proteins_100g * p.portion_grams / 100.0,
+        1
+    ) AS portion_proteins,
+
+    ROUND(
+        m.carbohydrates_100g * p.portion_grams / 100.0,
+        1
+    ) AS portion_carbohydrates,
+
+    ROUND(
+        m.fat_100g * p.portion_grams / 100.0,
+        1
+    ) AS portion_fat
+
+FROM marts.meal_candidates m
+CROSS JOIN (
+    VALUES (100), (150), (200), (250), (300)
+) AS p(portion_grams);
+
+-- ==========================================
+-- GOLD 8: Meal templates with ingredients
 -- ==========================================
 
 CREATE TABLE IF NOT EXISTS marts.meal_templates (

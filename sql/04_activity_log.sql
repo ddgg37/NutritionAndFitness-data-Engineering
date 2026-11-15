@@ -27,6 +27,20 @@ CREATE TABLE IF NOT EXISTS app.activity_log (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE SEQUENCE IF NOT EXISTS app.user_profile_id_seq
+START 1;
+
+CREATE TABLE IF NOT EXISTS app.user_profile (
+    user_id INTEGER PRIMARY KEY
+        DEFAULT nextval('app.user_profile_id_seq'),
+    nick_name VARCHAR,
+    sex VARCHAR,
+    birth_date DATE,
+    height_cm DOUBLE,
+    weight_kg DOUBLE,
+    activity_level VARCHAR
+);
+
 -- This is a summary information that will run when loading each day
 CREATE OR REPLACE VIEW app.daily_activity_summary AS
 SELECT
@@ -63,3 +77,4 @@ SELECT
     ) AS total_calories_burned
 FROM app.activity_log
 GROUP BY activity_date;
+

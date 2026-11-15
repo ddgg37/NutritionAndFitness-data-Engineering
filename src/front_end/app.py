@@ -8,21 +8,25 @@ import altair as alt
 from datetime import date
 from calendar import monthrange, month_name
 from config.LoggingConfig import LoggingConfig
-from src.front_end.app_controller import (generate_food_menu, 
-                                          create_save_button,
+from src.front_end.app_controller import (generate_menu_dialog,
+                                          daily_menu_dialog,
                                           selected_day_activity_summary,
                                           monthly_activity_summary,
                                           get_month_activity_summary,
                                           get_monthly_totals,
                                           calendar_navigation,                                          
-                                          load_daily_activities
+                                          load_daily_activities,
+                                          duckdb_path,
+                                          user_profile_dialog,
+                                          loading_message_title,
+                                          calculate_meal_targets,
+                                          generate_meal_recommendations_dialog ,
+                                          get_meal_recommendations                                         
                                           )
-from src.meal_recommendation_service import get_meal_recommendations
 from src.exceptions.DuckdbExceptions import DuckDBExceptionHandler
 from config.settings import DB_PATH
 from src.ActivityLogger import (
     get_activities,
-    calculate_calories,
     get_activity_log,
 )
 
@@ -36,6 +40,43 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
+
+# --------------------------------------------------
+# Main application
+# --------------------------------------------------
+
+
+loading_message_title()
+
+st.subheader("Activity Logger")
+
+env = st.sidebar.selectbox(
+    "Environment",
+    ["dev", "prod"]
+)
+
+DUCKDB_DB_PATH = duckdb_path(env)
+
+if not DUCKDB_DB_PATH.is_file():
+    st.error(f"Database not found: {DUCKDB_DB_PATH}")
+    st.stop()
+
+
+# --------------------------------------------------
+# Load Compendium activities
+# --------------------------------------------------
+
+try:
+    #all available Compendium activities.
+    activities = get_activities(DUCKDB_DB_PATH)
+
+except duckdb.Error as exc:
+    st.error(f"Could not load activities: {exc}")
+    st.stop()
+
+if not activities:
+    st.warning("No fitness activities found in DuckDB.")
+    st.stop()
 
 # --------------------------------------------------
 # Session state
@@ -61,9 +102,9 @@ def select_day(selected_day: date):
 
     st.session_state.selected_date = selected_day
 
-def get_selected_day_activities():
+selected_date = st.session_state.selected_date
 
-    selected_date = st.session_state.selected_date
+def get_selected_day_activities(): 
 
     if (
         "daily_activities" not in st.session_state
@@ -77,6 +118,29 @@ def get_selected_day_activities():
     return st.session_state.daily_activities
 
 # --------------------------------------------------
+# Main screen buttons
+# --------------------------------------------------
+
+empty_col, record_col, menu_col, profile_col, meal_col, empty_col = st.columns(
+    [1, 1, 1, 1, 1, 1],
+    gap="small"
+)
+with record_col:
+    if st.button("🏃 Record an activity", type="primary", key="open_activity_dialog", width="stretch"):
+        generate_menu_dialog(env, activities)
+with menu_col:
+    if st.button("🍽️ Get menu suggestions", type="primary", key="open_daily_menu_dialog", width="stretch"):
+        daily_menu_dialog(DUCKDB_DB_PATH)
+
+with profile_col:
+    if st.button("👤 User Profile", type="primary", key="open_profile_dialog", width="stretch"):
+        user_profile_dialog(DUCKDB_DB_PATH)
+
+with meal_col:
+    if st.button("Meal recommendation", type="primary", key="generate_meal_recommendations_dialog", width="stretch"):
+        generate_meal_recommendations_dialog(DUCKDB_DB_PATH, selected_date)
+       
+# --------------------------------------------------
 # Render monthly calendar
 # --------------------------------------------------
 
@@ -87,7 +151,7 @@ def render_calendar(
 ):
     """Display a monthly calendar with styled day cards."""
 
-    st.html("""
+    st.html(""" 
         <style>
             .st-key-calendar_today {
                 background-color: #ADD8E6;
@@ -192,336 +256,6 @@ def render_calendar(
                     ):
                         select_day(current_date)
                         st.rerun()
-
-
-# --------------------------------------------------
-# Main application
-# --------------------------------------------------
-
-st.title("Nutrition & Fitness")
-st.subheader("Activity Logger")
-
-env = st.sidebar.selectbox(
-    "Environment",
-    ["dev", "prod"]
-)
-
-DUCKDB_DB_PATH = DB_PATH / f"nutrition_fitness_{env}.duckdb"
-
-if not DUCKDB_DB_PATH.is_file():
-    st.error(f"Database not found: {DUCKDB_DB_PATH}")
-    st.stop()
-
-
-# --------------------------------------------------
-# Load Compendium activities
-# --------------------------------------------------
-
-try:
-    activities = get_activities(DUCKDB_DB_PATH)
-
-except duckdb.Error as exc:
-    st.error(f"Could not load activities: {exc}")
-    st.stop()
-
-if not activities:
-    st.warning("No fitness activities found in DuckDB.")
-    st.stop()
-
-
-# --------------------------------------------------
-# DuckDB: Exercise totals for the selected date
-# --------------------------------------------------
-
-def get_selected_day_exercise(db_path, selected_date: date) -> dict:
-    """Return saved exercise totals for one date, including empty days."""
-    with duckdb.connect(str(db_path), read_only=True) as conn:
-        row = conn.execute("""
-            SELECT
-                COUNT(*) AS total_activities,
-                COALESCE(SUM(duration_minutes), 0) AS total_minutes,
-                COALESCE(SUM(calories_burned), 0) AS total_calories_burned
-            FROM app.activity_log
-            WHERE activity_date = ?
-        """, [selected_date]).fetchone()
-
-    return {
-        "total_activities": int(row[0]),
-        "total_minutes": int(row[1]),
-        "total_calories_burned": float(row[2]),
-    }
-
-
-# --------------------------------------------------
-# Dialog 1: Record an activity for the selected day
-# --------------------------------------------------
-
-@st.dialog("Record an activity", width="large")
-def generate_menu_dialog():
-    selected_date = st.session_state.selected_date
-    st.write(f"Record exercise for **{selected_date:%A %d %B %Y}**.")
-
-    menu_categories = sorted({row[1] for row in activities if row[1]})
-    menu_category = st.selectbox(
-        "Exercise category", menu_categories, key="menu_category"
-    )
-    menu_activities = {
-        row[0]: row for row in activities if row[1] == menu_category
-    }
-    menu_code = st.selectbox(
-        "Exercise",
-        options=list(menu_activities),
-        format_func=lambda code: menu_activities[code][2],
-        key="menu_activity",
-    )
-    menu_met = float(menu_activities[menu_code][3])
-
-    duration_col, weight_col = st.columns(2)
-    with duration_col:
-        menu_minutes = st.number_input(
-            "Duration (minutes)", min_value=1, max_value=1440,
-            value=60, step=5, key="menu_duration",
-        )
-    with weight_col:
-        menu_weight = st.number_input(
-            "Body weight (kg)", min_value=1.0, max_value=500.0,
-            value=70.0, step=0.5, key="menu_weight",
-        )
-
-    gross_calories = calculate_calories(menu_met, menu_weight, menu_minutes)
-    st.metric("Estimated exercise energy expenditure", f"{gross_calories:,.1f} kcal")
-    st.caption(f"MET value: {menu_met:g}. Exercise energy is not a full-day dietary target.")
-
-    if st.button("Save activity", type="primary", key="save_menu_activity"):
-        try:
-            create_save_button(
-                env,
-                menu_code,
-                selected_date,
-                menu_minutes,
-                menu_weight,
-                gross_calories,
-            )
-        except (duckdb.Error, ValueError) as exc:
-            logger.exception("Unable to save activity")
-            st.error(f"Unable to save activity: {exc}")
-        else:
-            st.session_state.save_message = (
-                f"Activity saved for {selected_date:%d %B %Y}."
-            )
-            # Full rerun closes the dialog and reloads calendar and chart data.
-            st.rerun()
-
-
-# --------------------------------------------------
-# Dialog 2: Generate a menu from ALL saved activities
-# --------------------------------------------------
-
-@st.dialog("Daily nutrition menu", width="large")
-def daily_menu_dialog():
-    selected_date = st.session_state.selected_date
-
-    # Retrieve activities for the selected day
-    activities = load_daily_activities(
-        DUCKDB_DB_PATH,
-        selected_date
-    )
-
-    st.subheader(
-        f"Activities for {selected_date.strftime('%d %B %Y')}"
-    )
-
-    if activities.empty:
-        st.info("No activities recorded for this date.")
-        return
-
-    total_calories = activities["calories_burned"].sum()
-    total_minutes = activities["duration_minutes"].sum()
-
-    st.metric(
-        "Total daily exercise calories",
-        f"{total_calories:,.1f} kcal"
-    )
-
-    st.metric(
-        "Total exercise duration",
-        f"{total_minutes:,.0f} min"
-    )
-
-    #Rename the columns
-    st.dataframe(
-        activities,
-        column_config={
-            "activity_log_id": None,
-            "activity_date": None,
-            "major_heading": "Activity Category",
-            "activity_description": "Activity",
-            "duration_minutes": "Duration (min)",
-            "weight_kg": "Weight (kg)",
-            "met_value": "MET",
-            "calories_burned": "Calories (kcal)"
-        },
-        hide_index=True,
-        width="stretch"
-    )
-
-    #-----------------------------------------------
-    #Menu suggestion
-    #-----------------------------------------------
-
-    total_activities = len(activities)
-
-    gross_calories = (
-        float(activities["calories_burned"].sum())
-        if not activities.empty else 0.0
-    )
-
-    # Exercise calories above resting expenditure.
-    # Assumes calories_burned = MET * weight * hours.
-    net_calories = (
-        float(
-            (
-                (activities["met_value"].clip(lower=1.0) - 1.0) #Any value below 1 becomes 1
-                * activities["weight_kg"]
-                * activities["duration_minutes"]
-                / 60.0
-            ).sum()
-        )
-        if not activities.empty else 0.0
-    )
-
-    col1, col2 = st.columns(2)
-
-    with col1:
-        st.metric("Activities", total_activities)
-
-    with col2:
-        st.metric(
-            "Exercise calories",
-            f"{gross_calories:,.1f} kcal"
-        )
-
-    baseline_kcal = st.number_input(
-        "Daily baseline calories (kcal)",
-        min_value=1000,
-        max_value=5000,
-        value=2200,
-        step=100
-    )
-
-    daily_target = baseline_kcal + net_calories
-
-    st.metric(
-        "Estimated daily calorie target",
-        f"{daily_target:,.0f} kcal"
-    )
-
-    # Prototype meal distribution
-    meal_targets = pd.DataFrame([
-        {
-            "meal_type": "Breakfast",
-            "target_kcal": round(daily_target * 0.25)
-        },
-        {
-            "meal_type": "Lunch",
-            "target_kcal": round(daily_target * 0.35)
-        },
-        {
-            "meal_type": "Dinner",
-            "target_kcal": round(daily_target * 0.40)
-        }
-    ])
-
-    if st.button(
-        "Generate meal recommendations",
-        type="primary",
-        key="generate_daily_recommendations"
-    ):
-        try:
-            recommendations = get_meal_recommendations(
-                DUCKDB_DB_PATH,
-                meal_targets
-            )
-
-            st.session_state.daily_menu_result = recommendations
-            st.session_state.daily_menu_date = selected_date
-            st.session_state.daily_menu_target = daily_target
-
-        except duckdb.Error as exc:
-            st.error(f"Unable to generate recommendations")
-            DuckDBExceptionHandler.handle_exception(exc)
-            raise
-            
-
-    # Only display recommendations for the current date and target
-    if (
-        "daily_menu_result" in st.session_state
-        and st.session_state.get("daily_menu_date") == selected_date
-        and st.session_state.get("daily_menu_target") == daily_target
-    ):
-        recommendations = st.session_state.daily_menu_result
-
-        breakfast_tab, lunch_tab, dinner_tab = st.tabs([
-            "🥣 Breakfast",
-            "🥗 Lunch",
-            "🍽️ Dinner"
-        ])
-
-        for tab, meal_type in zip(
-            [breakfast_tab, lunch_tab, dinner_tab],
-            ["Breakfast", "Lunch", "Dinner"]
-        ):
-            with tab:
-
-                target = meal_targets.loc[
-                    meal_targets["meal_type"] == meal_type,
-                    "target_kcal"
-                ].iloc[0]
-
-                st.metric(
-                    f"{meal_type} target",
-                    f"{target:,.0f} kcal"
-                )
-
-                meal_df = recommendations[
-                    recommendations["meal_type"] == meal_type
-                ]
-
-                if meal_df.empty:
-                    st.info("No suitable products found.")
-                else:
-                    st.dataframe(
-                        meal_df,
-                        column_config={
-                            "meal_type": None,
-                            "target_kcal": None,
-                            "product_name": "Product",
-                            "portion_grams": "Portion (g)",
-                            "portion_kcal": "Calories (kcal)",
-                            "portion_proteins": "Protein (g)",
-                            "portion_carbohydrates": "Carbs (g)",
-                            "portion_fat": "Fat (g)",
-                            "calorie_difference": "Difference (kcal)"
-                        },
-                        hide_index=True,
-                        width="stretch"
-                    )
-
-# --------------------------------------------------
-# Main screen buttons
-# --------------------------------------------------
-
-record_col, menu_col, empty_col = st.columns(
-    [1.3, 1.5, 5],
-    gap="small"
-)
-
-with record_col:
-    if st.button("🏃 Record an activity", type="primary", key="open_activity_dialog"):
-        generate_menu_dialog()
-with menu_col:
-    if st.button("🍽️ Get menu suggestions", type="primary", key="open_daily_menu_dialog"):
-        daily_menu_dialog()
 
 # --------------------------------------------------
 # Calendar navigation
@@ -634,3 +368,4 @@ with chart_col:
 if st.session_state.save_message:
     st.success(st.session_state.save_message)
     st.session_state.save_message = None
+

@@ -2,60 +2,63 @@ Nutrition and Fitness Dashboard
 
 Welcome to my new project! I hope you like it
 
-Introduction
+-- Introduction - how does it work
 
 This project is about nutrition information based on the type of exercise you select
 
-Sources
+-- Sources
 
 I am getting all Fitness information from 
-
 - Compendium downloaded a csv file and transformed to json
 - OpenFood Facts is an API to retrieve Food data
 
 
-Installation 
+--- App concepts to know
 
-requirements.txt
+BMR (Basal Metabolic Rate): Energy needed at complete rest for essential functions such as breathing, circulation and maintaining body temperature.
 
-Tests
+activity factor: Sedentary 1.2
 
+Male: BMR = 10W + 6.25H - 5A + 5
 
+Female: BMR = 10W + 6.25H - 5A - 161
 
-
-From now on, I'll follow PEP 8 naming conventions in your Python examples:
-- Functions and variables: snake_case
-- Classes: PascalCase
-- Constants: UPPER_SNAKE_CASE
-
-Pythest run
-
-python -m pytest
+text{Daily Calories} = (BMR \times 1.2) + \text{Net Exercise Calories}
 
 
-Technical reasons
 
-- why _init_ in python
-- why test cases
+-- How to run the app
 
 To create database:
 
 python -m src.RunPipeline
+python -m streamlit run app.py
 
-Virtual environment
+
+-- Technical development and code structure
+
+- Technologies used
+
+Git, Python, VScode, Duckdb (extension)
+
+
+Functions and variables: snake_case
+requirements.txt
+Pythest run
+
+python -m pytest
+
+- Recommendation
+
+ Virtual environment
 
 python3 -m venv .venv
 sudo apt update
 sudo apt install python3-venv python3-pip
 source .venv/bin/activate
 
-Installing Requirements
+ Installing Requirements
 
 python -m pip install --upgrade pip
-
 python -m pip install -r requirements.txt
-
-run application
-
-python -m streamlit run app.py
 

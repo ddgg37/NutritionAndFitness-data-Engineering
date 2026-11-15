@@ -23,5 +23,6 @@
             "attached": false
         }
     ],
-    "duckdb.defaultDatabase": "nutrition_fitness_dev"
+    "duckdb.defaultDatabase": "nutrition_fitness_dev",
+    "workbench.editor.enablePreview": false
 }

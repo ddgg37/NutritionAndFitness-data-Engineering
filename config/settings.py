@@ -8,6 +8,9 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 # Pipeline configuration online or offline
 PIPELINE_MODE = "online" 
 
+#For basal metabolic rate
+SEDENTARY_ACTIVITY_FACTOR = 1.2
+
 def load_environment(env: str) -> dict:
     """It will load the settngs fron dev/prod environments configuration."""
 

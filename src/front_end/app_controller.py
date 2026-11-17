@@ -6,11 +6,11 @@ import pandas as pd
 
 from calendar import monthrange,month_name
 from datetime import date
+from src.queries.SqlHelper import GET_MONTHLY_ACTIVITY_SUMMARY
 from config.settings import DB_PATH,SEDENTARY_ACTIVITY_FACTOR
 from src.meal_recommendation_service import (db_generate_food_menu,
     save_user_profile,
     get_user_baseline_service,
-    get_selected_day_exercise_service,
     get_selected_month_exercise_service,
     get_meal_recommendations_service
 
@@ -239,6 +239,100 @@ def change_month(offset: int):
     # Select the first day of the new month.
     st.session_state.selected_date = date(year, month, 1)
 
+# --------------------------------------------------
+# This method provides data to the central calendar, monthly activity chart 
+# and daily details summary
+# --------------------------------------------------
+
+def get_activity_summary(
+    db_path,
+    year: int,
+    month: int
+) -> dict:
+    """
+    Retrieve daily and monthly activity summaries.
+    Executes one DuckDB query for the selected month.
+    """
+
+    first_day = date(year, month, 1)
+    days_in_month = monthrange(year, month)[1]
+
+    if month == 12:
+        last_day = date(year + 1, 1, 1)
+    else:
+        last_day = date(year, month + 1, 1)
+
+    # Initialise daily summary with zero values.
+    daily = {
+        date(year, month, day): {
+            "count": 0,
+            "minutes": 0,
+            "calories": 0.0
+        }
+        for day in range(1, days_in_month + 1)
+    }
+
+    # Initialise monthly totals.
+    monthly = {
+        "count": 0,
+        "activities": 0,
+        "active_days": 0,
+        "minutes": 0,
+        "calories": 0.0
+    }
+
+    try:
+        conn = duckdb.connect(
+            str(db_path),
+            read_only=True
+        )
+    except duckdb.Error as exc:
+        DuckDBExceptionHandler.handle_exception(exc)
+        raise
+
+    try:
+        rows = conn.execute(
+            GET_MONTHLY_ACTIVITY_SUMMARY,
+            [first_day, last_day]
+        ).fetchall()
+    finally:
+        conn.close()
+
+    for row in rows:
+        activity_date = row[0]
+        count = int(row[1] or 0)
+        active_days = int(row[2] or 0)
+        minutes = int(row[3] or 0)
+        calories = float(row[4] or 0)
+
+        # Daily information
+        daily[activity_date] = {
+            "count": count,
+            "minutes": minutes,
+            "calories": calories
+        }
+
+        # Monthly totals
+        monthly["count"] += count
+        monthly["activities"] += count
+        monthly["active_days"] += active_days
+        monthly["minutes"] += minutes
+        monthly["calories"] += calories
+
+    monthly["calories"] = round(monthly["calories"], 1)
+
+    logger.debug(
+        "Activity summary: %s-%02d - %s",
+        year,
+        month,
+        monthly
+    )
+
+    return {
+        "daily": daily,
+        "monthly": monthly
+    }
+
 
 # --------------------------------------------------
 # Top panel with monthly activity details summary
@@ -279,122 +373,6 @@ def monthly_activity_summary(monthly_totals):
 
 def get_selected_month_exercise(db_path, selected_date):
     get_selected_month_exercise_service(db_path, selected_date)
-
-def get_month_activity_summary(
-    db_path,
-    year: int,
-    month: int
-) -> dict:
-    """
-    Retrieve daily totals for the selected month.
-    Days without activities are added with zero values.
-    """
-
-    first_day = date(year, month, 1)
-    days_in_month = monthrange(year, month)[1]
-
-    if month == 12:
-        next_month = date(year + 1, 1, 1)
-    else:
-        next_month = date(year, month + 1, 1)
-
-    # Initialise every date, including empty days.
-    summary = {
-        date(year, month, day): {
-            "count": 0,
-            "minutes": 0,
-            "calories": 0.0
-        }
-        for day in range(1, days_in_month + 1)
-    }
-
-    try:
-        conn = duckdb.connect(
-            str(db_path),
-            read_only=True
-        )
-    except duckdb.Error as exc:
-        DuckDBExceptionHandler.handle_exception(exc)
-        raise
-
-    try:
-        rows = conn.execute("""
-            SELECT
-                activity_date,
-                total_activities,
-                total_minutes,
-                total_calories
-            FROM app.daily_activity_summary
-            WHERE activity_date >= ?
-              AND activity_date < ?
-            ORDER BY activity_date
-        """, [first_day, next_month]).fetchall()
-
-    finally:
-        conn.close()
-
-    for row in rows:
-        activity_date = row[0]
-
-        summary[activity_date] = {
-            "count": int(row[1]),
-            "minutes": int(row[2] or 0),
-            "calories": float(row[3] or 0)
-        }
-
-    return summary
-
-# --------------------------------------------------
-# DuckDB: Monthly activity summary
-# --------------------------------------------------
-
-def get_monthly_totals(
-    db_path,
-    year: int,
-    month: int
-) -> dict:
-    """Retrieve total activities and calories for a month."""
-
-    first_day = date(year, month, 1)
-
-    try:
-        conn = duckdb.connect(
-            str(db_path),
-            read_only=True
-        )
-    except duckdb.Error as exc:
-        DuckDBExceptionHandler.handle_exception(exc)
-        raise
-
-    try:
-        row = conn.execute("""
-            SELECT
-                total_activities,
-                active_days,
-                total_minutes,
-                total_calories
-            FROM app.monthly_activity_summary
-            WHERE activity_month = ?
-        """, [first_day]).fetchone()
-
-    finally:
-        conn.close()
-
-    # No activities recorded for the month.
-    if row is None:
-        return {
-            "activities": 0,
-            "active_days": 0,
-            "minutes": 0,
-            "calories": 0.0
-        }
-
-    return {
-        "activities": int(row[0]),
-        "active_days": int(row[1]),
-        "minutes": int(row[2] or 0),
-        "calories": float(row[3] or 0)
-    }
 
 # --------------------------------------------------
 # To load all the activities in selected date

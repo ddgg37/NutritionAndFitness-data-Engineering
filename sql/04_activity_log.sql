@@ -41,26 +41,19 @@ CREATE TABLE IF NOT EXISTS app.user_profile (
     activity_level VARCHAR
 );
 
+
 -- This is a summary information that will run when loading each day
-CREATE OR REPLACE VIEW app.daily_activity_summary AS
+DROP VIEW IF EXISTS app.daily_activity_summary;
+
+CREATE VIEW app.daily_activity_summary AS
 SELECT
     activity_date,
-    COUNT(*) AS total_activities,
-    SUM(duration_minutes) AS total_minutes,
-    ROUND(SUM(calories_burned), 1) AS total_calories
-FROM app.activity_log
-GROUP BY activity_date;
-
--- This is a summary information that will run when loading each month
-CREATE OR REPLACE VIEW app.monthly_activity_summary AS
-SELECT
-    DATE_TRUNC('month', activity_date)::DATE AS activity_month,
     COUNT(*) AS total_activities,
     COUNT(DISTINCT activity_date) AS active_days,
     SUM(duration_minutes) AS total_minutes,
     ROUND(SUM(calories_burned), 1) AS total_calories
 FROM app.activity_log
-GROUP BY DATE_TRUNC('month', activity_date);
+GROUP BY activity_date;
 
 -- ==========================================
 -- GOLD 5: VIEW - Daily exercise 

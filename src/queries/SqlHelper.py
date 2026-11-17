@@ -350,3 +350,25 @@ CALCULATE_EXERCISE_CALORIES = """
         ) AS additional_exercise_kcal
 """
 
+GET_DAILY_ACTIVITY_SUMMARY = """
+    SELECT
+        activity_date,
+        total_activities,
+        active_days,
+        total_minutes,
+        total_calories
+    FROM app.daily_activity_summary
+    WHERE activity_date = ?;
+"""
+
+GET_MONTHLY_ACTIVITY_SUMMARY = """
+    SELECT
+        activity_date,
+        total_activities,
+        active_days,
+        total_minutes,
+        total_calories
+    FROM app.daily_activity_summary
+    WHERE activity_date >= ?
+    AND activity_date < ?;
+"""

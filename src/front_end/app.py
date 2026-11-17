@@ -12,15 +12,13 @@ from src.front_end.app_controller import (generate_menu_dialog,
                                           daily_menu_dialog,
                                           selected_day_activity_summary,
                                           monthly_activity_summary,
-                                          get_month_activity_summary,
-                                          get_monthly_totals,
                                           calendar_navigation,                                          
                                           load_daily_activities,
                                           duckdb_path,
                                           user_profile_dialog,
                                           loading_message_title,
-                                          calculate_meal_targets,
-                                          generate_meal_recommendations_dialog
+                                          generate_meal_recommendations_dialog,
+                                          get_activity_summary
                                           )
 from src.exceptions.DuckdbExceptions import DuckDBExceptionHandler
 from src.ActivityLogger import (
@@ -80,8 +78,12 @@ if not activities:
 
 today = date.today()
 
+def select_day(selected_day: date):
+    """Select a calendar day."""
+    st.session_state.selected_date = selected_day
+
 if "selected_date" not in st.session_state:
-    st.session_state.selected_date = today
+    select_day(today)
 
 if "calendar_year" not in st.session_state:
     st.session_state.calendar_year = today.year
@@ -92,23 +94,15 @@ if "calendar_month" not in st.session_state:
 if "save_message" not in st.session_state:
     st.session_state.save_message = None
 
-
-def select_day(selected_day: date):
-    """Select a calendar day."""
-
-    st.session_state.selected_date = selected_day
-
-selected_date = st.session_state.selected_date
-
 def get_selected_day_activities(): 
 
     if (
         "daily_activities" not in st.session_state
-        or st.session_state.get("daily_activities_date") != selected_date
+        or st.session_state.get("daily_activities_date") != st.session_state.selected_date
     ):
         return load_daily_activities(
             DUCKDB_DB_PATH,
-            selected_date
+            st.session_state.selected_date
         )
 
     return st.session_state.daily_activities
@@ -134,7 +128,7 @@ with profile_col:
 
 with meal_col:
     if st.button("Meal recommendation", type="primary", key="generate_meal_recommendations_dialog", width="stretch"):
-        generate_meal_recommendations_dialog(DUCKDB_DB_PATH, selected_date)
+        generate_meal_recommendations_dialog(DUCKDB_DB_PATH, st.session_state.selected_date)
        
 # --------------------------------------------------
 # Render monthly calendar
@@ -192,9 +186,19 @@ def render_calendar(
                     st.empty()
                     continue
 
-                current_date = date(year, month, day_number)
+                current_date = date(year, month, day_number)                
+                
+                summary = activity_summary.get(
+                    current_date,
+                    {"count": 0, "minutes": 0, "calories": 0.0}
+                )
 
-                summary = activity_summary[current_date]
+                logger.debug(
+                    f"CURRENT DATE: {current_date} - "
+                    f"count: {summary['count']} - "
+                    f"minutes: {summary['minutes']} - "
+                    f"calories: {summary['calories']}"
+                )
 
                 is_selected = (
                     current_date ==
@@ -266,47 +270,43 @@ month = st.session_state.calendar_month
 
 
 # --------------------------------------------------
-# Load daily and monthly totals
+# Load monthly totals and daily metrics
 # --------------------------------------------------
 
-###
 try:
-    month_summary = get_month_activity_summary(
+    logger.debug("BEFORE get_daily_activity_summary ")
+    logger.debug(f"SELECTED DATE: {st.session_state.selected_date} ")
+
+    activity_summary = get_activity_summary(
         DUCKDB_DB_PATH,
         year,
         month
     )
 
-    monthly_totals = get_monthly_totals(
-        DUCKDB_DB_PATH,
-        year,
-        month
-    )
+    daily_summary = activity_summary["daily"]
+    monthly_summary = activity_summary["monthly"]
 
+    logger.debug(f"AFTER monthly_totals {monthly_summary} ")
+
+    monthly_activity_summary(monthly_summary)
 except duckdb.Error as exc:
     st.error(f"Unable to load calendar: {exc}")
     st.stop()
 
 
 # --------------------------------------------------
-# Monthly summary metrics
-# --------------------------------------------------
-
-monthly_activity_summary(monthly_totals)
-
-
-# --------------------------------------------------
 # Monthly calendar (left) and daily calories chart (right)
 # --------------------------------------------------
 
-selected_date = st.session_state.selected_date
-st.info(f"Selected date: {selected_date.strftime('%A %d %B %Y')}")
+st.info(f"Selected date: {st.session_state.selected_date.strftime('%A %d %B %Y')}")
+logger.debug(f"SELECTED DATE2: {st.session_state.selected_date} ")
 
 calendar_col, chart_col = st.columns([3, 2], gap="large")
 
+logger.debug("Before render calendar")
 with calendar_col:
     st.markdown(f"#### Activity calendar: {month_name[st.session_state.calendar_month]} {st.session_state.calendar_year}")
-    render_calendar(year, month, month_summary)
+    render_calendar(year, month, daily_summary)
 
 with chart_col:
     st.markdown("#### Monthly calories burned")
@@ -319,7 +319,7 @@ with chart_col:
             "calories": float(values["calories"]),
             "activities": int(values["count"]),
         }
-        for day, values in sorted(month_summary.items())
+        for day, values in sorted(daily_summary.items())
     ])
 
     chart = (
@@ -344,13 +344,13 @@ with chart_col:
     # Activity history for the selected day, below the chart.
     st.subheader(
         f"Activities for "
-        f"{selected_date.strftime('%d %B %Y')}"
+        f"{st.session_state.selected_date.strftime('%d %B %Y')}"
     )
 
     try:
         activity_log = get_activity_log(
             DUCKDB_DB_PATH,
-            selected_date
+            st.session_state.selected_date
         )
 
         selected_day_activity_summary(activity_log)

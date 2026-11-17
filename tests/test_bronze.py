@@ -59,8 +59,8 @@ def test_raw_tables_not_empty(raw_db_connection):
         SELECT COUNT(*) FROM raw.fitness_activities
     """).fetchone()[0]
 
-    logger.info("Food records: %d", nutrition_count)
-    logger.info("Fitness records: %d", fitness_count)
+    logger.debug("Food records: %d", nutrition_count)
+    logger.debug("Fitness records: %d", fitness_count)
 
     assert nutrition_count > 0
     assert fitness_count > 0

@@ -20,18 +20,13 @@ from src.front_end.app_controller import (generate_menu_dialog,
                                           user_profile_dialog,
                                           loading_message_title,
                                           calculate_meal_targets,
-                                          generate_meal_recommendations_dialog ,
-                                          get_meal_recommendations                                         
+                                          generate_meal_recommendations_dialog
                                           )
 from src.exceptions.DuckdbExceptions import DuckDBExceptionHandler
-from config.settings import DB_PATH
 from src.ActivityLogger import (
     get_activities,
     get_activity_log,
 )
-
-LoggingConfig.setupLogging(logging.INFO)
-logger = logging.getLogger(__name__)
 
 st.set_page_config(
     page_title="Nutrition & Fitness",
@@ -45,15 +40,16 @@ st.set_page_config(
 # Main application
 # --------------------------------------------------
 
-
 loading_message_title()
-
-st.subheader("Activity Logger")
 
 env = st.sidebar.selectbox(
     "Environment",
-    ["dev", "prod"]
+    ["dev", "prod"],
+    index=0
 )
+
+LoggingConfig.setupLogging(env)
+logger = logging.getLogger(__name__)
 
 DUCKDB_DB_PATH = duckdb_path(env)
 
@@ -273,6 +269,7 @@ month = st.session_state.calendar_month
 # Load daily and monthly totals
 # --------------------------------------------------
 
+###
 try:
     month_summary = get_month_activity_summary(
         DUCKDB_DB_PATH,
@@ -308,7 +305,7 @@ st.info(f"Selected date: {selected_date.strftime('%A %d %B %Y')}")
 calendar_col, chart_col = st.columns([3, 2], gap="large")
 
 with calendar_col:
-    st.markdown("#### Activity calendar")
+    st.markdown(f"#### Activity calendar: {month_name[st.session_state.calendar_month]} {st.session_state.calendar_year}")
     render_calendar(year, month, month_summary)
 
 with chart_col:

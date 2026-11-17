@@ -20,7 +20,7 @@ def get_user_profile_service(db_path, user_id: int):
             [user_id]
         ).fetchone()
 
-    logger.info(f"user profile {len(result)}")
+    logger.debug(f"user profile {len(result)}")
 
     if result is None:
         return None

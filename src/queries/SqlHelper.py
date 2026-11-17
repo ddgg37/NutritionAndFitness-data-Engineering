@@ -1,13 +1,9 @@
 
-
-
-
-
-
 #-------------------------------------------
 #         Meal recommendations
 #-------------------------------------------
 
+#returns the calories needed based on the information provided.
 GET_MEAL_TARGETS = """
     WITH exercise AS (
         SELECT
@@ -42,6 +38,96 @@ GET_MEAL_TARGETS = """
             WHEN 'Lunch' THEN 2
             WHEN 'Dinner' THEN 3
         END
+"""
+
+CREATE_TEMP_MEAL_TARGETS = """
+    SELECT * FROM (
+        VALUES
+            ('Breakfast', ?::DOUBLE),
+            ('Lunch', ?::DOUBLE),
+            ('Dinner', ?::DOUBLE)
+    ) AS t(meal_type, target_kcal)
+"""
+
+#This is meal_keywords view
+GET_MEAL_KEYWORDS = """
+    SELECT meal_type, keyword
+    FROM (
+        VALUES
+            ('Breakfast', 'oats'),
+            ('Breakfast', 'cereal'),
+            ('Breakfast', 'muesli'),
+            ('Breakfast', 'granola'),
+            ('Breakfast', 'porridge'),
+            ('Breakfast', 'yogurt'),
+
+            ('Lunch', 'sandwich'),
+            ('Lunch', 'salad'),
+            ('Lunch', 'soup'),
+            ('Lunch', 'wrap'),
+            ('Lunch', 'pasta'),
+            ('Lunch', 'rice'),
+
+            ('Dinner', 'chicken'),
+            ('Dinner', 'fish'),
+            ('Dinner', 'salmon'),
+            ('Dinner', 'beef'),
+            ('Dinner', 'lentil'),
+            ('Dinner', 'vegetable'),
+            ('Dinner', 'potato')
+    ) AS k(meal_type, keyword)
+"""
+
+#This is matching_products keyword
+GET_MATCHING_PRODUCTS = """
+    SELECT DISTINCT
+        p.meal_type,
+        p.product_name,
+        p.portion_grams,
+        p.portion_kcal,
+        p.portion_proteins,
+        p.portion_carbohydrates,
+        p.portion_fat
+    FROM marts.meal_portions p
+    WHERE EXISTS (
+        SELECT 1
+        FROM meal_keywords k
+        WHERE k.meal_type = p.meal_type
+          AND p.product_name ILIKE '%' || k.keyword || '%'
+    )
+"""
+
+#Final meal suggestion result combined from matching_products and meal_keywords
+GET_RANKED_RECOMMENDATIONS = """
+    SELECT
+        t.meal_type,
+        t.target_kcal,
+        p.product_name,
+        p.portion_grams,
+        p.portion_kcal,
+        p.portion_proteins,
+        p.portion_carbohydrates,
+        p.portion_fat,
+        ABS(t.target_kcal - p.portion_kcal) AS calorie_difference
+    FROM meal_targets t
+    JOIN matching_products p
+        ON t.meal_type = p.meal_type
+    QUALIFY ROW_NUMBER() OVER (
+        PARTITION BY t.meal_type
+        ORDER BY
+            ABS(t.target_kcal - p.portion_kcal),
+            p.product_name,
+            p.portion_grams
+    ) <= 5
+    ORDER BY
+        CASE t.meal_type
+            WHEN 'Breakfast' THEN 1
+            WHEN 'Lunch' THEN 2
+            WHEN 'Dinner' THEN 3
+        END,
+        calorie_difference,
+        p.product_name,
+        p.portion_grams
 """
 
 

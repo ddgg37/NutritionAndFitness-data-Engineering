@@ -89,14 +89,35 @@ WHERE product_code IS NOT NULL
 -- ==========================================
 
 CREATE OR REPLACE TABLE marts.meal_category_mapping AS
-SELECT 'breakfast-cereals' AS category, 'Breakfast' AS meal_type
-UNION ALL SELECT 'porridges', 'Breakfast'
-UNION ALL SELECT 'yogurts', 'Breakfast'
-UNION ALL SELECT 'sandwiches', 'Lunch'
-UNION ALL SELECT 'salads', 'Lunch'
-UNION ALL SELECT 'soups', 'Lunch'
-UNION ALL SELECT 'prepared-meals', 'Dinner'
-UNION ALL SELECT 'pasta-dishes', 'Dinner';
+SELECT * 
+FROM (
+    VALUES
+        -- Breakfast
+        ('breakfast-cereals', 'Breakfast'),
+        ('porridges', 'Breakfast'),
+        ('yogurts', 'Breakfast'),
+
+        -- Lunch
+        ('sandwiches', 'Lunch'),
+        ('salads', 'Lunch'),
+        ('soups', 'Lunch'),
+
+        -- Dinner
+        ('prepared-meals', 'Dinner'),
+        ('prepared-meals-and-dishes', 'Dinner'),
+        ('ready-meals', 'Dinner'),
+        ('pasta-dishes', 'Dinner'),
+        ('rice-dishes', 'Dinner'),
+        ('meat-dishes', 'Dinner'),
+        ('fish-dishes', 'Dinner'),
+        ('vegetable-dishes', 'Dinner'),
+        ('chicken-dishes', 'Dinner'),
+        ('pizzas', 'Dinner'),
+        ('lasagnes', 'Dinner'),
+        ('curries', 'Dinner'),
+        ('soups', 'Dinner')
+) AS mapping(category, meal_type);
+
 
 -- ==========================================
 -- GOLD 7: 	Identify products suitable for each meal
@@ -116,10 +137,14 @@ JOIN marts.meal_category_mapping m
     ON list_contains(
         list_transform(
             string_split(
-                replace(lower(n.categories), 'en:', ''),
+                lower(n.categories),
                 ','
             ),
-            x -> trim(x)
+            x -> regexp_replace(
+                trim(x),
+                '^[a-z]{2}:',
+                ''
+            )
         ),
         lower(m.category)
     )
@@ -158,9 +183,7 @@ SELECT
     ) AS portion_fat
 
 FROM marts.meal_candidates m
-CROSS JOIN (
-    VALUES (100), (150), (200), (250), (300)
-) AS p(portion_grams);
+CROSS JOIN generate_series(50, 1000, 50) AS p(portion_grams);
 
 -- ==========================================
 -- GOLD 8: Meal templates with ingredients

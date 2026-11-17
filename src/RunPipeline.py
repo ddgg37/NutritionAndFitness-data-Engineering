@@ -5,10 +5,8 @@ import json
 
 from src.api.RunNutritionIngestion import run_nutrition_ingestion
 from src.BuildDatabase import build_database
-from config.LoggingConfig import LoggingConfig
 from config.settings import load_environment,PIPELINE_MODE
 
-LoggingConfig.setupLogging(logging.INFO)
 logger = logging.getLogger(__name__)
 
 def run_pipeline(
@@ -22,7 +20,7 @@ def run_pipeline(
     retrieving new data from Open Food Facts to updating your 
     DuckDB database."""
 
-    logger.info("Starting pipeline: %s", env)
+    logger.debug("Starting pipeline: %s", env)
 
     config = load_environment(env)
 
@@ -42,7 +40,7 @@ def run_pipeline(
         for meal_type, categories in meal_categories_json.items():
             
             for category in categories:
-                logger.info(f"Importing Meal type {meal_type} - {category}")
+                logger.debug(f"Importing Meal type {meal_type} - {category}")
                 # Step 1: Retrieve API data and save JSON
                 json_path = run_nutrition_ingestion(
                     env,
@@ -58,7 +56,7 @@ def run_pipeline(
     # Step 2: Update DuckDB
     build_database(env)
 
-    logger.info("Pipeline completed successfully")
+    logger.debug("Pipeline completed successfully")
 
 def main():
     parser = argparse.ArgumentParser(
@@ -79,14 +77,14 @@ def main():
     )
 
     parser.add_argument(
-        "--page-size",
+        "--page_size",
         type=int,
         default=100,
         help="Number of products per API request"
     )
 
     parser.add_argument(
-        "--max-pages",
+        "--max_pages",
         type=int,
         default=3,
         help="Maximum number of API pages to retrieve"
@@ -94,7 +92,7 @@ def main():
 
     args = parser.parse_args()
 
-    logger.info(f"Starting main {args}")
+    logger.debug(f"Starting main {args}")
 
     run_pipeline(
         env=args.env,

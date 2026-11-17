@@ -1,10 +1,8 @@
 import logging
 import time
 import requests
-from config.LoggingConfig import LoggingConfig
 from config.settings import load_environment
 
-LoggingConfig.setupLogging(logging.INFO)
 logger = logging.getLogger(__name__)
 
 def fetch_products(
@@ -20,14 +18,14 @@ def fetch_products(
     Returns a list of product dictionaries.
     """
 
-    logger.info("Starting API")
+    logger.debug("Starting API")
 
     config = load_environment(env)
 
     max_retries = int(config["max_retries"])
     request_delay = int(config["request_delay"])
 
-    logger.info(f"API retries {max_retries} delay {request_delay}")
+    logger.debug(f"API retries {max_retries} delay {request_delay}")
 
     if page_size < 1 or max_pages < 1:
         raise ValueError("page_size and max_pages must be positive")
@@ -73,7 +71,7 @@ def fetch_products(
 
             params["page"] = page
 
-            logger.info(
+            logger.debug(
                 "Environment: %s | Category: %s | Page: %s",
                 env, category, page
             )
@@ -86,11 +84,11 @@ def fetch_products(
                         timeout=30
                     )
 
-                    logger.info(f"API response: {response.status_code}")
+                    logger.debug(f"API response: {response.status_code}")
                     if response.status_code==200:
                         data = response.json()
                         page_products = page_products + data.get("products", [])
-                        logger.info(
+                        logger.debug(
                             "Retrieved %s products from page %s",
                             len(page_products), page
                         )
@@ -107,7 +105,7 @@ def fetch_products(
                 time.sleep(request_delay * (2 ** (attempt - 1)))
 
             
-        logger.info(
+        logger.debug(
             "Total product retrieved %s",
             len(page_products)
         )    

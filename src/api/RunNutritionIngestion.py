@@ -6,11 +6,9 @@ import requests
 #from datetime import datetime, timezone
 from pathlib import Path
 from config.settings import PROJECT_ROOT,load_environment
-from config.LoggingConfig import LoggingConfig
 from src.api.ConnectOpenFoodFactsAPI import fetch_products
 from src.exceptions.ApiExceptions import ApiException
 
-LoggingConfig.setupLogging(logging.INFO)
 logger = logging.getLogger(__name__)
 
 def run_nutrition_ingestion(
@@ -20,7 +18,7 @@ def run_nutrition_ingestion(
     max_pages: int | None = None
 ) -> Path | None:
 
-    logger.info(f"Inside Run NutritionIngestion {env} - {category} - {page_size} - {max_pages}")
+    logger.debug(f"Inside Run NutritionIngestion {env} - {category} - {page_size} - {max_pages}")
 
     try:
         products = fetch_products(
@@ -91,7 +89,7 @@ def save_products_to_json(
             indent=2
         )
 
-    logger.info(
+    logger.debug(
         "Saved %s unique products to %s",
         len(merged_products),
         output_path

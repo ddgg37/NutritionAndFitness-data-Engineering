@@ -1,7 +1,10 @@
-"""Centralised config file for constants"""
+
+import logging
 
 from pathlib import Path
 from dotenv import dotenv_values
+
+"""Centralised config file for constants"""
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 

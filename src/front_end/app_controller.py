@@ -6,13 +6,14 @@ import pandas as pd
 
 from calendar import monthrange,month_name
 from datetime import date
-from config.settings import DB_PATH
-from config.LoggingConfig import LoggingConfig
+from config.settings import DB_PATH,SEDENTARY_ACTIVITY_FACTOR
 from src.meal_recommendation_service import (db_generate_food_menu,
     save_user_profile,
     get_user_baseline_service,
     get_selected_day_exercise_service,
+    get_selected_month_exercise_service,
     get_meal_recommendations_service
+
 )
 from src.user_profile_service import get_user_profile_service
 from src.exceptions.DuckdbExceptions import DuckDBExceptionHandler
@@ -22,7 +23,6 @@ from src.ActivityLogger import (
     get_activity_log
 )
 
-LoggingConfig.setupLogging(logging.INFO)
 logger = logging.getLogger(__name__)
 
 
@@ -69,7 +69,7 @@ def generate_food_menu(env,
 
         # Execute the SQL recommendation service
         menu_df = db_generate_food_menu(
-            db_path=DB_PATH / f"nutrition_fitness_{env}.duckdb",
+            db_path=duckdb_path(env),
             met_value=menu_met,
             weight_kg=menu_weight,
             duration_minutes=menu_minutes,
@@ -203,12 +203,6 @@ def calendar_navigation():
             change_month(-1)
             st.rerun()
 
-    with nav_title:
-        st.markdown(
-            f"### {month_name[st.session_state.calendar_month]} "
-            f"{st.session_state.calendar_year}"
-        )
-
     with nav_right:
         if st.button(
             "Next ▶",
@@ -282,6 +276,9 @@ def monthly_activity_summary(monthly_totals):
 # --------------------------------------------------
 # DuckDB: Daily activity summary
 # --------------------------------------------------
+
+def get_selected_month_exercise(db_path, selected_date):
+    get_selected_month_exercise_service(db_path, selected_date)
 
 def get_month_activity_summary(
     db_path,
@@ -550,7 +547,7 @@ def user_profile_dialog(
     # Retrieve saved profile from DuckDB
     profile = get_user_profile_service(duckdb_path, user_id)
 
-    logger.info(f"from controller user profile: {len(profile)}")
+    logger.debug(f"from controller user profile: {len(profile)}")
 
     if profile is None:
         profile = {
@@ -652,89 +649,80 @@ def get_user_baseline(
 # Dialog 4: Shows meal suggestions based on monthly activity
 # --------------------------------------------------
 @st.dialog("Meal recommendations", width="large")
-def generate_meal_recommendations_dialog(
-    db_path,    
-    selected_date
-    ):
+def generate_meal_recommendations_dialog(db_path, selected_date):
 
-    #Daily target caculation
-    meal_targets = calculate_meal_targets(db_path)   
+    # Calculate daily meal targets
+    meal_targets = calculate_meal_targets(db_path)
 
-    logger.info("meal_targets type: %s", type(meal_targets))
-    logger.info("meal_targets value: %s", meal_targets)
+    if meal_targets is None or meal_targets.empty:
+        st.warning("No meal targets available.")
+        return
+
+    logger.debug("meal_targets type: %s", type(meal_targets))
+    logger.debug("meal_targets value: %s", meal_targets)
 
     try:
-        recommendations = get_meal_recommendations(
+        # Retrieve keyword-based food recommendations
+        recommendations = get_meal_recommendations_service(
             db_path,
             meal_targets
         )
-        
+
         st.session_state.daily_menu_result = recommendations
         st.session_state.daily_menu_date = selected_date
         st.session_state.daily_menu_target = meal_targets
 
     except duckdb.Error as exc:
-        st.error(f"Unable to generate recommendations")
+        st.error("Unable to generate recommendations.")
         DuckDBExceptionHandler.handle_exception(exc)
-        raise                                
+        return
 
-    # Only display recommendations for the current date and target
-    if (
-        "daily_menu_result" in st.session_state
-        and st.session_state.get("daily_menu_date") == selected_date
-        #and st.session_state.get("daily_menu_target") == meal_targets
+    # Display meal recommendations
+    breakfast_tab, lunch_tab, dinner_tab = st.tabs([
+        "🥣 Breakfast (25%)",
+        "🥗 Lunch (35%)",
+        "🍽️ Dinner (40%)"
+    ])
+
+    for tab, meal_type in zip(
+        [breakfast_tab, lunch_tab, dinner_tab],
+        ["Breakfast", "Lunch", "Dinner"]
     ):
-        recommendations = st.session_state.daily_menu_result
+        with tab:
 
-        breakfast_tab, lunch_tab, dinner_tab = st.tabs([
-            "🥣 Breakfast",
-            "🥗 Lunch",
-            "🍽️ Dinner"
-        ])
+            target = meal_targets.loc[
+                meal_targets["meal_type"] == meal_type,
+                "target_kcal"
+            ].iloc[0]
 
-        for tab, meal_type in zip(
-            [breakfast_tab, lunch_tab, dinner_tab],
-            ["Breakfast", "Lunch", "Dinner"]
-        ):
-            with tab:
+            st.metric(
+                f"{meal_type} target",
+                f"{target:,.0f} kcal"
+            )
 
-                target = meal_targets.loc[
-                    meal_targets["meal_type"] == meal_type,
-                    "target_kcal"
-                ].iloc[0]
+            meal_df = recommendations[
+                recommendations["meal_type"] == meal_type
+            ]
 
-                st.metric(
-                    f"{meal_type} target",
-                    f"{target:,.0f} kcal"
+            if meal_df.empty:
+                st.info("No suitable products found.")
+            else:
+                st.dataframe(
+                    meal_df,
+                    column_config={
+                        "meal_type": None,
+                        "target_kcal": None,
+                        "product_name": "Product",
+                        "portion_grams": "Portion (g)",
+                        "portion_kcal": "Calories (kcal)",
+                        "portion_proteins": "Protein (g)",
+                        "portion_carbohydrates": "Carbs (g)",
+                        "portion_fat": "Fat (g)",
+                        "calorie_difference": "Difference (kcal)"
+                    },
+                    hide_index=True,
+                    width="stretch"
                 )
-
-                meal_df = recommendations[
-                    recommendations["meal_type"] == meal_type
-                ]
-
-                if meal_df.empty:
-                    st.info("No suitable products found.")
-                else:
-                    st.dataframe(
-                        meal_df,
-                        column_config={
-                            "meal_type": None,
-                            "target_kcal": None,
-                            "product_name": "Product",
-                            "portion_grams": "Portion (g)",
-                            "portion_kcal": "Calories (kcal)",
-                            "portion_proteins": "Protein (g)",
-                            "portion_carbohydrates": "Carbs (g)",
-                            "portion_fat": "Fat (g)",
-                            "calorie_difference": "Difference (kcal)"
-                        },
-                        hide_index=True,
-                        width="stretch"
-                    )
-
-def get_selected_day_exercise(db_path, selected_date):
-    get_selected_day_exercise_service(db_path, selected_date)
-
 
 def calculate_meal_targets(db_path):
     # Load recorded activities for the selected date
@@ -781,18 +769,11 @@ def calculate_meal_targets(db_path):
     baseline_kcal = get_user_baseline(
         db_path=db_path,
         user_id=1,
-        activity_factor=1.2
+        activity_factor=SEDENTARY_ACTIVITY_FACTOR
     )
-
 
     daily_target = baseline_kcal + net_calories
-
-
-
-    st.metric(
-        "Estimated daily calorie target",
-        f"{daily_target:,.0f} kcal"
-    )
+    logger.debug(f"Daily target: {daily_target} = {baseline_kcal} + {net_calories}")
 
     daily_target = baseline_kcal + net_calories
 
@@ -816,8 +797,5 @@ def calculate_meal_targets(db_path):
             "target_kcal": round(daily_target * 0.40)
         }
     ])
-    logger.info(f"targets: {targets}")
+    logger.debug(f"targets: {targets}")
     return targets
-
-def get_meal_recommendations(db_path, meal_targets):
-    return get_meal_recommendations_service(db_path, meal_targets)

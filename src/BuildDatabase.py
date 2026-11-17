@@ -3,17 +3,15 @@ import duckdb
 import argparse
 
 from pathlib import Path
-from config.LoggingConfig import LoggingConfig
 from config.settings import load_environment,PROJECT_ROOT,SQL_FILES,DB_PATH
 from src.exceptions.DuckdbExceptions import DuckDBExceptionHandler
 
-LoggingConfig.setupLogging(logging.INFO)
 logger = logging.getLogger(__name__)
 
 def build_database(env: str) -> Path:
     """Creates the DuckDB database, nutrition and filtness, for the selected environment."""
 
-    logger.info(f"Inside Build Database - environment {env}")
+    logger.debug(f"Inside Build Database - environment {env}")
 
     if env not in ("dev", "prod"):
         raise ValueError("Environment must be 'dev' or 'prod'")
@@ -24,12 +22,13 @@ def build_database(env: str) -> Path:
     full_db_path = DB_PATH / f"nutrition_fitness_{env}.duckdb"
 
     # Separate nutrition JSON files by environment.
+    logger.debug("nutrition json from : %s", PROJECT_ROOT / config["ofoods_json_path"])
     foods_raw_glob = (
-        PROJECT_ROOT / config["ofoods_json_path"] /
-        f"openfoodfacts_*.json"
+        PROJECT_ROOT / config["ofoods_json_path"] / "*.json"
     ).as_posix()
 
     # Compendium fitness data is shared between environments.
+    logger.debug("fitness json from : %s", PROJECT_ROOT / config["compendium_json_path"])
     fitness_raw_glob = (
         PROJECT_ROOT / config["compendium_json_path"] / "*.json"
     ).as_posix()
@@ -39,8 +38,8 @@ def build_database(env: str) -> Path:
         "__FITNESS_RAW_GLOB__": fitness_raw_glob,
     }
 
-    logger.info("Environment: %s", env)
-    logger.info("Database: %s", full_db_path)
+    logger.debug("Environment: %s", env)
+    logger.debug("Database: %s", full_db_path)
 
     with duckdb.connect(full_db_path) as conn:
         conn.execute("BEGIN TRANSACTION")
@@ -53,11 +52,11 @@ def build_database(env: str) -> Path:
                 for placeholder, value in replacements.items():
                     sql = sql.replace(placeholder, value)
 
-                logger.info("Executing: %s", filename)
+                logger.debug("Executing: %s", filename)
                 conn.execute(sql)
 
             conn.execute("COMMIT")
-            logger.info("Database successfully updated")
+            logger.debug("Database successfully updated")
 
         except duckdb.Error as exc:            
             conn.execute("ROLLBACK")

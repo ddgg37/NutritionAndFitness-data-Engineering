@@ -20,7 +20,6 @@ from src.front_end.app_controller import (generate_menu_dialog,
                                           generate_meal_recommendations_dialog,
                                           get_activity_summary
                                           )
-from src.exceptions.DuckdbExceptions import DuckDBExceptionHandler
 from src.ActivityLogger import (
     get_activities,
     get_activity_log,
@@ -64,12 +63,18 @@ try:
     #all available Compendium activities.
     activities = get_activities(DUCKDB_DB_PATH)
 
-except duckdb.Error as exc:
-    st.error(f"Could not load activities: {exc}")
+except duckdb.Error:
+    logger.exception("Could not load activities")
+    st.error("Could not load activities")
     st.stop()
+except Exception:
+    logger.exception("An unexpected error occurred")
+    st.error("An unexpected error occurred")
+    st.stop()    
 
 if not activities:
-    st.warning("No fitness activities found in DuckDB.")
+    logger.warning("No fitness activities found")
+    st.warning("No fitness activities found")
     st.stop()
 
 # --------------------------------------------------
@@ -289,10 +294,14 @@ try:
     logger.debug(f"AFTER monthly_totals {monthly_summary} ")
 
     monthly_activity_summary(monthly_summary)
-except duckdb.Error as exc:
-    st.error(f"Unable to load calendar: {exc}")
+except duckdb.Error:
+    logger.error("Unable to load calendar")
+    st.error("Unable to load calendar")
     st.stop()
-
+except Exception:
+    logger.exception("An unexpected error occurred")
+    st.error("An unexpected error occurred")
+    st.stop()
 
 # --------------------------------------------------
 # Monthly calendar (left) and daily calories chart (right)
@@ -354,8 +363,14 @@ with chart_col:
         )
 
         selected_day_activity_summary(activity_log)
-    except duckdb.Error as exc:
-        st.error(f"Unable to retrieve activity log: {exc}")
+    except duckdb.Error:
+        logger.error("Unable to retrieve activity log")
+        st.error("Unable to retrieve activity log")
+        st.stop()
+    except Exception:
+        logger.exception("An unexpected error occurred")
+        st.error("An unexpected error occurred")
+        st.stop()      
 
 
 # --------------------------------------------------

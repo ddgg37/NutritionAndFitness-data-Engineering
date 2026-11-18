@@ -1,7 +1,9 @@
 import logging
 import time
 import requests
+
 from config.settings import load_environment
+from src.exceptions.ApiExceptions import ApiException
 
 logger = logging.getLogger(__name__)
 
@@ -93,7 +95,8 @@ def fetch_products(
                             len(page_products), page
                         )
                         break
-            except (requests.RequestException, ValueError) as exc:
+            except requests.exceptions.RequestException as exc:
+                ApiException.handleApiException(exc, "Open Food Facts API")
                 logger.warning(
                     "Page %s, attempt %s failed: %s",
                     page, attempt, exc

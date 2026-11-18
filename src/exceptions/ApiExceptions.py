@@ -1,4 +1,4 @@
-# src/exceptions/api_exceptions.py
+
 import logging
 import requests
 

@@ -16,7 +16,6 @@ from src.meal_recommendation_service import (db_generate_food_menu,
 
 )
 from src.user_profile_service import get_user_profile_service
-from src.exceptions.DuckdbExceptions import DuckDBExceptionHandler
 from src.ActivityLogger import (
     save_activity,
     calculate_calories,
@@ -79,9 +78,14 @@ def generate_food_menu(env,
         # Store the result in Streamlit session state
         st.session_state.menu_recommendations = menu_df
 
-    except (duckdb.Error, ValueError) as exc:            
-        DuckDBExceptionHandler.handle_exception(exc)
-        st.error(f"Unable to generate menu:")
+    except duckdb.Error:   
+        logger.exception("Problems generating menu")     
+        st.error("Unable to generate menu")
+        st.stop()
+    except Exception:
+        logger.exception("An unexpected error occurred")
+        st.error("An unexpected error occurred")
+        st.stop()  
 
     request = st.session_state.get("menu_request")
     menu_df = st.session_state.get("menu_recommendations")
@@ -124,16 +128,20 @@ def create_save_button(env,
             calories_burned=calories
         )
 
-        st.session_state.save_message = (
-            f"Activity saved successfully "
-            f"(ID: {activity_id})"
-        )
+        logger.debug(f"Activity saved successfully {activity_id}")
+        st.session_state.save_message = ("Activity saved successfully")
 
         # Refresh calendar and monthly metrics.
         st.rerun()
 
-    except (duckdb.Error, ValueError) as exc:
-        st.error(f"Unable to save activity: {exc}")
+    except duckdb.Error:
+        logger.exception("Unable to save activity")
+        st.error("Unable to save activity")
+        st.stop()
+    except Exception:
+        logger.exception("An unexpected error occurred")
+        st.error("An unexpected error occurred")
+        st.stop()  
 
 
 def selected_day_activity_summary(
@@ -286,9 +294,14 @@ def get_activity_summary(
             str(db_path),
             read_only=True
         )
-    except duckdb.Error as exc:
-        DuckDBExceptionHandler.handle_exception(exc)
-        raise
+    except duckdb.Error:
+        logger.exception("There are problems retrieving activity info")
+        st.error("There are problems retrieving activity info")
+        st.stop()
+    except Exception:
+        logger.exception("An unexpected error occurred")
+        st.error("An unexpected error occurred")
+        st.stop()  
 
     try:
         rows = conn.execute(
@@ -448,12 +461,18 @@ def generate_menu_dialog(
                 menu_weight,
                 gross_calories,
             )
-        except (duckdb.Error, ValueError) as exc:
+        except duckdb.Error:
             logger.exception("Unable to save activity")
-            st.error(f"Unable to save activity: {exc}")
+            st.error("Unable to save activity")
+            st.stop()
+        except Exception:
+            logger.exception("An unexpected error occurred")
+            st.error("An unexpected error occurred")
+            st.stop()  
         else:
+            logger.debug(f"Activity saved for {selected_date:%d %B %Y}")
             st.session_state.save_message = (
-                f"Activity saved for {selected_date:%d %B %Y}."
+                f"Activity saved for {selected_date:%d %B %Y}"
             )
             # Full rerun closes the dialog and reloads calendar and chart data.
             st.rerun()
@@ -599,7 +618,13 @@ def user_profile_dialog(
             st.rerun()
 
         except Exception as e:
-            st.error(f"Unable to save profile: {e}")
+            logger.exception("Unable to save profile")
+            st.error("Unable to save profile")
+            st.stop()
+        except Exception:
+            logger.exception("An unexpected error occurred")
+            st.error("An unexpected error occurred")
+            st.stop()  
 
 def get_user_baseline(
     db_path,
@@ -650,10 +675,14 @@ def generate_meal_recommendations_dialog(db_path, selected_date):
         st.session_state.daily_menu_date = selected_date
         st.session_state.daily_menu_target = meal_targets
 
-    except duckdb.Error as exc:
-        st.error("Unable to generate recommendations.")
-        DuckDBExceptionHandler.handle_exception(exc)
-        return
+    except duckdb.Error:
+        logger.exception("Unable to generate recommendations")
+        st.error("Unable to generate recommendations")
+        st.stop()
+    except Exception:
+        logger.exception("An unexpected error occurred")
+        st.error("An unexpected error occurred")
+        st.stop()  
 
     # Display meal recommendations
     breakfast_tab, lunch_tab, dinner_tab = st.tabs([

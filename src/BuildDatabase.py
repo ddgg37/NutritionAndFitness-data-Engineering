@@ -58,11 +58,14 @@ def build_database(env: str) -> Path:
             conn.execute("COMMIT")
             logger.debug("Database successfully updated")
 
-        except duckdb.Error as exc:            
-            conn.execute("ROLLBACK")
-            logger.exception("Database build failed")
+        except duckdb.Error as exc: 
+            try:
+                conn.execute("ROLLBACK")
+            except duckdb.Error:
+                logger.warning("Database rollback failed", exc_info=True)
+
             DuckDBExceptionHandler.handle_exception(exc)
-            raise
+            raise                       
 
     return full_db_path
 

@@ -14,8 +14,7 @@ from src.services.meal_recommendation_service import (
 )
 from src.services.user_profile_service import (get_user_profile_service,
     save_user_profile,
-    get_user_baseline_service,
-    get_selected_month_exercise_service
+    get_user_baseline_service
 )
 from src.ActivityLogger import (
     save_activity,
@@ -223,7 +222,6 @@ def selected_day_activity_summary(
 # --------------------------------------------------
 # Calendar navidation 
 # --------------------------------------------------
-
 def calendar_navigation():
     nav_left, nav_title, nav_right = st.columns(
         [1, 4, 1]
@@ -246,8 +244,7 @@ def calendar_navigation():
             st.rerun()
 
 
-    year = st.session_state.calendar_year
-    month = st.session_state.calendar_month
+
 
 # --------------------------------------------------
 # Calendar navigation
@@ -277,7 +274,6 @@ def change_month(offset: int):
 # This method provides data to the central calendar, monthly activity chart 
 # and daily details summary
 # --------------------------------------------------
-
 def get_activity_summary(
     db_file,
     year: int,
@@ -378,7 +374,7 @@ def get_activity_summary(
 # --------------------------------------------------
 
 def monthly_activity_summary(monthly_totals):
-    st.markdown("#### Monthly activity summary")
+    st.subheader("Monthly activity summary")
 
     col1, col2, col3, col4 = st.columns(4)
 
@@ -410,15 +406,8 @@ def monthly_activity_summary(monthly_totals):
 # Daily activity summary
 # --------------------------------------------------
 
-def get_selected_month_exercise(db_path, selected_date):
-    get_selected_month_exercise_service(db_path, selected_date)
-
-# --------------------------------------------------
-# Daily meal suggestion
-# --------------------------------------------------
-
-def get_selected_month_exercise(db_path, selected_date):
-    get_selected_month_exercise_service(db_path, selected_date)    
+#def get_selected_month_exercise(db_path, selected_date):
+#    get_selected_month_exercise_service(db_path, selected_date)
 
 # --------------------------------------------------
 # To load all the activities in selected date

@@ -232,62 +232,49 @@ def render_calendar(
                         select_day(current_date)
                         st.rerun()
 
-# --------------------------------------------------
-# Calendar navigation
-# --------------------------------------------------
-
-st.divider()
-
-calendar_navigation()
+#st.divider()
 
 year = st.session_state.calendar_year
 month = st.session_state.calendar_month
 
+def daily_activity_summary():
 
-# --------------------------------------------------
-# Load monthly totals and daily metrics
-# --------------------------------------------------
+    st.subheader("Day activities summary")
 
-try:
-    logger.debug("BEFORE get_daily_activity_summary ")
-    logger.debug(f"SELECTED DATE: {st.session_state.selected_date} ")
+    try:
+        activity_log = get_activity_log(
+            db_file,
+            st.session_state.selected_date
+        )
 
-    activity_summary = get_activity_summary(
-        db_file,
-        year,
-        month
-    )
-
-    daily_summary = activity_summary["daily"]
-    monthly_summary = activity_summary["monthly"]
-
-    logger.debug(f"AFTER monthly_totals {monthly_summary} ")
-
-    monthly_activity_summary(monthly_summary)
-except duckdb.Error:
-    logger.error("Unable to load calendar")
-    st.error("Unable to load calendar")
-    st.stop()
-except Exception:
-    logger.exception("An unexpected error occurred")
-    st.error("An unexpected error occurred")
-    st.stop()
+        selected_day_activity_summary(activity_log)
+    except duckdb.Error:
+        logger.error("Unable to retrieve activity log")
+        st.error("Unable to retrieve activity log")
+        st.stop()
+    except Exception:
+        logger.exception("An unexpected error occurred")
+        st.error("An unexpected error occurred")
+        st.stop()      
 
 # --------------------------------------------------
 # Monthly calendar (left) and daily calories chart (right)
 # --------------------------------------------------
 
-st.info(f"Selected date: {st.session_state.selected_date.strftime('%A %d %B %Y')}")
-logger.debug(f"SELECTED DATE2: {st.session_state.selected_date} ")
+def right_hand_chart(daily_summary):
 
-calendar_col, chart_col = st.columns([3, 2], gap="large")
+    calendar_navigation()
 
-logger.debug("Before render calendar")
-with calendar_col:
-    st.markdown(f"#### Activity calendar: {month_name[st.session_state.calendar_month]} {st.session_state.calendar_year}")
-    render_calendar(year, month, daily_summary)
+    st.info(f"Selected date: {st.session_state.selected_date.strftime('%A %d %B %Y')}")
 
-with chart_col:
+    #calendar_col, chart_col = st.columns([3, 2], gap="large")
+
+    #logger.debug("Before render calendar")
+    #with calendar_col:
+    #    st.markdown(f"#### Activity calendar: {month_name[st.session_state.calendar_month]} {st.session_state.calendar_year}")
+    #    render_calendar(year, month, daily_summary)
+
+    #with chart_col:
     st.markdown("#### Monthly calories burned")
 
     # The daily summary includes all calendar dates, including zero-activity days.
@@ -318,30 +305,59 @@ with chart_col:
     st.altair_chart(chart, width='stretch')
     st.caption(f"Daily calories for {month_name[month]} {year}. Days without activities are shown as zero.")
 
-    st.divider()
+        #st.divider()
 
-    # Activity history for the selected day, below the chart.
-    st.subheader(
-        f"Activities for "
-        f"{st.session_state.selected_date.strftime('%d %B %Y')}"
-    )
+        #daily_activity_summary()
+        
+        # # Activity history for the selected day, below the chart.
+        # st.subheader(
+        #     f"Activities for "
+        #     f"{st.session_state.selected_date.strftime('%d %B %Y')}"
+        # )
 
+        # try:
+        #     activity_log = get_activity_log(
+        #         db_file,
+        #         st.session_state.selected_date
+        #     )
+
+        #     selected_day_activity_summary(activity_log)
+        # except duckdb.Error:
+        #     logger.error("Unable to retrieve activity log")
+        #     st.error("Unable to retrieve activity log")
+        #     st.stop()
+        # except Exception:
+        #     logger.exception("An unexpected error occurred")
+        #     st.error("An unexpected error occurred")
+        #     st.stop()      
+
+# --------------------------------------------------
+# Load monthly totals and daily metrics
+# --------------------------------------------------
+def monthly_daily_activity_summary():
     try:
-        activity_log = get_activity_log(
+        logger.debug(f" monthly_activity_details - SELECTED DATE: {st.session_state.selected_date} ")
+
+        activity_summary = get_activity_summary(
             db_file,
-            st.session_state.selected_date
+            year,
+            month
         )
 
-        selected_day_activity_summary(activity_log)
+        daily_summary = activity_summary["daily"]
+        monthly_summary = activity_summary["monthly"]
+
+        logger.debug(f"AFTER monthly_totals {monthly_summary} ")
+
+        return daily_summary,monthly_summary
     except duckdb.Error:
-        logger.error("Unable to retrieve activity log")
-        st.error("Unable to retrieve activity log")
+        logger.exception("Unable to load calendar")
+        st.error("Unable to load calendar")
         st.stop()
     except Exception:
         logger.exception("An unexpected error occurred")
         st.error("An unexpected error occurred")
-        st.stop()      
-
+        st.stop()
 
 # --------------------------------------------------
 # Display saved confirmation
@@ -351,3 +367,32 @@ if st.session_state.save_message:
     st.success(st.session_state.save_message)
     st.session_state.save_message = None
 
+daily_summary,monthly_summary = monthly_daily_activity_summary()
+
+# Activity history for the selected day, below the chart.
+st.markdown(
+    f"#### Activities:  "
+    f"{st.session_state.selected_date.strftime('%d %B %Y')}"
+)
+
+month_activies_col, daily_activies_col = st.columns([4, 4], gap="large")
+
+with month_activies_col:
+    with st.container(border=True):
+        monthly_activity_summary(monthly_summary)
+
+with daily_activies_col:
+    with st.container(border=True):
+        daily_activity_summary()
+
+#st.divider()
+
+calendar_col, chart_col = st.columns([5, 3], gap="large")
+
+with calendar_col:
+    with st.container(border=True):
+        render_calendar(year, month, daily_summary)
+
+with chart_col:
+    with st.container(border=True):
+        right_hand_chart(daily_summary)

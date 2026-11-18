@@ -2,17 +2,17 @@
 from datetime import date
 from pathlib import Path
 from src.exceptions.DuckdbExceptions import DuckDBExceptionHandler
-from src.queries.SqlHelper import GET_ACTIVITIES
+from src.queries.SqlHelper import GET_ALL_ACTIVITIES
 
 import duckdb
 
 
-def get_activities(db_path: Path) -> list[tuple]:
+def get_all_activities(db_path: Path) -> list[tuple]:
     """Return available Compendium activities."""
 
     try:
         with duckdb.connect(str(db_path)) as conn:
-            return conn.execute(GET_ACTIVITIES).fetchall()
+            return conn.execute(GET_ALL_ACTIVITIES).fetchall()
     except duckdb.Error as exc:
         DuckDBExceptionHandler.handle_exception(exc)
         raise

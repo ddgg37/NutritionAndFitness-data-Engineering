@@ -9,7 +9,6 @@ from datetime import date
 from calendar import monthrange, month_name
 from config.LoggingConfig import LoggingConfig
 from src.front_end.app_controller import (generate_menu_dialog,
-                                          daily_menu_dialog,
                                           selected_day_activity_summary,
                                           monthly_activity_summary,
                                           calendar_navigation,                                          
@@ -18,11 +17,11 @@ from src.front_end.app_controller import (generate_menu_dialog,
                                           user_profile_dialog,
                                           loading_message_title,
                                           generate_meal_recommendations_dialog,
-                                          get_activity_summary
+                                          get_activity_summary,
+                                          get_all_compendium_activities
                                           )
-from src.ActivityLogger import (
-    get_activities,
-    get_activity_log,
+from src.ActivityLogger import (    
+    get_activity_log
 )
 
 st.set_page_config(
@@ -48,34 +47,9 @@ env = st.sidebar.selectbox(
 LoggingConfig.setupLogging(env)
 logger = logging.getLogger(__name__)
 
-DUCKDB_DB_PATH = duckdb_path(env)
+db_file = duckdb_path(env)
 
-if not DUCKDB_DB_PATH.is_file():
-    st.error(f"Database not found: {DUCKDB_DB_PATH}")
-    st.stop()
-
-
-# --------------------------------------------------
-# Load Compendium activities
-# --------------------------------------------------
-
-try:
-    #all available Compendium activities.
-    activities = get_activities(DUCKDB_DB_PATH)
-
-except duckdb.Error:
-    logger.exception("Could not load activities")
-    st.error("Could not load activities")
-    st.stop()
-except Exception:
-    logger.exception("An unexpected error occurred")
-    st.error("An unexpected error occurred")
-    st.stop()    
-
-if not activities:
-    logger.warning("No fitness activities found")
-    st.warning("No fitness activities found")
-    st.stop()
+activities = get_all_compendium_activities(db_file)
 
 # --------------------------------------------------
 # Session state
@@ -99,41 +73,37 @@ if "calendar_month" not in st.session_state:
 if "save_message" not in st.session_state:
     st.session_state.save_message = None
 
-def get_selected_day_activities(): 
-
-    if (
-        "daily_activities" not in st.session_state
-        or st.session_state.get("daily_activities_date") != st.session_state.selected_date
-    ):
-        return load_daily_activities(
-            DUCKDB_DB_PATH,
+if (
+    "daily_activities" not in st.session_state
+    or st.session_state.get("daily_activities_date") != st.session_state.selected_date
+):
+    st.session_state.daily_activities = load_daily_activities(
+            db_file,
             st.session_state.selected_date
         )
-
-    return st.session_state.daily_activities
 
 # --------------------------------------------------
 # Main screen buttons
 # --------------------------------------------------
 
-empty_col, record_col, menu_col, profile_col, meal_col, empty_col = st.columns(
-    [1, 1, 1, 1, 1, 1],
+empty_col, record_col, menu_col, profile_col, empty_col = st.columns(
+    [1, 1, 1, 1, 1],
     gap="small"
 )
 with record_col:
     if st.button("🏃 Record an activity", type="primary", key="open_activity_dialog", width="stretch"):
         generate_menu_dialog(env, activities)
 with menu_col:
-    if st.button("🍽️ Get menu suggestions", type="primary", key="open_daily_menu_dialog", width="stretch"):
-        daily_menu_dialog(DUCKDB_DB_PATH)
+    if st.button("🍽️ Get menu suggestions", type="primary", key="open_daily_menu_dialog", width="stretch"):        
+        generate_meal_recommendations_dialog(db_file, st.session_state.selected_date)
 
 with profile_col:
     if st.button("👤 User Profile", type="primary", key="open_profile_dialog", width="stretch"):
-        user_profile_dialog(DUCKDB_DB_PATH)
+        user_profile_dialog(db_file)
 
-with meal_col:
-    if st.button("Meal recommendation", type="primary", key="generate_meal_recommendations_dialog", width="stretch"):
-        generate_meal_recommendations_dialog(DUCKDB_DB_PATH, st.session_state.selected_date)
+# with meal_col:
+#     if st.button("Meal recommendation", type="primary", key="generate_meal_recommendations_dialog", width="stretch"):
+#         daily_menu_dialog(db_file)
        
 # --------------------------------------------------
 # Render monthly calendar
@@ -283,7 +253,7 @@ try:
     logger.debug(f"SELECTED DATE: {st.session_state.selected_date} ")
 
     activity_summary = get_activity_summary(
-        DUCKDB_DB_PATH,
+        db_file,
         year,
         month
     )
@@ -358,7 +328,7 @@ with chart_col:
 
     try:
         activity_log = get_activity_log(
-            DUCKDB_DB_PATH,
+            db_file,
             st.session_state.selected_date
         )
 

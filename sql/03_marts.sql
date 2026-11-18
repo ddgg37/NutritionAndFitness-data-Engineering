@@ -152,7 +152,7 @@ WHERE n.energy_kcal_100g > 0
   AND n.product_name IS NOT NULL;
 
 -- ==========================================
--- GOLD 9: Meal portions
+-- GOLD 9: Meal portions for meal recommendations
 -- ==========================================
 
 CREATE OR REPLACE VIEW marts.meal_portions AS
@@ -189,51 +189,51 @@ CROSS JOIN generate_series(50, 1000, 50) AS p(portion_grams);
 -- GOLD 8: Meal templates with ingredients
 -- ==========================================
 
-CREATE TABLE IF NOT EXISTS marts.meal_templates (
-    meal_id INTEGER PRIMARY KEY,
-    meal_name VARCHAR,
-    meal_type VARCHAR
-);
+-- CREATE TABLE IF NOT EXISTS marts.meal_templates (
+--     meal_id INTEGER PRIMARY KEY,
+--     meal_name VARCHAR,
+--     meal_type VARCHAR
+-- );
 
-CREATE TABLE IF NOT EXISTS marts.meal_ingredients (
-    meal_id INTEGER,
-    product_code VARCHAR,
-    quantity_grams DOUBLE
-);
+-- CREATE TABLE IF NOT EXISTS marts.meal_ingredients (
+--     meal_id INTEGER,
+--     product_code VARCHAR,
+--     quantity_grams DOUBLE
+-- );
 
 -- ==========================================
 -- GOLD 8: Calculate nutritional value 
 -- ==========================================
 
-CREATE OR REPLACE VIEW marts.meal_nutrition AS
-SELECT
-    m.meal_id,
-    m.meal_name,
-    m.meal_type,
+-- CREATE OR REPLACE VIEW marts.meal_nutrition AS
+-- SELECT
+--     m.meal_id,
+--     m.meal_name,
+--     m.meal_type,
 
-    ROUND(
-        SUM(
-            f.energy_kcal_100g
-            * i.quantity_grams / 100.0
-        ), 1
-    ) AS total_kcal,
+--     ROUND(
+--         SUM(
+--             f.energy_kcal_100g
+--             * i.quantity_grams / 100.0
+--         ), 1
+--     ) AS total_kcal,
 
-    ROUND(
-        SUM(
-            f.proteins_100g
-            * i.quantity_grams / 100.0
-        ), 1
-    ) AS total_protein_g
+--     ROUND(
+--         SUM(
+--             f.proteins_100g
+--             * i.quantity_grams / 100.0
+--         ), 1
+--     ) AS total_protein_g
 
-FROM marts.meal_templates m
-JOIN marts.meal_ingredients i
-    ON m.meal_id = i.meal_id
-JOIN marts.food_nutrition f
-    ON i.product_code = f.product_code
+-- FROM marts.meal_templates m
+-- JOIN marts.meal_ingredients i
+--     ON m.meal_id = i.meal_id
+-- JOIN marts.food_nutrition f
+--     ON i.product_code = f.product_code
 
-GROUP BY
-    m.meal_id,
-    m.meal_name,
-    m.meal_type;
+-- GROUP BY
+--     m.meal_id,
+--     m.meal_name,
+--     m.meal_type;
 
     

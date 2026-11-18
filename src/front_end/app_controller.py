@@ -4,30 +4,56 @@ import logging
 import time
 import pandas as pd
 
-from calendar import monthrange,month_name
+from pathlib import Path
+from calendar import monthrange
 from datetime import date
 from src.queries.SqlHelper import GET_MONTHLY_ACTIVITY_SUMMARY
 from config.settings import DB_PATH,SEDENTARY_ACTIVITY_FACTOR
-from src.meal_recommendation_service import (db_generate_food_menu,
+from src.services.meal_recommendation_service import (    
+    get_meal_recommendations_service
+)
+from src.services.user_profile_service import (get_user_profile_service,
     save_user_profile,
     get_user_baseline_service,
-    get_selected_month_exercise_service,
-    get_meal_recommendations_service
-
+    get_selected_month_exercise_service
 )
-from src.user_profile_service import get_user_profile_service
 from src.ActivityLogger import (
     save_activity,
+    get_all_activities,
     calculate_calories,
     get_activity_log
 )
 
 logger = logging.getLogger(__name__)
 
+#To get the dev or production duckdb database
+def duckdb_path(env: str) -> Path: 
+    logger.debug(f"Current environment {env}")
+    db_location = DB_PATH / f"nutrition_fitness_{env}.duckdb"
+    if not db_location.is_file():
+        st.error(f"Database not found: {db_location}")
+        st.stop()
+    return db_location
 
-def duckdb_path(env):
-    return DB_PATH / f"nutrition_fitness_{env}.duckdb"
+#returns all Compendium activities
+def get_all_compendium_activities(db_file):
+    try:
+        #all available Compendium activities.
+        return get_all_activities(db_file)
 
+    except duckdb.Error:
+        logger.exception("Could not load activities")
+        st.error("Could not load activities")
+        st.stop()
+    except Exception:
+        logger.exception("An unexpected error occurred")
+        st.error("An unexpected error occurred")
+        st.stop()    
+
+    if not activities:
+        logger.warning("No fitness activities found")
+        st.warning("No fitness activities found")
+        st.stop()
 
 # --------------------------------------------------
 # loading spinner
@@ -48,63 +74,63 @@ def loading_message_title():
 # Generates the energy details
 # --------------------------------------------------
 
-def generate_food_menu(env,
-    menu_code,
-    menu_activity,
-    menu_met,
-    menu_minutes,
-    menu_weight,
-    gross_calories
-):
-    try:        
-        st.session_state.menu_request = {
-            "activity_code": menu_code,
-            "activity_name": menu_activity,
-            "met_value": menu_met,
-            "duration_minutes": menu_minutes,
-            "weight_kg": menu_weight,
-            "estimated_calories_burned": gross_calories,
-        }
+# def generate_food_menu(db_file,
+#     menu_code,
+#     menu_activity,
+#     menu_met,
+#     menu_minutes,
+#     menu_weight,
+#     gross_calories
+# ):
+#     try:        
+#         st.session_state.menu_request = {
+#             "activity_code": menu_code,
+#             "activity_name": menu_activity,
+#             "met_value": menu_met,
+#             "duration_minutes": menu_minutes,
+#             "weight_kg": menu_weight,
+#             "estimated_calories_burned": gross_calories,
+#         }
 
-        # Execute the SQL recommendation service
-        menu_df = db_generate_food_menu(
-            db_path=duckdb_path(env),
-            met_value=menu_met,
-            weight_kg=menu_weight,
-            duration_minutes=menu_minutes,
-            baseline_kcal=gross_calories
-        )
+#         # Execute the SQL recommendation service
+#         menu_df = db_generate_food_menu(
+#             db_path=db_file,
+#             met_value=menu_met,
+#             weight_kg=menu_weight,
+#             duration_minutes=menu_minutes,
+#             baseline_kcal=gross_calories
+#         )
 
-        # Store the result in Streamlit session state
-        st.session_state.menu_recommendations = menu_df
+#         # Store the result in Streamlit session state
+#         st.session_state.menu_recommendations = menu_df
 
-    except duckdb.Error:   
-        logger.exception("Problems generating menu")     
-        st.error("Unable to generate menu")
-        st.stop()
-    except Exception:
-        logger.exception("An unexpected error occurred")
-        st.error("An unexpected error occurred")
-        st.stop()  
+#     except duckdb.Error:   
+#         logger.exception("Problems generating menu")     
+#         st.error("Unable to generate menu")
+#         st.stop()
+#     except Exception:
+#         logger.exception("An unexpected error occurred")
+#         st.error("An unexpected error occurred")
+#         st.stop()  
 
-    request = st.session_state.get("menu_request")
-    menu_df = st.session_state.get("menu_recommendations")
+#     request = st.session_state.get("menu_request")
+#     menu_df = st.session_state.get("menu_recommendations")
 
-    if request is not None:
+#     if request is not None:
 
-        st.divider()
-        st.subheader("Your daily nutrition targets")
+#         st.divider()
+#         st.subheader("Your daily nutrition targets")
 
-        st.write(f"**Exercise:** {request['activity_name']}")
-        st.write(f"**Duration:** {request['duration_minutes']} minutes")
-        st.write(f"**Weight:** {request['weight_kg']} kg")
+#         st.write(f"**Exercise:** {request['activity_name']}")
+#         st.write(f"**Duration:** {request['duration_minutes']} minutes")
+#         st.write(f"**Weight:** {request['weight_kg']} kg")
 
-    if menu_df is not None:
-        st.dataframe(
-            menu_df,
-            hide_index=True,
-            width='stretch'
-        )  
+#     if menu_df is not None:
+#         st.dataframe(
+#             menu_df,
+#             hide_index=True,
+#             width='stretch'
+#         )  
       
 # --------------------------------------------------
 # Save activity in DB
@@ -253,7 +279,7 @@ def change_month(offset: int):
 # --------------------------------------------------
 
 def get_activity_summary(
-    db_path,
+    db_file,
     year: int,
     month: int
 ) -> dict:
@@ -291,7 +317,7 @@ def get_activity_summary(
 
     try:
         conn = duckdb.connect(
-            str(db_path),
+            str(db_file),
             read_only=True
         )
     except duckdb.Error:
@@ -381,11 +407,18 @@ def monthly_activity_summary(monthly_totals):
         )
 
 # --------------------------------------------------
-# DuckDB: Daily activity summary
+# Daily activity summary
 # --------------------------------------------------
 
 def get_selected_month_exercise(db_path, selected_date):
     get_selected_month_exercise_service(db_path, selected_date)
+
+# --------------------------------------------------
+# Daily meal suggestion
+# --------------------------------------------------
+
+def get_selected_month_exercise(db_path, selected_date):
+    get_selected_month_exercise_service(db_path, selected_date)    
 
 # --------------------------------------------------
 # To load all the activities in selected date
@@ -482,53 +515,53 @@ def generate_menu_dialog(
 # Dialog 2: Generate a menu from ALL saved activities
 # --------------------------------------------------
 
-@st.dialog("Daily nutrition menu", width="large")
-def daily_menu_dialog(db_path):
-    selected_date = st.session_state.selected_date
+# @st.dialog("Daily nutrition menu", width="large")
+# def daily_menu_dialog(db_path):
+#     selected_date = st.session_state.selected_date
 
-    # Retrieve activities for the selected day
-    activities = load_daily_activities(
-        db_path,
-        selected_date
-    )
+#     # Retrieve activities for the selected day
+#     activities = load_daily_activities(
+#         db_path,
+#         selected_date
+#     )
 
-    st.subheader(
-        f"Activities for {selected_date.strftime('%d %B %Y')}"
-    )
+#     st.subheader(
+#         f"Activities for {selected_date.strftime('%d %B %Y')}"
+#     )
 
-    if activities.empty:
-        st.info("No activities recorded for this date.")
-        return
+#     if activities.empty:
+#         st.info("No activities recorded for this date.")
+#         return
 
-    total_calories = activities["calories_burned"].sum()
-    total_minutes = activities["duration_minutes"].sum()
+#     total_calories = activities["calories_burned"].sum()
+#     total_minutes = activities["duration_minutes"].sum()
 
-    st.metric(
-        "Total daily exercise calories",
-        f"{total_calories:,.1f} kcal"
-    )
+#     st.metric(
+#         "Total daily exercise calories",
+#         f"{total_calories:,.1f} kcal"
+#     )
 
-    st.metric(
-        "Total exercise duration",
-        f"{total_minutes:,.0f} min"
-    )
+#     st.metric(
+#         "Total exercise duration",
+#         f"{total_minutes:,.0f} min"
+#     )
 
-    #Rename the columns
-    st.dataframe(
-        activities,
-        column_config={
-            "activity_log_id": None,
-            "activity_date": None,
-            "major_heading": "Activity Category",
-            "activity_description": "Activity",
-            "duration_minutes": "Duration (min)",
-            "weight_kg": "Weight (kg)",
-            "met_value": "MET",
-            "calories_burned": "Calories (kcal)"
-        },
-        hide_index=True,
-        width="stretch"
-    )
+#     #Rename the columns
+#     st.dataframe(
+#         activities,
+#         column_config={
+#             "activity_log_id": None,
+#             "activity_date": None,
+#             "major_heading": "Activity Category",
+#             "activity_description": "Activity",
+#             "duration_minutes": "Duration (min)",
+#             "weight_kg": "Weight (kg)",
+#             "met_value": "MET",
+#             "calories_burned": "Calories (kcal)"
+#         },
+#         hide_index=True,
+#         width="stretch"
+#     )
 
 
 # --------------------------------------------------
@@ -536,13 +569,13 @@ def daily_menu_dialog(db_path):
 # --------------------------------------------------
 @st.dialog("User Profile", width="large")
 def user_profile_dialog(
-    duckdb_path
+    db_file
     ):
 
     user_id = 1
 
     # Retrieve saved profile from DuckDB
-    profile = get_user_profile_service(duckdb_path, user_id)
+    profile = get_user_profile_service(db_file, user_id)
 
     logger.debug(f"from controller user profile: {len(profile)}")
 
@@ -605,7 +638,7 @@ def user_profile_dialog(
     if submitted:
         try:
             save_user_profile(
-                db_path=duckdb_path,
+                db_file=db_file,
                 user_id=1,
                 nick_name=nick_name,
                 sex=sex,
@@ -651,8 +684,51 @@ def get_user_baseline(
 # --------------------------------------------------
 # Dialog 4: Shows meal suggestions based on monthly activity
 # --------------------------------------------------
-@st.dialog("Meal recommendations", width="large")
+@st.dialog("Daily nutrition menu", width="large")
 def generate_meal_recommendations_dialog(db_path, selected_date):
+    # Retrieve activities for the selected day
+    activities = load_daily_activities(
+        db_path,
+        selected_date
+    )
+
+    st.subheader(
+        f"Activities for {selected_date.strftime('%d %B %Y')}"
+    )
+
+    if activities.empty:
+        st.info("No activities recorded for this date.")
+        return
+
+    total_calories = activities["calories_burned"].sum()
+    total_minutes = activities["duration_minutes"].sum()
+
+    st.metric(
+        "Total daily exercise calories",
+        f"{total_calories:,.1f} kcal"
+    )
+
+    st.metric(
+        "Total exercise duration",
+        f"{total_minutes:,.0f} min"
+    )
+
+    #Rename the columns
+    st.dataframe(
+        activities,
+        column_config={
+            "activity_log_id": None,
+            "activity_date": None,
+            "major_heading": "Activity Category",
+            "activity_description": "Activity",
+            "duration_minutes": "Duration (min)",
+            "weight_kg": "Weight (kg)",
+            "met_value": "MET",
+            "calories_burned": "Calories (kcal)"
+        },
+        hide_index=True,
+        width="stretch"
+    )
 
     # Calculate daily meal targets
     meal_targets = calculate_meal_targets(db_path)

@@ -7,7 +7,7 @@ import pandas as pd
 from pathlib import Path
 from calendar import monthrange
 from datetime import date
-from src.queries.SqlHelper import GET_MONTHLY_ACTIVITY_SUMMARY
+from src.queries.sql_helper import GET_MONTHLY_ACTIVITY_SUMMARY
 from config.settings import DB_PATH,SEDENTARY_ACTIVITY_FACTOR
 from src.services.meal_recommendation_service import (    
     get_meal_recommendations_service

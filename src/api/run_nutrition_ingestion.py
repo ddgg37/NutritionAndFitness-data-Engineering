@@ -6,8 +6,8 @@ import requests
 #from datetime import datetime, timezone
 from pathlib import Path
 from config.settings import PROJECT_ROOT,load_environment
-from src.api.ConnectOpenFoodFactsAPI import fetch_products
-from src.exceptions.ApiExceptions import ApiException
+from src.api.connect_open_food_facts_API import fetch_products
+from src.exceptions.api_exceptions import ApiException
 
 logger = logging.getLogger(__name__)
 

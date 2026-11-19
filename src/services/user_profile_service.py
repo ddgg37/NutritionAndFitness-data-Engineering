@@ -2,7 +2,7 @@ import logging
 import duckdb
 
 from datetime import date
-from src.queries.SqlHelper import (
+from src.queries.sql_helper import (
     GET_USER_BASELINE,
     GET_USER_PROFILE,
     CREATE_USER_PROFILE,

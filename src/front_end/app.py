@@ -7,7 +7,7 @@ import altair as alt
 
 from datetime import date
 from calendar import monthrange, month_name
-from config.LoggingConfig import LoggingConfig
+from config.logging_config import LoggingConfig
 from src.front_end.app_controller import (generate_menu_dialog,
                                           selected_day_activity_summary,
                                           monthly_activity_summary,

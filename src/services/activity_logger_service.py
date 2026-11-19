@@ -1,8 +1,8 @@
 
 from datetime import date
 from pathlib import Path
-from src.exceptions.DuckdbExceptions import DuckDBExceptionHandler
-from src.queries.SqlHelper import (
+from src.exceptions.duckdb_exceptions import DuckDBExceptionHandler
+from src.queries.sql_helper import (
     GET_ALL_ACTIVITIES,
     CREATE_ACTIVITY,
     GET_ACTIVITY_FITNESS_INFRMATION

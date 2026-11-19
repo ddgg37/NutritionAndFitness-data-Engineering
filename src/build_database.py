@@ -4,7 +4,7 @@ import argparse
 
 from pathlib import Path
 from config.settings import load_environment,PROJECT_ROOT,SQL_FILES,DB_PATH
-from src.exceptions.DuckdbExceptions import DuckDBExceptionHandler
+from src.exceptions.duckdb_exceptions import DuckDBExceptionHandler
 
 logger = logging.getLogger(__name__)
 

@@ -3,7 +3,7 @@ import time
 import requests
 
 from config.settings import load_environment
-from src.exceptions.ApiExceptions import ApiException
+from src.exceptions.api_exceptions import ApiException
 
 logger = logging.getLogger(__name__)
 

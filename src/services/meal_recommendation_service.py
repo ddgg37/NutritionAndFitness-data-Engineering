@@ -2,13 +2,13 @@ import duckdb
 import logging
 from datetime import date
 
-from src.queries.SqlHelper import (
+from src.queries.sql_helper import (
     GET_MEAL_KEYWORDS, 
     GET_MATCHING_PRODUCTS, 
     GET_RANKED_RECOMMENDATIONS,
     CREATE_TEMP_TABLE
 )
-from src.exceptions.DuckdbExceptions import DuckDBExceptionHandler
+from src.exceptions.duckdb_exceptions import DuckDBExceptionHandler
 
 logger = logging.getLogger(__name__)
 

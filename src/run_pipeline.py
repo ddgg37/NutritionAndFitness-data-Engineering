@@ -3,8 +3,8 @@ import logging
 import argparse
 import json
 
-from src.api.RunNutritionIngestion import run_nutrition_ingestion
-from src.BuildDatabase import build_database
+from src.api.run_nutrition_ingestion import run_nutrition_ingestion
+from src.build_database import build_database
 from config.settings import load_environment,PIPELINE_MODE
 
 logger = logging.getLogger(__name__)

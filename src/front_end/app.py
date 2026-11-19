@@ -1,6 +1,5 @@
 
 import logging
-import duckdb
 import streamlit as st
 import pandas as pd
 import altair as alt
@@ -8,7 +7,7 @@ import altair as alt
 from datetime import date
 from calendar import monthrange, month_name
 from config.logging_config import LoggingConfig
-from src.front_end.app_controller import (generate_menu_dialog,
+from src.front_end.app_controller import (record_activity_dialog,
                                           selected_day_activity_summary,
                                           monthly_activity_summary,
                                           calendar_navigation,                                          
@@ -60,10 +59,6 @@ activities = get_all_compendium_activities(db_file)
 
 today = date.today()
 
-#def select_day(selected_day: date):
-#    """Select a calendar day."""
-#    st.session_state.selected_date = selected_day
-
 if "selected_date" not in st.session_state:
     select_day(today)
 
@@ -95,7 +90,7 @@ empty_col, record_col, menu_col, profile_col, empty_col = st.columns(
 )
 with record_col:
     if st.button("🏃 Record an activity", type="primary", key="open_activity_dialog", width="stretch"):
-        generate_menu_dialog(env, activities)
+        record_activity_dialog(db_file, env, activities)
 with menu_col:
     if st.button("🍽️ Get menu suggestions", type="primary", key="open_daily_menu_dialog", width="stretch"):        
         generate_meal_recommendations_dialog(db_file, st.session_state.selected_date)
@@ -103,10 +98,6 @@ with menu_col:
 with profile_col:
     if st.button("👤 User Profile", type="primary", key="open_profile_dialog", width="stretch"):
         user_profile_dialog(db_file)
-
-# with meal_col:
-#     if st.button("Meal recommendation", type="primary", key="generate_meal_recommendations_dialog", width="stretch"):
-#         daily_menu_dialog(db_file)
        
 # --------------------------------------------------
 # Render monthly calendar
@@ -156,60 +147,6 @@ def render_calendar(
             days_in_month,
             activity_summary
         )
-        # columns = st.columns(7, gap="small")
-
-        # for weekday_index in range(7):
-
-        #     cell_index = week_start + weekday_index
-        #     day_number = cell_index - first_weekday + 1
-
-        #     with columns[weekday_index]:
-
-        #         if not (1 <= day_number <= days_in_month):
-        #             st.empty()
-        #             continue
-
-        #         current_date = date(year, month, day_number)                
-                
-        #         summary = activity_summary.get(
-        #             current_date,
-        #             {"count": 0, "minutes": 0, "calories": 0.0}
-        #         )
-
-        #         logger.debug(
-        #             f"CURRENT DATE: {current_date} - "
-        #             f"count: {summary['count']} - "
-        #             f"minutes: {summary['minutes']} - "
-        #             f"calories: {summary['calories']}"
-        #         )
-
-        #         is_selected = (
-        #             current_date ==
-        #             st.session_state.selected_date
-        #         )
-
-        #         is_today = current_date == date.today()
-
-        #         count = summary["count"]
-        #         calories = summary["calories"]
-
-        #         # Card colours
-        #         border_color = (
-        #             "#3b82f6" if is_selected else "#d1d5db"
-        #         )
-
-        #         background = (
-        #             "rgba(59,130,246,0.08)"
-        #             if is_selected else "transparent"
-        #         )
-
-        #         activity_color = (
-        #             "#16a34a" if count > 0 else "#9ca3af"
-        #         )
-
-        #         today_label = " • Today" if is_today else ""
-
-        #         fill_in_calendar(is_today,current_date,is_selected,day_number,count,calories)
 
 #----------------------------------------------------------
 # It sets up the calendar data for fill_in_calendar
@@ -278,11 +215,6 @@ def draw_calendar(
 
             fill_in_calendar(is_today,current_date,is_selected,day_number,count,calories)
 
-#st.divider()
-
-#year = st.session_state.calendar_year
-#month = st.session_state.calendar_month
-
 def daily_activity_summary():
 
     st.subheader("Day activities summary")
@@ -294,10 +226,7 @@ def daily_activity_summary():
         )
 
         selected_day_activity_summary(activity_log)
-    except duckdb.Error:
-        logger.error("Unable to retrieve activity log")
-        st.error("Unable to retrieve activity log")
-        st.stop()
+
     except Exception:
         logger.exception("An unexpected error occurred")
         st.error("An unexpected error occurred")
@@ -308,15 +237,6 @@ def daily_activity_summary():
 # --------------------------------------------------
 
 def right_hand_chart(daily_summary):
-
-    #st.info(f"Selected date: {st.session_state.selected_date.strftime('%A %d %B %Y')}")
-
-    #calendar_col, chart_col = st.columns([3, 2], gap="large")
-
-    #logger.debug("Before render calendar")
-    #with calendar_col:
-    #    st.markdown(f"#### Activity calendar: {month_name[st.session_state.calendar_month]} {st.session_state.calendar_year}")
-    #    render_calendar(year, month, daily_summary)
 
     #with chart_col:
     st.markdown("#### Monthly calories burned")
@@ -347,33 +267,7 @@ def right_hand_chart(daily_summary):
         .properties(height=360)
     )
     st.altair_chart(chart, width='stretch')
-    st.caption(f"Daily calories for {month_name[st.session_state.calendar_month]} {st.session_state.calendar_year}. Days without activities are shown as zero.")
-
-        #st.divider()
-
-        #daily_activity_summary()
-        
-        # # Activity history for the selected day, below the chart.
-        # st.subheader(
-        #     f"Activities for "
-        #     f"{st.session_state.selected_date.strftime('%d %B %Y')}"
-        # )
-
-        # try:
-        #     activity_log = get_activity_log(
-        #         db_file,
-        #         st.session_state.selected_date
-        #     )
-
-        #     selected_day_activity_summary(activity_log)
-        # except duckdb.Error:
-        #     logger.error("Unable to retrieve activity log")
-        #     st.error("Unable to retrieve activity log")
-        #     st.stop()
-        # except Exception:
-        #     logger.exception("An unexpected error occurred")
-        #     st.error("An unexpected error occurred")
-        #     st.stop()      
+    st.caption(f"Daily calories for {month_name[st.session_state.calendar_month]} {st.session_state.calendar_year}. Days without activities are shown as zero.")    
 
 # --------------------------------------------------
 # Load monthly totals and daily metrics
@@ -395,10 +289,6 @@ def monthly_daily_activity_summary():
         logger.debug(f"AFTER monthly_totals {monthly_summary} ")
 
         return daily_summary,monthly_summary
-    except duckdb.Error:
-        logger.exception("Unable to load calendar")
-        st.error("Unable to load calendar")
-        st.stop()
     except Exception:
         logger.exception("An unexpected error occurred")
         st.error("An unexpected error occurred")

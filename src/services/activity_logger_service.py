@@ -1,25 +1,42 @@
+import duckdb
+import time
+import logging
 
 from datetime import date
 from pathlib import Path
 from src.exceptions.duckdb_exceptions import DuckDBExceptionHandler
+from src.services.database_service import get_db_connection
 from src.queries.sql_helper import (
     GET_ALL_ACTIVITIES,
     CREATE_ACTIVITY,
-    GET_ACTIVITY_FITNESS_INFRMATION
+    GET_ACTIVITY_FITNESS_INFRMATION,
+    GET_MONTHLY_ACTIVITY_SUMMARY
 )
 
-import duckdb
+logger = logging.getLogger(__name__)
 
 def get_all_activities(db_path: Path) -> list[tuple]:
     """Return available Compendium activities."""
 
+    start = time.perf_counter()
+
+    #conn = get_db_connection(db_path)
+    #conn = duckdb.connect(str(db_path), read_only=True)
     try:
-        with duckdb.connect(str(db_path)) as conn:
-            return conn.execute(GET_ALL_ACTIVITIES).fetchall()
+        query_start = time.perf_counter()
+        logger.debug(f"--------------query_start {query_start}")
+
+        with duckdb.connect(str(db_path)) as conn:            
+            connection_time = time.perf_counter() - start
+            logger.debug(f"--------------connection_time {connection_time}")
+            result = conn.execute(GET_ALL_ACTIVITIES).fetchall()
+            query_time = time.perf_counter() - query_start
+            logger.debug(f"--------------query_time {query_time}")
+            return result
     except duckdb.Error as exc:
         DuckDBExceptionHandler.handle_exception(exc)
         raise
-
+    
 def calculate_calories(
     met_value: float,
     weight_kg: float,
@@ -76,6 +93,22 @@ def get_activity_log(
     try:
         with duckdb.connect(str(db_path)) as conn:
             return conn.execute(GET_ACTIVITY_FITNESS_INFRMATION, [selected_date]).df()
+    except duckdb.Error as exc:
+        DuckDBExceptionHandler.handle_exception(exc)
+        raise
+
+def get_monthly_activities(
+        db_path,
+        first_day,
+        last_day
+):
+     
+    try:
+        with duckdb.connect(str(db_path)) as conn:
+            return conn.execute(
+                GET_MONTHLY_ACTIVITY_SUMMARY,
+                [first_day, last_day]
+            ).fetchall()
     except duckdb.Error as exc:
         DuckDBExceptionHandler.handle_exception(exc)
         raise

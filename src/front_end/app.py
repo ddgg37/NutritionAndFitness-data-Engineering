@@ -18,7 +18,10 @@ from src.front_end.app_controller import (generate_menu_dialog,
                                           loading_message_title,
                                           generate_meal_recommendations_dialog,
                                           get_activity_summary,
-                                          get_all_compendium_activities
+                                          get_all_compendium_activities,
+                                          select_day,
+                                          fill_in_calendar,
+                                          draw_calendar
                                           )
 from src.ActivityLogger import (    
     get_activity_log
@@ -57,9 +60,9 @@ activities = get_all_compendium_activities(db_file)
 
 today = date.today()
 
-def select_day(selected_day: date):
-    """Select a calendar day."""
-    st.session_state.selected_date = selected_day
+#def select_day(selected_day: date):
+#    """Select a calendar day."""
+#    st.session_state.selected_date = selected_day
 
 if "selected_date" not in st.session_state:
     select_day(today)
@@ -147,95 +150,138 @@ def render_calendar(
     ) * 7
 
     for week_start in range(0, total_cells, 7):
+        draw_calendar(
+            week_start,
+            first_weekday,
+            days_in_month,
+            activity_summary
+        )
+        # columns = st.columns(7, gap="small")
 
-        columns = st.columns(7, gap="small")
+        # for weekday_index in range(7):
 
-        for weekday_index in range(7):
+        #     cell_index = week_start + weekday_index
+        #     day_number = cell_index - first_weekday + 1
 
-            cell_index = week_start + weekday_index
-            day_number = cell_index - first_weekday + 1
+        #     with columns[weekday_index]:
 
-            with columns[weekday_index]:
+        #         if not (1 <= day_number <= days_in_month):
+        #             st.empty()
+        #             continue
 
-                if not (1 <= day_number <= days_in_month):
-                    st.empty()
-                    continue
-
-                current_date = date(year, month, day_number)                
+        #         current_date = date(year, month, day_number)                
                 
-                summary = activity_summary.get(
-                    current_date,
-                    {"count": 0, "minutes": 0, "calories": 0.0}
-                )
+        #         summary = activity_summary.get(
+        #             current_date,
+        #             {"count": 0, "minutes": 0, "calories": 0.0}
+        #         )
 
-                logger.debug(
-                    f"CURRENT DATE: {current_date} - "
-                    f"count: {summary['count']} - "
-                    f"minutes: {summary['minutes']} - "
-                    f"calories: {summary['calories']}"
-                )
+        #         logger.debug(
+        #             f"CURRENT DATE: {current_date} - "
+        #             f"count: {summary['count']} - "
+        #             f"minutes: {summary['minutes']} - "
+        #             f"calories: {summary['calories']}"
+        #         )
 
-                is_selected = (
-                    current_date ==
-                    st.session_state.selected_date
-                )
+        #         is_selected = (
+        #             current_date ==
+        #             st.session_state.selected_date
+        #         )
 
-                is_today = current_date == date.today()
+        #         is_today = current_date == date.today()
 
-                count = summary["count"]
-                calories = summary["calories"]
+        #         count = summary["count"]
+        #         calories = summary["calories"]
 
-                # Card colours
-                border_color = (
-                    "#3b82f6" if is_selected else "#d1d5db"
-                )
+        #         # Card colours
+        #         border_color = (
+        #             "#3b82f6" if is_selected else "#d1d5db"
+        #         )
 
-                background = (
-                    "rgba(59,130,246,0.08)"
-                    if is_selected else "transparent"
-                )
+        #         background = (
+        #             "rgba(59,130,246,0.08)"
+        #             if is_selected else "transparent"
+        #         )
 
-                activity_color = (
-                    "#16a34a" if count > 0 else "#9ca3af"
-                )
+        #         activity_color = (
+        #             "#16a34a" if count > 0 else "#9ca3af"
+        #         )
 
-                today_label = " • Today" if is_today else ""
+        #         today_label = " • Today" if is_today else ""
 
-                with st.container(
-                    border=True,
-                    key=(
-                        "calendar_today"
-                        if is_today
-                        else f"calendar_day_{current_date.isoformat()}"
-                    ),
-                ):
+        #         fill_in_calendar(is_today,current_date,is_selected,day_number,count,calories)
 
-                    st.html(
-                        f"""
-                        <div style="font-size:23px; font-weight:700;">
-                            {day_number}
-                        </div>
-                        <div style="font-size:12px; color:#16a34a;">
-                            {count} activities
-                        </div>
-                        <div style="font-size:12px; color:#888;">
-                            {calories:,.0f} kcal
-                        </div>
-                        """
-                    )
-                    if st.button(
-                        "Selected" if is_selected else "Select",
-                        key=f"calendar_{current_date.isoformat()}",
-                        width='stretch',
-                        type="primary" if is_selected else "secondary"
-                    ):
-                        select_day(current_date)
-                        st.rerun()
+#----------------------------------------------------------
+# It sets up the calendar data for fill_in_calendar
+#---------------------------------------------------------
+def draw_calendar(
+        week_start,
+        first_weekday,
+        days_in_month,
+        activity_summary
+):
+    columns = st.columns(7, gap="small")
+
+    for weekday_index in range(7):
+
+        cell_index = week_start + weekday_index
+        day_number = cell_index - first_weekday + 1
+
+        with columns[weekday_index]:
+
+            if not (1 <= day_number <= days_in_month):
+                st.empty()
+                continue
+
+            current_date = date(st.session_state.calendar_year, 
+                                st.session_state.calendar_month, 
+                                day_number
+                                )                
+            
+            summary = activity_summary.get(
+                current_date,
+                {"count": 0, "minutes": 0, "calories": 0.0}
+            )
+
+            logger.debug(
+                f"CURRENT DATE: {current_date} - "
+                f"count: {summary['count']} - "
+                f"minutes: {summary['minutes']} - "
+                f"calories: {summary['calories']}"
+            )
+
+            is_selected = (
+                current_date ==
+                st.session_state.selected_date
+            )
+
+            is_today = current_date == date.today()
+
+            count = summary["count"]
+            calories = summary["calories"]
+
+            # Card colours
+            border_color = (
+                "#3b82f6" if is_selected else "#d1d5db"
+            )
+
+            background = (
+                "rgba(59,130,246,0.08)"
+                if is_selected else "transparent"
+            )
+
+            activity_color = (
+                "#16a34a" if count > 0 else "#9ca3af"
+            )
+
+            today_label = " • Today" if is_today else ""
+
+            fill_in_calendar(is_today,current_date,is_selected,day_number,count,calories)
 
 #st.divider()
 
-year = st.session_state.calendar_year
-month = st.session_state.calendar_month
+#year = st.session_state.calendar_year
+#month = st.session_state.calendar_month
 
 def daily_activity_summary():
 
@@ -263,9 +309,7 @@ def daily_activity_summary():
 
 def right_hand_chart(daily_summary):
 
-    calendar_navigation()
-
-    st.info(f"Selected date: {st.session_state.selected_date.strftime('%A %d %B %Y')}")
+    #st.info(f"Selected date: {st.session_state.selected_date.strftime('%A %d %B %Y')}")
 
     #calendar_col, chart_col = st.columns([3, 2], gap="large")
 
@@ -303,7 +347,7 @@ def right_hand_chart(daily_summary):
         .properties(height=360)
     )
     st.altair_chart(chart, width='stretch')
-    st.caption(f"Daily calories for {month_name[month]} {year}. Days without activities are shown as zero.")
+    st.caption(f"Daily calories for {month_name[st.session_state.calendar_month]} {st.session_state.calendar_year}. Days without activities are shown as zero.")
 
         #st.divider()
 
@@ -335,13 +379,14 @@ def right_hand_chart(daily_summary):
 # Load monthly totals and daily metrics
 # --------------------------------------------------
 def monthly_daily_activity_summary():
+
     try:
         logger.debug(f" monthly_activity_details - SELECTED DATE: {st.session_state.selected_date} ")
 
         activity_summary = get_activity_summary(
             db_file,
-            year,
-            month
+            st.session_state.calendar_year,
+            st.session_state.calendar_month
         )
 
         daily_summary = activity_summary["daily"]
@@ -370,10 +415,9 @@ if st.session_state.save_message:
 daily_summary,monthly_summary = monthly_daily_activity_summary()
 
 # Activity history for the selected day, below the chart.
-st.markdown(
+st.info(
     f"#### Activities:  "
-    f"{st.session_state.selected_date.strftime('%d %B %Y')}"
-)
+    f"{st.session_state.selected_date.strftime('%d %B %Y')}")
 
 month_activies_col, daily_activies_col = st.columns([4, 4], gap="large")
 
@@ -385,13 +429,16 @@ with daily_activies_col:
     with st.container(border=True):
         daily_activity_summary()
 
-#st.divider()
-
 calendar_col, chart_col = st.columns([5, 3], gap="large")
 
 with calendar_col:
     with st.container(border=True):
-        render_calendar(year, month, daily_summary)
+        calendar_navigation()
+        render_calendar(
+            st.session_state.calendar_year, 
+            st.session_state.calendar_month, 
+            daily_summary
+        )
 
 with chart_col:
     with st.container(border=True):

@@ -145,7 +145,7 @@ def create_save_button(env,
 
     try:
         activity_id = save_activity(
-            db_path=DB_PATH / f"nutrition_fitness_{env}.duckdb",
+            db_path=duckdb_path(env),
             activity_code=selected_code,
             activity_date=selected_date,
             duration_minutes=duration_minutes,
@@ -271,7 +271,7 @@ def change_month(offset: int):
     st.session_state.selected_date = date(year, month, 1)
 
 # --------------------------------------------------
-# This method provides data to the central calendar, monthly activity chart 
+# Calendar: This method provides data to the central calendar, monthly activity chart 
 # and daily details summary
 # --------------------------------------------------
 def get_activity_summary(
@@ -367,6 +367,124 @@ def get_activity_summary(
         "daily": daily,
         "monthly": monthly
     }
+
+#-------------------------------------------------
+# To select a day in the calendar
+#-------------------------------------------------
+def select_day(selected_day: date):
+    """Select a calendar day."""
+    st.session_state.selected_date = selected_day
+
+#----------------------------------------------------------
+# Calendar: It sets up the calendar data for fill_in_calendar
+#---------------------------------------------------------
+def draw_calendar(
+        week_start,
+        first_weekday,
+        days_in_month,
+        activity_summary
+):
+    columns = st.columns(7, gap="small")
+
+    for weekday_index in range(7):
+
+        cell_index = week_start + weekday_index
+        day_number = cell_index - first_weekday + 1
+
+        with columns[weekday_index]:
+
+            if not (1 <= day_number <= days_in_month):
+                st.empty()
+                continue
+
+            current_date = date(st.session_state.calendar_year, 
+                                st.session_state.calendar_month, 
+                                day_number
+                                )                
+            
+            summary = activity_summary.get(
+                current_date,
+                {"count": 0, "minutes": 0, "calories": 0.0}
+            )
+
+            logger.debug(
+                f"CURRENT DATE: {current_date} - "
+                f"count: {summary['count']} - "
+                f"minutes: {summary['minutes']} - "
+                f"calories: {summary['calories']}"
+            )
+
+            is_selected = (
+                current_date ==
+                st.session_state.selected_date
+            )
+
+            is_today = current_date == date.today()
+
+            count = summary["count"]
+            calories = summary["calories"]
+
+            # Card colours
+            border_color = (
+                "#3b82f6" if is_selected else "#d1d5db"
+            )
+
+            background = (
+                "rgba(59,130,246,0.08)"
+                if is_selected else "transparent"
+            )
+
+            activity_color = (
+                "#16a34a" if count > 0 else "#9ca3af"
+            )
+
+            today_label = " • Today" if is_today else ""
+
+            fill_in_calendar(is_today,current_date,is_selected,day_number,count,calories)
+
+
+#------------------------------------------------------------
+#  Calendar: It fills the days, activities and calories in each day box
+#------------------------------------------------------------
+def fill_in_calendar(
+        is_today,
+        current_date,
+        is_selected,
+        day_number,
+        count,
+        calories
+):
+
+    with st.container(
+        border=True,
+        key=(
+            "calendar_today"
+            if is_today
+            else f"calendar_day_{current_date.isoformat()}"
+        ),
+    ):
+
+        st.html(
+            f"""
+            <div style="font-size:23px; font-weight:700;">
+                {day_number}
+            </div>
+            <div style="font-size:12px; color:#16a34a;">
+                {count} activities
+            </div>
+            <div style="font-size:12px; color:#888;">
+                {calories:,.0f} kcal
+            </div>
+            """
+        )
+        if st.button(
+            "Selected" if is_selected else "Select",
+            key=f"calendar_{current_date.isoformat()}",
+            width='stretch',
+            type="primary" if is_selected else "secondary"
+        ):
+            select_day(current_date)
+            st.rerun()
 
 
 # --------------------------------------------------
@@ -627,7 +745,7 @@ def user_profile_dialog(
     if submitted:
         try:
             save_user_profile(
-                db_file=db_file,
+                db_path=db_file,
                 user_id=1,
                 nick_name=nick_name,
                 sex=sex,

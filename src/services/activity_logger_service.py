@@ -2,10 +2,13 @@
 from datetime import date
 from pathlib import Path
 from src.exceptions.DuckdbExceptions import DuckDBExceptionHandler
-from src.queries.SqlHelper import GET_ALL_ACTIVITIES
+from src.queries.SqlHelper import (
+    GET_ALL_ACTIVITIES,
+    CREATE_ACTIVITY,
+    GET_ACTIVITY_FITNESS_INFRMATION
+)
 
 import duckdb
-
 
 def get_all_activities(db_path: Path) -> list[tuple]:
     """Return available Compendium activities."""
@@ -50,17 +53,7 @@ def save_activity(
 
     try:
         with duckdb.connect(str(db_path)) as conn:
-            result = conn.execute("""
-                INSERT INTO app.activity_log (                
-                    activity_code,
-                    activity_date,
-                    duration_minutes,
-                    weight_kg,
-                    calories_burned
-                )
-                VALUES (?, ?, ?, ?, ?)
-                RETURNING activity_log_id
-            """, [
+            result = conn.execute(CREATE_ACTIVITY, [
                 activity_code,
                 activity_date,
                 duration_minutes,
@@ -82,27 +75,7 @@ def get_activity_log(
 
     try:
         with duckdb.connect(str(db_path)) as conn:
-            return conn.execute("""
-                SELECT
-                    l.activity_log_id,
-                    l.activity_date,
-                    f.major_heading,
-                    f.activity_description,
-                    l.duration_minutes,
-                    l.weight_kg,
-                    f.met_value,
-                    ROUND(
-                        f.met_value
-                        * l.weight_kg
-                        * l.duration_minutes / 60.0,
-                        1
-                    ) AS calories_burned
-                FROM app.activity_log AS l
-                JOIN marts.fitness_activities AS f
-                    ON l.activity_code = f.activity_code
-                WHERE l.activity_date = ?
-                ORDER BY l.created_at DESC, l.activity_log_id DESC
-            """, [selected_date]).df()
+            return conn.execute(GET_ACTIVITY_FITNESS_INFRMATION, [selected_date]).df()
     except duckdb.Error as exc:
         DuckDBExceptionHandler.handle_exception(exc)
         raise

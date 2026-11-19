@@ -2,26 +2,19 @@ import logging
 import duckdb
 
 from datetime import date
-from src.queries.SqlHelper import GET_USER_BASELINE
+from src.queries.SqlHelper import (
+    GET_USER_BASELINE,
+    GET_USER_PROFILE,
+    CREATE_USER_PROFILE,
+    GET_MONTH_ACTIVITIES
+)
 
 logger = logging.getLogger(__name__)
 
 def get_user_profile_service(db_path, user_id: int):
 
     with duckdb.connect(str(db_path), read_only=True) as conn:
-        result = conn.execute(
-            """
-            SELECT
-                nick_name,
-                sex,
-                birth_date,
-                height_cm,
-                weight_kg
-            FROM app.user_profile
-            WHERE user_id = ?
-            """,
-            [user_id]
-        ).fetchone()
+        result = conn.execute(GET_USER_PROFILE,[user_id]).fetchone()
 
     logger.debug(f"user profile {len(result)}")
 
@@ -50,26 +43,7 @@ def save_user_profile(
     weight_kg: float
 ):
     with duckdb.connect(str(db_path)) as conn:
-        conn.execute(
-            """
-            INSERT INTO app.user_profile (
-                user_id,
-                nick_name,
-                sex,
-                birth_date,
-                height_cm,
-                weight_kg
-            )
-            VALUES (?, ?, ?, ?, ?, ?)
-            ON CONFLICT (user_id)
-            DO UPDATE SET
-                sex = EXCLUDED.sex,
-                nick_name = EXCLUDED.nick_name,
-                birth_date = EXCLUDED.birth_date,
-                height_cm = EXCLUDED.height_cm,
-                weight_kg = EXCLUDED.weight_kg
-            """,
-            [
+        conn.execute(CREATE_USER_PROFILE,[
                 user_id,
                 nick_name,
                 sex,
@@ -108,15 +82,7 @@ def get_selected_month_exercise_service(db_path, selected_date: date) -> dict:
         next_month = date(month_start.year, month_start.month + 1, 1)
 
     with duckdb.connect(str(db_path), read_only=True) as conn:
-        row = conn.execute("""
-            SELECT
-                COUNT(*) AS total_activities,
-                COALESCE(SUM(duration_minutes), 0) AS total_minutes,
-                COALESCE(SUM(calories_burned), 0) AS total_calories_burned
-            FROM app.activity_log
-            WHERE activity_date >= ?
-              AND activity_date < ?
-        """, [month_start, next_month]).fetchone()
+        row = conn.execute(GET_MONTH_ACTIVITIES, [month_start, next_month]).fetchone()
 
     return {
         "total_activities": int(row[0]),

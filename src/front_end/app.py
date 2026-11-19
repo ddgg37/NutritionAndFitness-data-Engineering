@@ -23,7 +23,7 @@ from src.front_end.app_controller import (generate_menu_dialog,
                                           fill_in_calendar,
                                           draw_calendar
                                           )
-from src.ActivityLogger import (    
+from src.services.activity_logger_service import (    
     get_activity_log
 )
 

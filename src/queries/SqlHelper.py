@@ -2,46 +2,8 @@
 #-------------------------------------------
 #         Meal recommendations
 #-------------------------------------------
-
-#returns the calories needed based on the information provided.
-GET_MEAL_TARGETS = """
-    WITH exercise AS (
-        SELECT
-            ?::DOUBLE AS met_value,
-            ?::DOUBLE AS weight_kg,
-            ?::DOUBLE AS duration_minutes,
-            ?::DOUBLE AS baseline_kcal
-    ),
-    daily_target AS (
-        SELECT
-            baseline_kcal
-            + GREATEST(met_value - 1.0, 0.0)
-            * weight_kg
-            * duration_minutes / 60.0
-            AS daily_kcal
-        FROM exercise
-    ),
-    meal_distribution(meal_type, calorie_share) AS (
-        VALUES
-            ('Breakfast', 0.25),
-            ('Lunch', 0.35),
-            ('Dinner', 0.40)
-        )
-    SELECT
-        meal_type,
-        ROUND(daily_kcal * calorie_share, 0) AS target_kcal
-    FROM daily_target
-    CROSS JOIN meal_distribution
-    ORDER BY
-        CASE meal_type
-            WHEN 'Breakfast' THEN 1
-            WHEN 'Lunch' THEN 2
-            WHEN 'Dinner' THEN 3
-        END
-"""
-
-###
-CREATE_TEMP_MEAL_TARGETS = """
+CREATE_TEMP_TABLE = """
+    CREATE TEMP TABLE meal_targets AS
     SELECT * FROM (
         VALUES
             ('Breakfast', ?::DOUBLE),
@@ -131,206 +93,51 @@ GET_RANKED_RECOMMENDATIONS = """
         p.portion_grams
 """
 
-
-GET_MEAL_RECOMMENDATIONS = """
-    WITH meal_targets(meal_type, target_kcal) AS (
-        VALUES
-            ('Breakfast', ?),
-            ('Lunch', ?),
-            ('Dinner', ?)
-    ),
-    ranked AS (
-        SELECT
-            t.meal_type,
-            t.target_kcal,
-            p.product_name,
-            p.portion_grams,
-            p.portion_kcal,
-            p.portion_proteins,
-            p.portion_carbohydrates,
-            p.portion_fat,
-
-            ABS(t.target_kcal - p.portion_kcal)
-                AS calorie_difference,
-
-            ROW_NUMBER() OVER (
-                PARTITION BY t.meal_type
-                ORDER BY
-                    ABS(t.target_kcal - p.portion_kcal),
-                    p.product_name,
-                    p.portion_grams
-            ) AS ranking
-
-        FROM meal_targets t
-        JOIN marts.meal_portions p
-            ON t.meal_type = p.meal_type
-    )
+GET_ACTIVITY_FITNESS_INFRMATION = """
     SELECT
-        meal_type,
-        target_kcal,
-        product_name,
-        portion_grams,
-        portion_kcal,
-        portion_proteins,
-        portion_carbohydrates,
-        portion_fat,
-        calorie_difference
-    FROM ranked
-    WHERE ranking <= 5
-    ORDER BY
-        CASE meal_type
-            WHEN 'Breakfast' THEN 1
-            WHEN 'Lunch' THEN 2
-            WHEN 'Dinner' THEN 3
-        END,
-        ranking
-"""
-
-GET_MEAL_CANDIDATES = """
-    SELECT
-        product_code,
-        product_name,
-        meal_type,
-        energy_kcal_100g,
-        proteins_100g,
-        carbohydrates_100g,
-        fat_100g
-    FROM marts.meal_candidates
-    WHERE meal_type = ?
-    ORDER BY energy_kcal_100g
-"""
-
-GENERATE_MEAL = """WITH exercise AS (
-    SELECT
-        2200.0 AS baseline_kcal,
-        450.0 AS additional_exercise_kcal
-    ),
-    daily_target AS (
-        SELECT
-            baseline_kcal + additional_exercise_kcal AS target_kcal
-        FROM exercise
-    ),
-    meal_distribution AS (
-        SELECT 'Breakfast' AS meal_type, 0.25 AS share
-        UNION ALL SELECT 'Lunch', 0.35
-        UNION ALL SELECT 'Dinner', 0.40
-    )
-    SELECT
-        m.meal_type,
-        ROUND(d.target_kcal * m.share, 0) AS meal_target_kcal
-    FROM daily_target d
-    CROSS JOIN meal_distribution m;
-"""
-
-#----------------------------------------
-#    Activity calculation
-#----------------------------------------
-
-GET_DAILY_CALORIE_TARGET = """
-    WITH parameters AS (
-        SELECT
-            ?::DOUBLE AS activity_factor
-    ),
-    user_baseline AS (
-        SELECT
-            user_id,
-            CASE
-                WHEN sex = 'Male' THEN
-                    10 * weight_kg
-                    + 6.25 * height_cm
-                    - 5 * date_diff('year', birth_date, current_date)
-                    + 5
-
-                WHEN sex = 'Female' THEN
-                    10 * weight_kg
-                    + 6.25 * height_cm
-                    - 5 * date_diff('year', birth_date, current_date)
-                    - 161
-            END AS bmr
-        FROM app.user_profile
-        WHERE user_id = ?
-    ),
-    daily_exercise AS (
-        SELECT
-            COALESCE(
-                SUM(
-                    GREATEST(met_value - 1.0, 0)
-                    * weight_kg
-                    * duration_minutes / 60.0
-                ),
-                0
-            ) AS net_exercise_kcal
-        FROM app.activity_log
-        WHERE activity_date = ?
-    )
-    SELECT
-        ROUND(bmr, 1) AS bmr,
-        ROUND(bmr * activity_factor, 1) AS baseline_kcal,
-        ROUND(net_exercise_kcal, 1) AS net_exercise_kcal,
+        l.activity_log_id,
+        l.activity_date,
+        f.major_heading,
+        f.activity_description,
+        l.duration_minutes,
+        l.weight_kg,
+        f.met_value,
         ROUND(
-            bmr * activity_factor + net_exercise_kcal,
+            f.met_value
+            * l.weight_kg
+            * l.duration_minutes / 60.0,
             1
-        ) AS daily_target_kcal
-    FROM user_baseline
-    CROSS JOIN daily_exercise
-    CROSS JOIN parameters;
+        ) AS calories_burned
+    FROM app.activity_log AS l
+    JOIN marts.fitness_activities AS f
+        ON l.activity_code = f.activity_code
+    WHERE l.activity_date = ?
+    ORDER BY l.created_at DESC, l.activity_log_id DESC
+"""
+
+CREATE_ACTIVITY = """
+    INSERT INTO app.activity_log (                
+        activity_code,
+        activity_date,
+        duration_minutes,
+        weight_kg,
+        calories_burned
+    )
+    VALUES (?, ?, ?, ?, ?)
+    RETURNING activity_log_id
 """
 
 GET_ALL_ACTIVITIES="""
-        SELECT
-            activity_code,
-            major_heading,
-            activity_description,
-            met_value
-        FROM marts.fitness_activities
-        WHERE met_value > 0
-        ORDER BY major_heading, activity_description
-    """
-###
-GET_FOOD_NUTRITION = """
     SELECT
-        product_code,
-        product_name,
-        energy_kcal_100g,
-        proteins_100g,
-        carbohydrates_100g,
-        fat_100g
-    FROM marts.nutrition
-    WHERE energy_kcal_100g > 0
-    ORDER BY product_name
+        activity_code,
+        major_heading,
+        activity_description,
+        met_value
+    FROM marts.fitness_activities
+    WHERE met_value > 0
+    ORDER BY major_heading, activity_description
 """
-###
-GET_DAILY_EXERCISE = """
-    SELECT
-        activity_date,
-        SUM(duration_minutes) AS total_minutes,
-        SUM(calories_burned) AS total_calories_burned
-    FROM app.activity_log
-    WHERE activity_date = ?
-    GROUP BY activity_date
-"""
-###
-CALCULATE_EXERCISE_CALORIES = """
-    SELECT
-        ROUND(
-            GREATEST(? - 1.0, 0)
-            * ?
-            * ? / 60.0,
-            1
-        ) AS additional_exercise_kcal
-"""
-###
-GET_DAILY_ACTIVITY_SUMMARY = """
-    SELECT
-        activity_date,
-        total_activities,
-        active_days,
-        total_minutes,
-        total_calories
-    FROM app.daily_activity_summary
-    WHERE activity_date = ?;
-"""
-###
+
 GET_MONTHLY_ACTIVITY_SUMMARY = """
     SELECT
         activity_date,
@@ -341,6 +148,16 @@ GET_MONTHLY_ACTIVITY_SUMMARY = """
     FROM app.daily_activity_summary
     WHERE activity_date >= ?
     AND activity_date < ?;
+"""
+
+GET_MONTH_ACTIVITIES = """
+    SELECT
+        COUNT(*) AS total_activities,
+        COALESCE(SUM(duration_minutes), 0) AS total_minutes,
+        COALESCE(SUM(calories_burned), 0) AS total_calories_burned
+    FROM app.activity_log
+    WHERE activity_date >= ?
+        AND activity_date < ?
 """
 
 #-------------------------------------
@@ -373,3 +190,32 @@ GET_USER_BASELINE = """
     FROM user_baseline;
 """
 
+GET_USER_PROFILE = """
+    SELECT
+        nick_name,
+        sex,
+        birth_date,
+        height_cm,
+        weight_kg
+    FROM app.user_profile
+    WHERE user_id = ?
+"""
+
+CREATE_USER_PROFILE = """
+    INSERT INTO app.user_profile (
+        user_id,
+        nick_name,
+        sex,
+        birth_date,
+        height_cm,
+        weight_kg
+    )
+    VALUES (?, ?, ?, ?, ?, ?)
+    ON CONFLICT (user_id)
+    DO UPDATE SET
+        sex = EXCLUDED.sex,
+        nick_name = EXCLUDED.nick_name,
+        birth_date = EXCLUDED.birth_date,
+        height_cm = EXCLUDED.height_cm,
+        weight_kg = EXCLUDED.weight_kg
+"""

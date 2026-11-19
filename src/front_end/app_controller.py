@@ -16,7 +16,7 @@ from src.services.user_profile_service import (get_user_profile_service,
     save_user_profile,
     get_user_baseline_service
 )
-from src.ActivityLogger import (
+from src.services.activity_logger_service import (
     save_activity,
     get_all_activities,
     calculate_calories,

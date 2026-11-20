@@ -11,7 +11,7 @@ from src.front_end.app_controller import (record_activity_dialog,
                                           selected_day_activity_summary,
                                           monthly_activity_summary,
                                           calendar_navigation,                                          
-                                          load_daily_activities,
+                                          load_daily_activities_in_session,
                                           duckdb_path,
                                           user_profile_dialog,
                                           loading_message_title,
@@ -75,7 +75,7 @@ if (
     "daily_activities" not in st.session_state
     or st.session_state.get("daily_activities_date") != st.session_state.selected_date
 ):
-    st.session_state.daily_activities = load_daily_activities(
+    st.session_state.daily_activities = load_daily_activities_in_session(
             db_file,
             st.session_state.selected_date
         )

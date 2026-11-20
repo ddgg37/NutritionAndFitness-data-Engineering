@@ -443,7 +443,7 @@ def monthly_activity_summary(monthly_totals):
 # To load all the activities in selected date
 # --------------------------------------------------
 
-def load_daily_activities(db_path, selected_date):
+def load_daily_activities_in_session(db_path, selected_date):
     """
     Load all activities for the selected date
     and store them in Streamlit session state.
@@ -454,8 +454,9 @@ def load_daily_activities(db_path, selected_date):
         selected_date
     )
 
-    st.session_state.daily_activities = activity_log
-    st.session_state.daily_activities_date = selected_date
+    if activity_log is None or activity_log.empty:
+        st.info("No activities recorded for this date.")
+        st.stop
 
     return activity_log
 
@@ -637,48 +638,48 @@ def get_user_baseline(
         st.warning("Please complete your User Profile first.")
         st.stop()
 
-    st.metric(
-        "Daily baseline calories",
-        f"{baseline_kcal:,.0f} kcal"
-    )
-
     return baseline_kcal
 
 # --------------------------------------------------
 # Dialog 4: Shows meal suggestions based on monthly activity
 # --------------------------------------------------
-@st.dialog("Daily nutrition menu", width="large")
+@st.dialog(" ", width="large")
 def generate_meal_recommendations_dialog(db_path, selected_date):
+       
+    st.header(
+        f"Daily nutrition menu {selected_date.strftime('%d %B %Y')}"
+    )
+
     # Retrieve activities for the selected day
-    activities = load_daily_activities(
+    st.session_state.daily_activities = load_daily_activities_in_session(
         db_path,
         selected_date
     )
 
-    st.subheader(
-        f"Activities for {selected_date.strftime('%d %B %Y')}"
+    baseline_kcal = get_user_baseline(
+        db_path=db_path,
+        user_id=1,
+        activity_factor=SEDENTARY_ACTIVITY_FACTOR
     )
+    
+    logger.debug("Baseline value: %s", baseline_kcal)
 
-    if activities.empty:
-        st.info("No activities recorded for this date.")
-        return
+    # Calculate daily meal targets
+    meal_targets, daily_target = calculate_meal_targets(st.session_state.daily_activities,
+                                          baseline_kcal
+                                          )
 
-    total_calories = activities["calories_burned"].sum()
-    total_minutes = activities["duration_minutes"].sum()
-
-    st.metric(
-        "Total daily exercise calories",
-        f"{total_calories:,.1f} kcal"
-    )
-
-    st.metric(
-        "Total exercise duration",
-        f"{total_minutes:,.0f} min"
+    logger.debug("Daily nutrition dialog meal_targets value: %s", meal_targets)
+    
+    top_information(
+        st.session_state.daily_activities,
+        baseline_kcal,
+        daily_target
     )
 
     #Rename the columns
     st.dataframe(
-        activities,
+        st.session_state.daily_activities,
         column_config={
             "activity_log_id": None,
             "activity_date": None,
@@ -693,15 +694,6 @@ def generate_meal_recommendations_dialog(db_path, selected_date):
         width="stretch"
     )
 
-    # Calculate daily meal targets
-    meal_targets = calculate_meal_targets(db_path)
-
-    if meal_targets is None or meal_targets.empty:
-        st.warning("No meal targets available.")
-        return
-
-    logger.debug("meal_targets type: %s", type(meal_targets))
-    logger.debug("meal_targets value: %s", meal_targets)
 
     try:
         # Retrieve keyword-based food recommendations
@@ -766,22 +758,55 @@ def generate_meal_recommendations_dialog(db_path, selected_date):
                     width="stretch"
                 )
 
-def calculate_meal_targets(db_path):
-    # Load recorded activities for the selected date
-    selected_date = st.session_state.selected_date
 
-    #activities the user recorded for the selected date.
-    daily_activities = get_activity_log(
-        db_path,
-        selected_date
-    )
+# Shows main information about calories burned, baseline, calory target, 
+# activity minutes and number activities
+def top_information(daily_activities,
+                    baseline_calories,
+                    meal_targets
+                    ):
 
     total_activities = len(daily_activities)
+    total_calories = daily_activities["calories_burned"].sum()
+    total_minutes = daily_activities["duration_minutes"].sum()
 
-    gross_calories = (
-        float(daily_activities["calories_burned"].sum())
-        if not daily_activities.empty else 0.0
-    )
+    (colIntroTopCalories, 
+     colIntroTopBaselineCalories, 
+     colIntroTopTargetCalories, 
+     colIntroTopMinutes, 
+     colIntroTopActivities) = st.columns(5)
+    
+    with colIntroTopCalories:
+        st.metric(
+            "Total daily exercise calories",
+            f"{total_calories:,.1f} kcal"
+        )
+
+    with colIntroTopBaselineCalories:
+        st.metric(
+            "Baseline calories",
+            f"{baseline_calories:,.1f} kcal"
+        )
+
+    with colIntroTopTargetCalories:
+        st.metric(
+            "Targets calories",
+            f"{meal_targets:,.0f} kcal"
+        )
+
+    with colIntroTopMinutes:
+        st.metric(
+            "Total exercise duration",
+            f"{total_minutes:,.0f} min"
+        )
+
+    with colIntroTopActivities:
+        st.metric("Activities", total_activities)
+
+  
+def calculate_meal_targets(daily_activities,
+                           baseline_kcal
+                           ):
 
     # Exercise calories above resting expenditure.
     # Assumes calories_burned = MET * weight * hours.
@@ -797,32 +822,8 @@ def calculate_meal_targets(db_path):
         if not daily_activities.empty else 0.0
     )
 
-    col1, col2 = st.columns(2)
-
-    with col1:
-        st.metric("Activities", total_activities)
-
-    with col2:
-        st.metric(
-            "Exercise calories",
-            f"{gross_calories:,.1f} kcal"
-        )
-
-    baseline_kcal = get_user_baseline(
-        db_path=db_path,
-        user_id=1,
-        activity_factor=SEDENTARY_ACTIVITY_FACTOR
-    )
-
     daily_target = baseline_kcal + net_calories
     logger.debug(f"Daily target: {daily_target} = {baseline_kcal} + {net_calories}")
-
-    daily_target = baseline_kcal + net_calories
-
-    st.metric(
-        "Estimated daily calorie target",
-        f"{daily_target:,.0f} kcal"
-    )
 
     # Prototype meal distribution
     targets = pd.DataFrame([
@@ -839,5 +840,10 @@ def calculate_meal_targets(db_path):
             "target_kcal": round(daily_target * 0.40)
         }
     ])
+
+    if targets is None or targets.empty:
+        st.warning("No meal targets available.")
+        st.stop
+    
     logger.debug(f"targets: {targets}")
-    return targets
+    return targets, daily_target

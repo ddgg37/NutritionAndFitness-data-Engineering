@@ -52,7 +52,81 @@
 
 &nbsp;&nbsp;The Compendium provides the information needed to estimate exercise-related calorie expenditure, while Open Food Facts provides nutritional information about food products.
 
---- App concepts to know
+<h4 align="center">Open Food Facts API</h4>
+
+&nbsp;&nbsp;The application retrieves nutritional information from the Open Food Facts REST API, using two separate API environments:
+
+- **Staging:** Used during development and testing to retrieve a limited number of food products, allowing the application to validate API requests and data processing without affecting the production workflow.
+
+- **Production:** Used to retrieve live nutritional information from the public Open Food Facts database.
+
+&nbsp;&nbsp;API requests are organised by food category and support pagination, allowing the application to retrieve products in manageable batches. Each request returns information such as product names, brands, categories and nutritional values.
+
+&nbsp;&nbsp;The API responses are saved locally as JSON files, preserving the original source data before it is processed and loaded into DuckDB.
+
+<h4 align="center">Compendium fitness data</h4>
+
+&nbsp;&nbsp;Unlike the Open Food Facts API, this information is obtained from a PDF document containing a comprehensive list of physical activities and their associated energy expenditure values.
+
+&nbsp;&nbsp;A Python extraction process reads the PDF and the extracted data is structured and saved locally as JSON files, preserving the information in a format suitable for further processing.
+
+<h3 align="center">Nutrition & Fitness app user guide</h3>
+
+&nbsp;&nbsp;The Nutrition & Fitness application helps users track physical activities, estimate calories burned during exercise and discover personalised meal recommendations based on their daily energy requirements.
+
+![Nutrition & Fitness Dashboard](screenshots/mainpage.png)
+
+<h5 align="left">1. Create Your Personal Profile</h5>
+
+&nbsp;&nbsp;Start by entering your personal information, including your date of birth, sex, height, weight and activity level. The application uses this information to estimate your daily calorie requirements.
+
+![Profile](screenshots/profile.png)
+
+<h5 align="left">2. Record Your Physical Activities</h5>
+
+Select an activity from the available exercise categories, such as running, cycling, swimming or walking. Enter the duration of your exercise. Save the activity to add it to your exercise history.
+
+![Record activity](screenshots/recordactivity.png)
+
+<h5 align="left">3. Explore Your Activity Calendar</h5>
+
+The interactive calendar provides an overview of your recorded physical activities.
+
+Navigate between months to review your exercise history, select a date to view its recorded activities and explore daily or monthly summaries, including exercise duration and estimated calories burned.
+
+![Activity calendar](screenshots/calendar.png)
+
+<h5 align="left">4. Generate Your Daily Nutrition Menu</h5>
+
+The application generates personalised food recommendations based on your profile and exercise information.
+
+Using nutritional data from Open Food Facts, it identifies suitable products and calculates portion sizes to match your estimated calorie requirements.
+
+![Activity calendar](screenshots/nutritionmenu.png)
+
+Recommendations are organised into three daily meals:
+
+- Breakfast: Approximately 25% of daily calorie requirements.
+
+- Lunch: Approximately 35% of daily calorie requirements.
+
+- Dinner: Approximately 40% of daily calorie requirements.
+
+Explore the recommended foods and their nutritional values, including calories, proteins, carbohydrates and fats.
+
+The suggested portion sizes help you understand how different food products contribute to your estimated daily energy requirements.
+
+<h5 align="left">6. Monitor Your Progress</h5>
+
+You can build a personal exercise history:
+
+Use the calendar, the monthly chart and activity summaries to monitor your exercise frequency, duration and estimated calorie expenditure over time.
+
+![Activity summary](screenshots/activitysummary.png)
+
+Note: Calorie expenditure and meal recommendations are estimates intended for general fitness and nutritional awareness, rather than individual medical or dietary advice.
+
+<h3 align="center">Concepts used in the app</h3>
 
 BMR (Basal Metabolic Rate): Energy needed at complete rest for essential functions such as breathing, circulation and maintaining body temperature.
 
@@ -64,40 +138,73 @@ Female: BMR = 10W + 6.25H - 5A - 161
 
 text{Daily Calories} = (BMR \times 1.2) + \text{Net Exercise Calories}
 
+<h3 align="center">Project structure</h3>
 
+The project is organised into several main directories:
 
--- How to run the app
+- config/ — Contains application settings, database configurations and logging management.
 
-To create database:
+- src/ — Contains the core Python code, including API integration, PDF data extraction, activity tracking, user profile management, database conversion and meal recommendation services.
 
-python -m src.RunPipeline
-python -m streamlit run app.py
+- src/frontend/ — Contains the Streamlit user interface and application controller, responsible for user interactions and displaying information.
 
+- src/services/ — Implements business logic and database operations used by the application.
 
--- Technical development and code structure
+- src/queries/ — Stores SQL queries used by the Python services.
 
-- Technologies used
+- sql/ — Contains SQL scripts for creating database schemas, tables and views, including the Bronze, Silver and Gold transformation layers.
 
-Git, Python, VScode, Duckdb (extension)
+- data/ — Stores source datasets and extracted JSON files containing nutritional and physical activity information.
 
+- tests/ — Contains automated Pytest tests to validate data transformations, database operations and application functionality.
 
-Functions and variables: snake_case
-requirements.txt
-Pythest run
+**Frontend flow:** app → app_controller → src/services/ → src/queries/ → DuckDB
 
-python -m pytest
+**Duckdb database creation:** JSON source files → RunPipeline → Bronze → Silver → Gold → DuckDB
 
-- Recommendation
+- **Runpipeline offline** mode, it runs by default in staging database and offline. This means it takes the existing json files in the project: python -m src.run_pipleline [-env dev or prod] [-mode offline]
 
- Virtual environment
+- **Runpipeline online** mode, gets data from API, by default staging, and with the latest data creates the database. python -m src.run_pipleline [-env dev or prod] -mode online
 
-python3 -m venv .venv
-sudo apt update
-sudo apt install python3-venv python3-pip
-source .venv/bin/activate
+- **Run the website locally** you will need to have few technologies installed, please check Development section
 
- Installing Requirements
+<h3 align="center">Setup a small Data Warehouse</h3>
 
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+The Nutrition & Fitness project implements a **lightweight analytical data platform** using DuckDB and a **Medallion pipeline**. 
+
+- Data from Open Food Facts API and the Compendium of Physical Activities is ingested, cleaned and transformed (ETL) through Bronze, Silver and Gold layers (Medallion pipeline). 
+
+    + Bronze: We ingest raw data, loading from JSON files into Duckdb using 01_raw.sql
+    + Silver: Clean and standardise data, converting data types, structuring records and preparing datasets using 02_staging_*.sql
+    + Gold: Applying business transformation, calculating food portions, classifying products and creating analytical views using 03_marts.sql
+
+- The resulting datasets support personalised meal recommendations, calorie calculations and physical activity tracking through a Streamlit application.
+
+<h3 align="center">How to setup this project locally</h3>
+
+I recommend creating a **virtual environment** for Python
+
+`python3 -m venv .venv`
+`sudo apt update`
+`sudo apt install python3-venv python3-pip`
+`source .venv/bin/activate`
+
+In **requirements.txt** you will find all the technologies you need to put this project up and running locally. You just need to run these commands:
+
+`python -m pip install --upgrade pip`
+`python -m pip install -r requirements.txt`
+
+Commands you need to know 
+
+- Run the medallion pipeline and create a duckdb database
+
+`python -m src.RunPipeline [--env dev or prod] [--mode offline or online]`
+
+- Run the localhost website in port 8501
+
+`python -m streamlit run src/front_end/app.py`
+
+- Run all test cases
+
+`python -m pytest`
 

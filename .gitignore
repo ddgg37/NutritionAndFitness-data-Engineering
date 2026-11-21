@@ -1,5 +1,6 @@
 #Visual Studio Code settings
 #.vscode/
+NutritionAndFitness-data-Engineering.code-workspace
 
 #environment
 #.env.*
@@ -9,3 +10,4 @@ data/database
 
 #Python generated files
 **/__pycache__/
+

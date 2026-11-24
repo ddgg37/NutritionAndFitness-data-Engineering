@@ -20,7 +20,7 @@
             "type": "file",
             "path": "data/database/nutrition_fitness_dev.duckdb",
             "readOnly": true,
-            "attached": false
+            "attached": true
         }
     ],
     "duckdb.defaultDatabase": "nutrition_fitness_dev",

@@ -95,6 +95,7 @@ GET_RANKED_RECOMMENDATIONS = """
 
 GET_ACTIVITY_FITNESS_INFRMATION = """
     SELECT
+        l.user_id,
         l.activity_log_id,
         l.activity_date,
         f.major_heading,
@@ -117,13 +118,14 @@ GET_ACTIVITY_FITNESS_INFRMATION = """
 
 CREATE_ACTIVITY = """
     INSERT INTO app.activity_log (                
+        user_id,
         activity_code,
         activity_date,
         duration_minutes,
         weight_kg,
         calories_burned
     )
-    VALUES (?, ?, ?, ?, ?)
+    VALUES (?, ?, ?, ?, ?, ?)
     RETURNING activity_log_id
 """
 
@@ -218,4 +220,78 @@ CREATE_USER_PROFILE = """
         birth_date = EXCLUDED.birth_date,
         height_cm = EXCLUDED.height_cm,
         weight_kg = EXCLUDED.weight_kg
+"""
+
+###
+CALULATE_NUTRITIONAL_VALUES ="""
+    SELECT
+        product_code,
+        product_name,
+        150 AS portion_grams,
+
+        ROUND(energy_kcal_100g * 1.5, 1)
+            AS calories_consumed,
+
+        ROUND(proteins_100g * 1.5, 1)
+            AS proteins,
+
+        ROUND(carbohydrates_100g * 1.5, 1)
+            AS carbohydrates,
+
+        ROUND(fat_100g * 1.5, 1)
+            AS fat
+
+    FROM marts.nutrition
+    WHERE product_code = ?;
+"""
+
+GET_FOOD_NUTRITION = """
+    SELECT
+        product_code,
+        product_name,
+        ROUND(energy_kcal_100g * ? / 100.0, 1) AS calories,
+        ROUND(proteins_100g * ? / 100.0, 1) AS proteins,
+        ROUND(carbohydrates_100g * ? / 100.0, 1) AS carbohydrates,
+        ROUND(fat_100g * ? / 100.0, 1) AS fat
+    FROM marts.nutrition
+    WHERE product_code = ?
+"""
+
+INSERT_FOOD_LOG = """
+    INSERT INTO app.food_log (
+        user_id,
+        food_date,
+        product_code,
+        product_name,
+        portion_grams,
+        calories_consumed,
+        proteins,
+        carbohydrates,
+        fat,
+        meal_type
+    )
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+"""
+
+GET_DAILY_FOOD_LOG = """
+    SELECT
+        food_log_id,
+        food_date,
+        product_name,
+        portion_grams,
+        calories_consumed,
+        proteins,
+        carbohydrates,
+        fat,
+        meal_type
+    FROM app.food_log
+    WHERE user_id = ?
+      AND food_date = ?
+    ORDER BY created_at, food_log_id
+"""
+
+DELETE_FOOD_LOG = """
+    DELETE FROM app.food_log
+    WHERE food_log_id = ?
+      AND user_id = ?
 """

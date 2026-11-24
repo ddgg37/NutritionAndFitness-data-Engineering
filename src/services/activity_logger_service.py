@@ -54,6 +54,7 @@ def calculate_calories(
 
 def save_activity(
     db_path: Path,
+    user_id: int,
     activity_date: date,
     activity_code: str,
     duration_minutes: int,
@@ -71,6 +72,7 @@ def save_activity(
     try:
         with duckdb.connect(str(db_path)) as conn:
             result = conn.execute(CREATE_ACTIVITY, [
+                user_id,
                 activity_code,
                 activity_date,
                 duration_minutes,

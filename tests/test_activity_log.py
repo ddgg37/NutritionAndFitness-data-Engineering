@@ -46,6 +46,7 @@ def test_activity_log_sequence(activity_db_connection):
     con.execute("""
         INSERT INTO app.activity_log (
             activity_log_id,
+            user_id,
             activity_code,
             activity_date,            
             duration_minutes,
@@ -54,9 +55,9 @@ def test_activity_log_sequence(activity_db_connection):
             created_at
         )
         VALUES
-            (1,'01010','2026-11-03', 45, 70, 150,'2026-11-03'),
-            (2,'01010','2026-11-04', 30, 70, 100,'2026-11-04'),
-            (3,'13030','2026-11-05', 60, 70, 180,'2026-11-05');
+            (1,1,'01010','2026-11-03', 45, 70, 150,'2026-11-03'),
+            (2,1,'01010','2026-11-04', 30, 70, 100,'2026-11-04'),
+            (3,1,'13030','2026-11-05', 60, 70, 180,'2026-11-05');
     """)
 
     # Retrieve automatically generated IDs

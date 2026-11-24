@@ -56,7 +56,8 @@ SQL_FILES = [
     "02_staging_nutrition.sql",
     "02_staging_fitness.sql",
     "03_marts.sql",
-    "04_activity_log.sql"
+    "04_activity_log.sql",
+    "05_food_log.sql"
 ]
 
 DB_PATH = PROJECT_ROOT / "data/database"

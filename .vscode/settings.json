@@ -18,9 +18,8 @@
         {
             "alias": "nutrition_fitness_dev",
             "type": "file",
-            "path": "data/database/nutrition_fitness_dev.duckdb",
-            "readOnly": true,
-            "attached": true
+            "path": "c:\\Users\\aDesktop\\Development\\NutritionAndFitness-data-Engineering\\data\\database\\nutrition_fitness_dev.duckdb",
+            "attached": false
         }
     ],
     "duckdb.defaultDatabase": "nutrition_fitness_dev",

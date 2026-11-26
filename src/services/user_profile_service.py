@@ -15,9 +15,12 @@ logger = logging.getLogger(__name__)
 def get_first_user_service(db_path):
 
     try:    
-        with duckdb.connect(str(db_path), read_only=True) as conn:
+        with duckdb.connect(str(db_path)) as conn:
                 result = conn.execute(GET_USER_PROFILE,[1]).fetchone()
-        
+
+        if result is None:
+            return None
+
         return {
             "nick_name": result[0],
             "sex": result[1],
@@ -32,13 +35,13 @@ def get_first_user_service(db_path):
 def get_user_profile_service(db_path, user_id: int):
 
     try:
-        with duckdb.connect(str(db_path), read_only=True) as conn:
+        with duckdb.connect(str(db_path)) as conn:
             result = conn.execute(GET_USER_PROFILE,[user_id]).fetchone()
-
-        logger.debug(f"user profile {len(result)}")
 
         if result is None:
             return None
+
+        logger.debug(f"user profile {len(result)}")
 
         return {
             "nick_name": result[0],
@@ -64,6 +67,7 @@ def save_user_profile(
     height_cm: float,
     weight_kg: float
 ):
+    
     try:
         with duckdb.connect(str(db_path)) as conn:
             conn.execute(CREATE_USER_PROFILE,[
@@ -86,7 +90,7 @@ def get_user_baseline_service(
 ) -> float | None:
 
     try:
-        with duckdb.connect(str(db_path), read_only=True) as conn:
+        with duckdb.connect(str(db_path)) as conn:
             result = conn.execute(
                 GET_USER_BASELINE,
                 [user_id, activity_factor]
@@ -112,7 +116,7 @@ def get_selected_month_exercise_service(db_path, selected_date: date) -> dict:
         else:
             next_month = date(month_start.year, month_start.month + 1, 1)
 
-        with duckdb.connect(str(db_path), read_only=True) as conn:
+        with duckdb.connect(str(db_path)) as conn:
             row = conn.execute(GET_MONTH_ACTIVITIES, [month_start, next_month]).fetchone()
 
         return {

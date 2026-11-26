@@ -16,6 +16,20 @@
 
 &nbsp;&nbsp;By bringing together personal information, exercise records and nutritional data, Nutrition & Fitness provides a convenient way to track physical activity, explore food choices and better understand how exercise influences daily nutritional needs.
 
+<h3 align="center">Commands to start the application</h3>
+
+- Run the medallion pipeline and create a duckdb database
+
+`python -m src.RunPipeline [--env dev or prod] [--mode offline or online]`
+
+- Run the localhost website in port 8501
+
+`python -m streamlit run src/front_end/app.py`
+
+- Run all test cases
+
+`python -m pytest`
+
 <h3 align="center">Sources</h3>
 
 &nbsp;&nbsp;The Nutrition & Fitness application integrates information from two main publicly available data sources: the Open Food Facts API and the Compendium of Physical Activities.

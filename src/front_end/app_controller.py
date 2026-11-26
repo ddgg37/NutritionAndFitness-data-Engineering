@@ -32,8 +32,9 @@ def duckdb_path(env: str) -> Path:
     logger.debug(f"Current environment {env}")
     db_location = DB_PATH / f"nutrition_fitness_{env}.duckdb"
     if not db_location.is_file():
-        st.error(f"Database not found: {db_location}")
-        st.stop()
+        raise FileNotFoundError(
+            f"Database not found: {db_location}"
+        )
     return db_location
 
 #returns all Compendium activities
@@ -80,9 +81,9 @@ def create_save_button(env,
     try:
         activity_id = save_activity(
             db_path=duckdb_path(env),
-            user_id=1
-            activity_code=selected_code,
+            user_id=1,
             activity_date=selected_date,
+            activity_code=selected_code,            
             duration_minutes=duration_minutes,
             weight_kg=weight_kg,
             calories_burned=calories
@@ -491,6 +492,14 @@ def record_activity_dialog(
     menu_met = float(menu_activities[menu_code][3])
 
     duration_col, weight_col = st.columns(2)
+
+    user_profile = get_first_user_service(db_path)
+    if user_profile is None:
+        st.warning(
+            "Please create a user profile before recording an activity."
+        )
+        return
+
     with duration_col:
         menu_minutes = st.number_input(
             "Duration (minutes)", min_value=1, max_value=1440,
@@ -542,8 +551,6 @@ def user_profile_dialog(
     # Retrieve saved profile from DuckDB
     profile = get_user_profile_service(db_file, user_id)
 
-    logger.debug(f"from controller user profile: {len(profile)}")
-
     if profile is None:
         profile = {
             "nick_name": "Enter your nickname",
@@ -553,6 +560,7 @@ def user_profile_dialog(
             "weight_kg": 75.0
         }
 
+    logger.debug(f"from controller user profile attr: {len(profile)}")
     st.write("Enter your details to calculate daily calorie requirements.")
 
     sex_options = ["Male", "Female"]
@@ -560,7 +568,7 @@ def user_profile_dialog(
 
         nick_name = st.text_input(
             "Nickname",
-            placeholder=profile["nick_name"],
+            placeholder=profile["nick_name"],            
             max_chars=50
         )
 
@@ -600,12 +608,14 @@ def user_profile_dialog(
             type="primary"
         )
 
+    res = nick_name if nick_name is not None and nick_name != "" else "profile1"
+    logger.debug(f"user nick name {res}")
     if submitted:
         try:
             save_user_profile(
                 db_path=db_file,
                 user_id=1,
-                nick_name=nick_name,
+                nick_name=nick_name if nick_name is not None and nick_name != "" else "profile1",
                 sex=sex,
                 birth_date=birth_date,
                 height_cm=height_cm,
@@ -656,6 +666,13 @@ def generate_meal_recommendations_dialog(db_path, selected_date):
         db_path,
         selected_date
     )
+
+    user_profile = get_first_user_service(db_path)
+    if user_profile is None:
+        st.warning(
+            "Please create a user profile before recording an activity."
+        )
+        return
 
     baseline_kcal = get_user_baseline(
         db_path=db_path,
@@ -848,3 +865,5 @@ def calculate_meal_targets(daily_activities,
     
     logger.debug(f"targets: {targets}")
     return targets, daily_target
+
+

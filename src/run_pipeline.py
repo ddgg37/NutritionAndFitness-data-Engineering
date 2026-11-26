@@ -3,9 +3,10 @@ import logging
 import argparse
 import json
 
+from config.logging_config import LoggingConfig
 from src.api.run_nutrition_ingestion import run_nutrition_ingestion
 from src.build_database import build_database
-from config.settings import load_environment,PIPELINE_MODE
+from config.settings import load_environment,PIPELINE_ONLINE_MODE
 
 logger = logging.getLogger(__name__)
 
@@ -32,7 +33,8 @@ def run_pipeline(
 
     logger.warning(f"Running mode {pipeline_mode}")
 
-    if pipeline_mode==PIPELINE_MODE:
+    logger.debug("Before connectiong online modev in pipeline")
+    if pipeline_mode==PIPELINE_ONLINE_MODE:
         meal_categories = config["meal_categories"]
         meal_categories_json =  json.loads(meal_categories)
 
@@ -53,6 +55,7 @@ def run_pipeline(
                     logger.warning("No JSON generated. Pipeline stopped.")
                     return
 
+    logger.debug("Building Database")
     # Step 2: Update DuckDB
     build_database(env)
 
@@ -91,6 +94,8 @@ def main():
     )
 
     args = parser.parse_args()
+
+    LoggingConfig.setupLogging(args.env)
 
     logger.debug(f"Starting main {args}")
 

@@ -7,7 +7,7 @@ from dotenv import dotenv_values
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 # Pipeline configuration online or offline
-PIPELINE_MODE = "online" 
+PIPELINE_ONLINE_MODE = "online" 
 
 #For basal metabolic rate
 SEDENTARY_ACTIVITY_FACTOR = 1.2
@@ -57,7 +57,9 @@ SQL_FILES = [
     "02_staging_fitness.sql",
     "03_marts.sql",
     "04_activity_log.sql",
-    "05_food_log.sql"
+    "05_food_log.sql",    
+    "06_energy_balance.sql",
+    "07_weekly_energy_balance.sql"
 ]
 
 DB_PATH = PROJECT_ROOT / "data/database"

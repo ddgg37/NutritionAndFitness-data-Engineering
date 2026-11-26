@@ -9,7 +9,7 @@ from src.services.database_service import get_db_connection
 from src.queries.sql_helper import (
     GET_ALL_ACTIVITIES,
     CREATE_ACTIVITY,
-    GET_ACTIVITY_FITNESS_INFRMATION,
+    GET_ACTIVITY_FITNESS_INFORMATION,
     GET_MONTHLY_ACTIVITY_SUMMARY
 )
 
@@ -20,8 +20,6 @@ def get_all_activities(db_path: Path) -> list[tuple]:
 
     start = time.perf_counter()
 
-    #conn = get_db_connection(db_path)
-    #conn = duckdb.connect(str(db_path), read_only=True)
     try:
         query_start = time.perf_counter()
         logger.debug(f"--------------query_start {query_start}")
@@ -94,7 +92,7 @@ def get_activity_log(
 
     try:
         with duckdb.connect(str(db_path)) as conn:
-            return conn.execute(GET_ACTIVITY_FITNESS_INFRMATION, [selected_date]).df()
+            return conn.execute(GET_ACTIVITY_FITNESS_INFORMATION, [selected_date]).df()
     except duckdb.Error as exc:
         DuckDBExceptionHandler.handle_exception(exc)
         raise

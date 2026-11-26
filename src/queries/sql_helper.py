@@ -93,7 +93,7 @@ GET_RANKED_RECOMMENDATIONS = """
         p.portion_grams
 """
 
-GET_ACTIVITY_FITNESS_INFRMATION = """
+GET_ACTIVITY_FITNESS_INFORMATION = """
     SELECT
         l.user_id,
         l.activity_log_id,

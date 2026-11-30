@@ -1,10 +1,12 @@
 import logging
 import duckdb
 import argparse
+import json
 
 from pathlib import Path
 from config.settings import load_environment,PROJECT_ROOT,SQL_FILES,DB_PATH
 from src.exceptions.duckdb_exceptions import DuckDBExceptionHandler
+from src.services.meal_category_loader import populate_meal_category_mapping
 
 logger = logging.getLogger(__name__)
 
@@ -54,6 +56,12 @@ def build_database(env: str) -> Path:
 
                 logger.debug("Executing: %s", filename)
                 conn.execute(sql)
+
+                if filename == "03_marts.sql":
+                    populate_meal_category_mapping(
+                        conn=conn,
+                        meal_categories=json.loads(config["meal_categories"])
+                    )
 
             conn.execute("COMMIT")
             logger.debug("Database successfully updated")

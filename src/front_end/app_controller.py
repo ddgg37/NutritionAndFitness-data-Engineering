@@ -2,10 +2,11 @@ import streamlit as st
 import logging
 import time
 import pandas as pd
+import altair as alt
 
 from pathlib import Path
 from calendar import monthrange
-from datetime import date
+from datetime import date, timedelta
 from config.settings import (
     DB_PATH,
     SEDENTARY_ACTIVITY_FACTOR
@@ -135,17 +136,15 @@ def selected_day_activity_summary(
         st.dataframe(
             activity_log,
             column_config={
+                "user_id": None,
                 "activity_log_id": None,
                 "activity_date": None,
-                "major_heading": "Activity Category",
+                "major_heading": "Category",
                 "activity_description": "Activity",
                 "duration_minutes": "Duration (min)",
-                "weight_kg": "Weight (kg)",
-                "met_value": "MET",
-                "calories_burned": st.column_config.NumberColumn(
-                    "Calories Burned (kcal)",
-                    format="%.1f"
-                )
+                "weight_kg": None,
+                "met_value": None,
+                "calories_burned": None
             },
             hide_index=True,
             width="stretch"
@@ -456,9 +455,9 @@ def load_daily_activities_in_session(db_path, selected_date):
         selected_date
     )
 
-    if activity_log is None or activity_log.empty:
-        st.info("No activities recorded for this date.")
-        st.stop
+    #if activity_log is None or activity_log.empty:
+    #    st.info("No activities recorded for this date.")
+    #    st.stop
 
     return activity_log
 
@@ -491,7 +490,7 @@ def record_activity_dialog(
     )
     menu_met = float(menu_activities[menu_code][3])
 
-    duration_col, weight_col = st.columns(2)
+    duration_col, met_col = st.columns(2)
 
     user_profile = get_first_user_service(db_path)
     if user_profile is None:
@@ -505,15 +504,15 @@ def record_activity_dialog(
             "Duration (minutes)", min_value=1, max_value=1440,
             value=60, step=5, key="menu_duration",
         )
-    with weight_col:
-        menu_weight = st.number_input(
-            "Body weight (kg)", min_value=1.0, max_value=500.0,
-            value= get_first_user_service(db_path)["weight_kg"], step=0.5, key="menu_weight",
+    with met_col:
+        st.text_input(
+            "MET (Metabolic Equivalent of Task)",
+            value=f"{menu_met:.1f}",disabled=True
         )
 
-    gross_calories = calculate_calories(menu_met, menu_weight, menu_minutes)
+    gross_calories = calculate_calories(menu_met, user_profile["weight_kg"], menu_minutes)
     st.metric("Estimated exercise energy expenditure", f"{gross_calories:,.1f} kcal")
-    st.caption(f"MET value: {menu_met:g}. Exercise energy is not a full-day dietary target.")
+    #st.caption(f"MET value: {menu_met:g}. Exercise energy is not a full-day dietary target.")
 
     if st.button("Save activity", type="primary", key="save_menu_activity"):
         try:
@@ -522,7 +521,7 @@ def record_activity_dialog(
                 menu_code,
                 selected_date,
                 menu_minutes,
-                menu_weight,
+                user_profile["weight_kg"],
                 gross_calories,
             )
         
@@ -565,7 +564,7 @@ def user_profile_dialog(
 
     sex_options = ["Male", "Female"]
     with st.form("user_profile_form"):
-
+        logger.debug(f"getting user {profile["nick_name"]}")
         nick_name = st.text_input(
             "Nickname",
             placeholder=profile["nick_name"],            
@@ -608,14 +607,14 @@ def user_profile_dialog(
             type="primary"
         )
 
-    res = nick_name if nick_name is not None and nick_name != "" else "profile1"
-    logger.debug(f"user nick name {res}")
+    result_nick = nick_name if nick_name is not None or nick_name != "" else "profile1"
+    logger.debug(f"user nick name {result_nick}")
     if submitted:
         try:
             save_user_profile(
                 db_path=db_file,
                 user_id=1,
-                nick_name=nick_name if nick_name is not None and nick_name != "" else "profile1",
+                nick_name=result_nick,
                 sex=sex,
                 birth_date=birth_date,
                 height_cm=height_cm,
@@ -655,7 +654,7 @@ def get_user_baseline(
 # Dialog 4: Shows meal suggestions based on monthly activity
 # --------------------------------------------------
 @st.dialog(" ", width="large")
-def generate_meal_recommendations_dialog(db_path, selected_date):
+def generate_meal_recommendations_dialog(db_path, selected_date, env):
        
     st.header(
         f"Daily nutrition menu {selected_date.strftime('%d %B %Y')}"
@@ -701,9 +700,10 @@ def generate_meal_recommendations_dialog(db_path, selected_date):
         column_config={
             "activity_log_id": None,
             "activity_date": None,
+            "user_id": None,
             "major_heading": "Activity Category",
             "activity_description": "Activity",
-            "duration_minutes": "Duration (min)",
+            "duration_minutes": None,
             "weight_kg": "Weight (kg)",
             "met_value": "MET",
             "calories_burned": "Calories (kcal)"
@@ -717,7 +717,8 @@ def generate_meal_recommendations_dialog(db_path, selected_date):
         # Retrieve keyword-based food recommendations
         recommendations = get_meal_recommendations_service(
             db_path,
-            meal_targets
+            meal_targets,
+            env
         )
 
         st.session_state.daily_menu_result = recommendations
@@ -762,15 +763,21 @@ def generate_meal_recommendations_dialog(db_path, selected_date):
                 st.dataframe(
                     meal_df,
                     column_config={
-                        "meal_type": None,
-                        "target_kcal": None,
-                        "product_name": "Product",
-                        "portion_grams": "Portion (g)",
-                        "portion_kcal": "Calories (kcal)",
-                        "portion_proteins": "Protein (g)",
-                        "portion_carbohydrates": "Carbs (g)",
-                        "portion_fat": "Fat (g)",
-                        "calorie_difference": "Difference (kcal)"
+                        "meal_type": None,                            
+                        "product_name": st.column_config.TextColumn(
+                            "Product",
+                            width="large"
+                        ),
+                        "food_group": "Food group",
+                        "product_code": None,
+                        "portion_grams": "Portion (g)",                            
+                        "portion_proteins": "Portion protein (g)",
+                        "portion_carbohydrates": "Portion carbs (g)",
+                        "portion_fat": "Portion fat (g)",
+                        "portion_kcal": "Portion (kcal)",
+                        "target_kcal": "Target (Kcal)",
+                        "calorie_difference": "port - targ",
+                        "food_group_rank": None
                     },
                     hide_index=True,
                     width="stretch"
@@ -867,3 +874,286 @@ def calculate_meal_targets(daily_activities,
     return targets, daily_target
 
 
+@st.dialog("Weekly nutrition menu", width="large")
+def generate_weekly_meal_recommendations_dialog(
+    db_path,
+    selected_date,
+    env
+):
+
+    week_start = selected_date - timedelta(
+        days=selected_date.weekday()
+    )
+
+    week_end = week_start + timedelta(days=6)
+
+    st.header(
+        f"{week_start:%d %B %Y} - "
+        f"{week_end:%d %B %Y}"
+    )
+
+    # Retrieve user profile
+    user_profile = get_first_user_service(db_path)
+
+    if user_profile is None:
+        st.warning(
+            "Please create a user profile first."
+        )
+        return
+
+    # Calculate baseline once
+    baseline_kcal = get_user_baseline(
+        db_path=db_path,
+        user_id=1,
+        activity_factor=SEDENTARY_ACTIVITY_FACTOR
+    )
+
+    # Calculate weekly nutrition targets
+    weekly_targets, weekly_meal_targets = (
+        calculate_weekly_meal_targets(
+            db_path,
+            selected_date,
+            baseline_kcal
+        )
+    )
+
+    # Weekly metrics
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric(
+        "Weekly baseline",
+        f"{weekly_targets['baseline_kcal'].sum():,.0f} kcal"
+    )
+
+    col2.metric(
+        "Exercise calories",
+        f"{weekly_targets['exercise_calories'].sum():,.0f} kcal"
+    )
+
+    col3.metric(
+        "Recommended intake",
+        f"{weekly_targets['daily_target_kcal'].sum():,.0f} kcal"
+    )
+
+    # Display weekly chart
+    st.subheader("Daily meal targets")
+
+    chart_data = weekly_targets.copy()
+
+    chart_data["log_date"] = pd.to_datetime(
+        chart_data["log_date"]
+    ).dt.strftime("%a %d")
+
+    chart = alt.Chart(chart_data).transform_fold(
+        [
+            "breakfast_target",
+            "lunch_target",
+            "dinner_target"
+        ],
+        as_=["meal", "calories"]
+    ).mark_bar().encode(
+        x=alt.X(
+            "log_date:N",
+            title="Day of the week",
+            sort=None,
+            axis=alt.Axis(labelAngle=0)
+        ),
+        y=alt.Y(
+            "calories:Q",
+            title="Recommended calories (kcal)",
+            stack="zero"
+        ),
+        color=alt.Color(
+            "meal:N",
+            title="Meal"
+        )
+    )
+
+    st.altair_chart(chart, width="stretch")
+
+    # Display weekly table
+    st.dataframe(
+        weekly_targets,
+        column_config={
+            "log_date": st.column_config.DateColumn(
+                "Date",
+                format="ddd DD MMM"
+            ),
+            "baseline_kcal": st.column_config.NumberColumn(
+                "Baseline",
+                format="%.0f"
+            ),
+            "exercise_calories": st.column_config.NumberColumn(
+                "Exercise (kcal)",
+                format="%.0f"
+            ),
+            "breakfast_target": None,
+            "lunch_target": None,
+            "dinner_target": None,
+            "daily_target_kcal": st.column_config.NumberColumn(
+                "Daily target",
+                format="%.0f"
+            )
+        },
+        hide_index=True,
+        width="content"
+    )
+
+    st.divider()
+
+    # Select a day for food recommendations
+    st.subheader("Weekly food recommendations")
+
+    recommendation_date = st.selectbox(
+        "Select a day",
+        options=list(weekly_meal_targets.keys()),
+        index=selected_date.weekday(),
+        format_func=lambda d: d.strftime(
+            "%A %d %B"
+        ),
+        key="weekly_recommendation_date"
+    )
+
+    meal_targets = weekly_meal_targets[
+        recommendation_date
+    ]
+
+    try:
+
+        recommendations = get_meal_recommendations_service(
+            db_path,
+            meal_targets,
+            env
+        )
+
+    except Exception:
+        logger.exception(
+            "Error generating weekly meal recommendations"
+        )
+        st.error("An unexpected error occurred")
+        return
+
+    display_meal_recommendations(
+        meal_targets,
+        recommendations
+    )
+
+def display_meal_recommendations(
+    meal_targets,
+    recommendations
+):
+
+    breakfast_tab, lunch_tab, dinner_tab = st.tabs([
+        "🥣 Breakfast (25%)",
+        "🥗 Lunch (35%)",
+        "🍽️ Dinner (40%)"
+    ])
+
+    for tab, meal_type in zip(
+        [breakfast_tab, lunch_tab, dinner_tab],
+        ["Breakfast", "Lunch", "Dinner"]
+    ):
+
+        with tab:
+
+            target = meal_targets.loc[
+                meal_targets["meal_type"] == meal_type,
+                "target_kcal"
+            ].iloc[0]
+
+            st.metric(
+                f"{meal_type} target",
+                f"{target:,.0f} kcal"
+            )
+
+            meal_df = recommendations[
+                recommendations["meal_type"] == meal_type
+            ]
+
+            if meal_df.empty:
+                st.info("No suitable products found.")
+
+            else:
+                st.dataframe(
+                    meal_df,
+                    column_config={
+                        "meal_type": None,
+                        "product_name": st.column_config.TextColumn(
+                            "Product",
+                            width="large"
+                        ),
+                        "food_group": "Food group",
+                        "product_code": None,
+                        "portion_grams": "Portion (g)",
+                        "portion_proteins": "Portion protein (g)",
+                        "portion_carbohydrates": "Portion carbs (g)",
+                        "portion_fat": "Portion fat (g)",
+                        "portion_kcal": "Portion (kcal)",
+                        "target_kcal": "Target (kcal)",
+                        "calorie_difference": "port - targ",
+                        "food_group_rank": None
+                    },
+                    hide_index=True,
+                    width="stretch"
+                )
+
+
+def calculate_weekly_meal_targets(
+    db_path,
+    selected_date,
+    baseline_kcal
+):
+    week_start = selected_date - timedelta(
+        days=selected_date.weekday()
+    )
+
+    weekly_targets = []
+    weekly_meal_targets = {}
+
+    for day_number in range(7):
+
+        current_date = week_start + timedelta(
+            days=day_number
+        )
+
+        daily_activities = load_daily_activities_in_session(
+            db_path,
+            current_date
+        )
+
+        meal_targets, daily_target = calculate_meal_targets(
+            daily_activities,
+            baseline_kcal
+        )
+
+        # Store the original meal targets for recommendations
+        weekly_meal_targets[current_date] = meal_targets
+
+        exercise_calories = (
+            daily_activities["calories_burned"].sum()
+            if not daily_activities.empty
+            else 0.0
+        )
+
+        record = {
+            "log_date": current_date,
+            "baseline_kcal": baseline_kcal,
+            "exercise_calories": exercise_calories,
+            "daily_target_kcal": daily_target
+        }
+
+        # Add Breakfast, Lunch and Dinner targets
+        for _, row in meal_targets.iterrows():
+
+            column_name = (
+                f"{row['meal_type'].lower()}_target"
+            )
+
+            record[column_name] = row["target_kcal"]
+
+        weekly_targets.append(record)
+
+    return (
+        pd.DataFrame(weekly_targets),
+        weekly_meal_targets
+    )

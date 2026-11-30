@@ -108,7 +108,7 @@ if page == "Nutrition & Fitness":
             record_activity_dialog(db_file, env, activities)
     with menu_col:
         if st.button("🍽️ Get menu suggestions", type="primary", key="open_daily_menu_dialog", width="stretch"):        
-            generate_meal_recommendations_dialog(db_file, st.session_state.selected_date)
+            generate_meal_recommendations_dialog(db_file, st.session_state.selected_date, env)
 
     with profile_col:
         if st.button("👤 User Profile", type="primary", key="open_profile_dialog", width="stretch"):
@@ -357,6 +357,7 @@ elif page == "Weekly Energy Balance":
     logger.debug(f"Database file type {type(db_file)}")
     show_energy_balance_dashboard(
         db_file=db_file,
-        user_id=1
+        user_id=1,
+        env=env
     )        
 

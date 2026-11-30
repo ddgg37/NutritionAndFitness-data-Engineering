@@ -1,10 +1,12 @@
 import streamlit as st
 import pandas as pd
 import logging
+import altair as alt
 
 from pathlib import Path
 from datetime import date, timedelta
 from datetime import date
+from src.front_end.app_controller import generate_weekly_meal_recommendations_dialog
 from src.services.energy_balance_service import (
     load_weekly_energy_balance
 )
@@ -13,16 +15,34 @@ logger = logging.getLogger(__name__)
 
 def show_energy_balance_dashboard(
     db_file: str | Path,
-    user_id: int
+    user_id: int,
+    env: str
 ):
 
     st.header("Weekly Nutrition & Exercise")
 
-    selected_date = st.date_input(
-        "Select a week",
-        value=date.today(),
-        key="energy_balance_date"
+    col1, col2 = st.columns(
+        [1, 3],
+        vertical_alignment="bottom"
     )
+
+    with col1:
+        selected_date = st.date_input(
+            "Select a week",
+            value=date.today(),
+            key="energy_balance_date"
+        )
+
+    with col2:
+        if st.button(
+            "🥗 Generate weekly nutrition menu",
+            width="content"
+        ):
+            generate_weekly_meal_recommendations_dialog(
+                db_file,
+                selected_date,
+                env
+            )
 
     week_start = selected_date - timedelta(
         days=selected_date.weekday()
@@ -80,14 +100,14 @@ def show_energy_balance_dashboard(
 
     st.divider()
 
-    st.subheader("Daily Nutrition & Exercise")
+    st.subheader("Weekly Nutrition & Exercise")
 
     chart_data = daily_data.copy()
 
     chart_data["log_date"] = pd.to_datetime(
         chart_data["log_date"]
     )
-
+    
     calendar = pd.date_range(
         start=week_start,
         end=week_end,
@@ -101,26 +121,53 @@ def show_energy_balance_dashboard(
     )
 
     chart_data.index = chart_data.index.strftime("%a %d")
-
+    
     chart_data = chart_data[
-        ["calories_consumed", "exercise_calories"]
+        ["calories_consumed", "exercise_calories"]        
     ].rename(columns={
         "calories_consumed": "Food intake",
         "exercise_calories": "Exercise"
     })
 
-    st.bar_chart(chart_data, stack=False)
 
-    st.subheader("Daily Breakdown")
+    # Convert the index into a column
+    chart_data = chart_data.rename_axis("log_date").reset_index()
 
-    st.dataframe(
-        daily_data,
-        hide_index=True,
-        use_container_width=True
+    # Create Altair chart
+    chart = alt.Chart(chart_data).transform_fold(
+        ["Food intake", "Exercise"],
+        as_=["category", "calories"]
+    ).mark_bar().encode(
+        x=alt.X(
+            "log_date:N",
+            title="Date",
+            sort=chart_data["log_date"].tolist(),
+            axis=alt.Axis(
+                labelAngle=0,
+                labelFontSize=12
+            )
+        ),
+        y=alt.Y(
+            "calories:Q",
+            title="Calories (kcal)"
+        ),
+        color=alt.Color(
+            "category:N",
+            title="Category"
+        ),
+        xOffset="category:N",
+        tooltip=[
+            "log_date:N",
+            "category:N",
+            "calories:Q"
+        ]
     )
+
+    st.altair_chart(chart, width="stretch")
 
     st.caption(
         "Values represent recorded consumption and "
         "exercise only. Missing food records do not "
         "necessarily indicate zero consumption."
     )
+

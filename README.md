@@ -20,7 +20,7 @@
 
 - Run the medallion pipeline and create a duckdb database
 
-`python -m src.RunPipeline [--env dev or prod] [--mode offline or online]`
+`python -m src.RunPipeline [--env dev or prod] [--pipeline_mode offline or online] [--page_size 150] [--max_pages 20]`
 
 - Run the localhost website in port 8501
 

@@ -8,6 +8,7 @@ from src.queries.sql_helper import (
     CREATE_TEMP_TABLE
 )
 from src.exceptions.duckdb_exceptions import DuckDBExceptionHandler
+from config.settings import load_environment
 
 logger = logging.getLogger(__name__)
 
@@ -15,14 +16,15 @@ logger = logging.getLogger(__name__)
 #     Get meal recommendations for the given calories
 #------------------------------------------------
 
-def get_meal_recommendations_service(db_path, meal_targets):
+def get_meal_recommendations_service(db_path, meal_targets, env):
 
+    config = load_environment(env)
+    
     try:
         targets = meal_targets.set_index("meal_type")["target_kcal"]
 
         with duckdb.connect(str(db_path), read_only=True) as conn:
 
-            # 1. Create meal targets
             logger.debug("***CREATE_TEMP_TABLE***")
             conn.execute(CREATE_TEMP_TABLE, [
                 float(targets["Breakfast"]),
@@ -30,14 +32,12 @@ def get_meal_recommendations_service(db_path, meal_targets):
                 float(targets["Dinner"])
             ])
 
-            # 2. Create keyword lookup, 
             # we will assign few meals specific for breakfast lunch and dinner
             conn.execute(
                 "CREATE TEMP VIEW meal_keywords AS "
                 + GET_MEAL_KEYWORDS
             )
 
-            # 3. Find matching products
             #We will search for the keywords in the meal_portions result
             conn.execute(
                 "CREATE TEMP VIEW matching_products AS "
@@ -46,7 +46,14 @@ def get_meal_recommendations_service(db_path, meal_targets):
 
             # 4. Rank recommendations
             return conn.execute(
-                GET_RANKED_RECOMMENDATIONS
+                GET_RANKED_RECOMMENDATIONS,
+                {                     
+                    "max_products_per_meal":
+                        config["max_products_per_meal"],
+
+                    "max_products_per_food_group":
+                        config["max_products_per_food_group"]
+                }
             ).fetchdf()
     except duckdb.Error as exc:
         DuckDBExceptionHandler.handle_exception(exc)

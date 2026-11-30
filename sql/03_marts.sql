@@ -88,35 +88,11 @@ WHERE product_code IS NOT NULL
 -- GOLD 6: Classify food categories into breakfast, lunch and dinner 
 -- ==========================================
 
-CREATE OR REPLACE TABLE marts.meal_category_mapping AS
-SELECT * 
-FROM (
-    VALUES
-        -- Breakfast
-        ('breakfast-cereals', 'Breakfast'),
-        ('porridges', 'Breakfast'),
-        ('yogurts', 'Breakfast'),
-
-        -- Lunch
-        ('sandwiches', 'Lunch'),
-        ('salads', 'Lunch'),
-        ('soups', 'Lunch'),
-
-        -- Dinner
-        ('prepared-meals', 'Dinner'),
-        ('prepared-meals-and-dishes', 'Dinner'),
-        ('ready-meals', 'Dinner'),
-        ('pasta-dishes', 'Dinner'),
-        ('rice-dishes', 'Dinner'),
-        ('meat-dishes', 'Dinner'),
-        ('fish-dishes', 'Dinner'),
-        ('vegetable-dishes', 'Dinner'),
-        ('chicken-dishes', 'Dinner'),
-        ('pizzas', 'Dinner'),
-        ('lasagnes', 'Dinner'),
-        ('curries', 'Dinner'),
-        ('soups', 'Dinner')
-) AS mapping(category, meal_type);
+CREATE TABLE IF NOT EXISTS marts.meal_category_mapping (
+    category VARCHAR NOT NULL,
+    meal_type VARCHAR NOT NULL,
+    PRIMARY KEY (category, meal_type)
+);
 
 
 -- ==========================================
@@ -124,10 +100,11 @@ FROM (
 -- ==========================================
 
 CREATE OR REPLACE VIEW marts.meal_candidates AS
-SELECT DISTINCT
+SELECT
     n.product_code,
     n.product_name,
     m.meal_type,
+    m.category AS food_group,
     n.energy_kcal_100g,
     n.proteins_100g,
     n.carbohydrates_100g,
@@ -149,7 +126,14 @@ JOIN marts.meal_category_mapping m
         lower(m.category)
     )
 WHERE n.energy_kcal_100g > 0
-  AND n.product_name IS NOT NULL;
+  AND n.product_name IS NOT NULL
+QUALIFY ROW_NUMBER() OVER (
+    PARTITION BY
+        n.product_code,
+        m.meal_type
+    ORDER BY
+        m.category
+) = 1;
 
 -- ==========================================
 -- GOLD 9: Meal portions for meal recommendations
@@ -160,6 +144,7 @@ SELECT
     m.product_code,
     m.product_name,
     m.meal_type,
+    m.food_group,
     p.portion_grams,
 
     ROUND(

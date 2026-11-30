@@ -1,11 +1,10 @@
 
 import logging
 import argparse
-import json
 
 from config.logging_config import LoggingConfig
 from src.api.run_nutrition_ingestion import run_nutrition_ingestion
-from src.build_database import build_database
+from src.pipeline.build_database import build_database
 from config.settings import load_environment,PIPELINE_ONLINE_MODE
 
 logger = logging.getLogger(__name__)
@@ -21,7 +20,9 @@ def run_pipeline(
     retrieving new data from Open Food Facts to updating your 
     DuckDB database."""
 
-    logger.debug("Starting pipeline: %s", env)
+    LoggingConfig.setupLogging(env)
+
+    logger.debug(f"Starting pipeline: {env} - {logger.getEffectiveLevel()}")
 
     config = load_environment(env)
 
@@ -33,30 +34,21 @@ def run_pipeline(
 
     logger.warning(f"Running mode {pipeline_mode}")
 
-    logger.debug("Before connectiong online modev in pipeline")
+    logger.debug(f"Before connectiong {pipeline_mode} mode in pipeline")
     if pipeline_mode==PIPELINE_ONLINE_MODE:
-        meal_categories = config["meal_categories"]
-        meal_categories_json =  json.loads(meal_categories)
 
-        print(f"--- {type(meal_categories_json)}")
-        for meal_type, categories in meal_categories_json.items():
-            
-            for category in categories:
-                logger.debug(f"Importing Meal type {meal_type} - {category}")
-                # Step 1: Retrieve API data and save JSON
-                json_path = run_nutrition_ingestion(
-                    env,
-                    category,
-                    page_size,
-                    max_pages
-                )
+        json_path = run_nutrition_ingestion(
+            env,            
+            page_size,
+            max_pages
+        )
 
-                if json_path is None:
-                    logger.warning("No JSON generated. Pipeline stopped.")
-                    return
+        if json_path is None:
+            logger.warning("No JSON generated. Pipeline stopped.")
+            return
 
     logger.debug("Building Database")
-    # Step 2: Update DuckDB
+
     build_database(env)
 
     logger.debug("Pipeline completed successfully")
@@ -94,10 +86,6 @@ def main():
     )
 
     args = parser.parse_args()
-
-    LoggingConfig.setupLogging(args.env)
-
-    logger.debug(f"Starting main {args}")
 
     run_pipeline(
         env=args.env,

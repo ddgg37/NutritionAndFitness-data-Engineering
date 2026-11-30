@@ -46,6 +46,8 @@ GET_MATCHING_PRODUCTS = """
     SELECT DISTINCT
         p.meal_type,
         p.product_name,
+        p.product_code,
+        p.food_group,
         p.portion_grams,
         p.portion_kcal,
         p.portion_proteins,
@@ -62,35 +64,72 @@ GET_MATCHING_PRODUCTS = """
 
 #Final meal suggestion result combined from matching_products and meal_keywords
 GET_RANKED_RECOMMENDATIONS = """
-    SELECT
-        t.meal_type,
-        t.target_kcal,
-        p.product_name,
-        p.portion_grams,
-        p.portion_kcal,
-        p.portion_proteins,
-        p.portion_carbohydrates,
-        p.portion_fat,
-        ABS(t.target_kcal - p.portion_kcal) AS calorie_difference
-    FROM meal_targets t
-    JOIN matching_products p
-        ON t.meal_type = p.meal_type
-    QUALIFY ROW_NUMBER() OVER (
-        PARTITION BY t.meal_type
-        ORDER BY
-            ABS(t.target_kcal - p.portion_kcal),
+    WITH ranked_products AS (
+        SELECT
+            t.meal_type,            
             p.product_name,
-            p.portion_grams
-    ) <= 5
+            p.product_code,
+            p.food_group,
+            p.portion_grams,            
+            p.portion_proteins,
+            p.portion_carbohydrates, 
+            p.portion_fat,
+            p.portion_kcal,
+            t.target_kcal,            
+            ABS(t.target_kcal - p.portion_kcal)
+                AS calorie_difference
+        FROM meal_targets t
+        JOIN matching_products p
+            ON t.meal_type = p.meal_type
+        QUALIFY ROW_NUMBER() OVER (
+            PARTITION BY
+                t.meal_type,
+                p.product_code
+            ORDER BY
+                ABS(t.target_kcal - p.portion_kcal),
+                p.portion_grams
+        ) = 1
+    ),
+
+    ranked_food_groups AS (
+        SELECT
+            *,
+            ROW_NUMBER() OVER (
+                PARTITION BY meal_type, food_group
+                ORDER BY
+                    calorie_difference,
+                    product_name,
+                    product_code
+            ) AS food_group_rank
+        FROM ranked_products
+    ),
+
+    filtered_food_groups AS (
+        SELECT *
+        FROM ranked_food_groups
+        WHERE food_group_rank <= $max_products_per_food_group
+    )
+
+    SELECT *
+    FROM filtered_food_groups
+    QUALIFY ROW_NUMBER() OVER (
+        PARTITION BY meal_type
+        ORDER BY
+            food_group_rank,
+            calorie_difference,
+            product_name,
+            product_code
+    ) <= $max_products_per_meal
+
     ORDER BY
-        CASE t.meal_type
+        CASE meal_type
             WHEN 'Breakfast' THEN 1
             WHEN 'Lunch' THEN 2
             WHEN 'Dinner' THEN 3
         END,
+        food_group_rank,
         calorie_difference,
-        p.product_name,
-        p.portion_grams
+        product_name
 """
 
 GET_ACTIVITY_FITNESS_INFORMATION = """

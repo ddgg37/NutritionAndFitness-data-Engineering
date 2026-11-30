@@ -1,4 +1,6 @@
 
+import os
+
 from pathlib import Path
 from dotenv import dotenv_values
 
@@ -48,7 +50,9 @@ def load_environment(env: str) -> dict:
         "page_size": config.get("PAGE_SIZE"),
         "request_delay": config.get("REQUEST_DELAY"),
         "max_retries": config.get("MAX_RETRIES"),
-        "meal_categories": config.get("MEAL_CATEGORIES")
+        "meal_categories": config.get("MEAL_CATEGORIES"),
+        "max_products_per_meal": config.get("MAX_PRODUCTS_PER_MEAL"),
+        "max_products_per_food_group": config.get("MAX_PRODUCTS_PER_FOOD_GROUP")                
     }
 
 SQL_FILES = [
@@ -63,3 +67,5 @@ SQL_FILES = [
 ]
 
 DB_PATH = PROJECT_ROOT / "data/database"
+
+LOG_FILE = PROJECT_ROOT / "logs/nutrition_fitness.log"

@@ -4,6 +4,7 @@ import requests
 
 from config.settings import load_environment
 from src.exceptions.api_exceptions import ApiException
+from config.logging_config import LoggingConfig
 
 logger = logging.getLogger(__name__)
 
@@ -45,7 +46,7 @@ def fetch_products(
         ]
 
     params = {
-        #"countries_tags_en": "united-kingdom",
+        "countries_tags_en": "united-kingdom",
         "categories_tags_en": category,
         "page_size": page_size,
         "fields": ",".join(fields)
@@ -133,7 +134,6 @@ def fetch_products(
             })
 
         # Respect production search rate limits
-        if env == "prod" and page < max_pages:
-            time.sleep(7)
+        time.sleep(request_delay * (2 ** (attempt - 1)))
 
     return all_products

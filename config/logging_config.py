@@ -1,5 +1,8 @@
 import logging
 
+from config.settings import LOG_FILE
+from logging.handlers import RotatingFileHandler
+
 class LoggingConfig:
     """This class provides a centralised logging functionality"""
 
@@ -8,7 +11,7 @@ class LoggingConfig:
         if env.lower() == "dev":
             return logging.DEBUG
 
-        return logging.INFO
+        return logging.DEBUG
 
 
     @staticmethod
@@ -19,4 +22,30 @@ class LoggingConfig:
             datefmt="%Y-%m-%d %H:%M:%S"
         )
 
-    
+        formatter = logging.Formatter(
+            "%(asctime)s - %(levelname)s - %(name)s - %(message)s"
+        )
+
+        # Console handler
+        console_handler = logging.StreamHandler()
+        console_handler.setFormatter(formatter)
+
+        # Rotating file handler
+        file_handler = RotatingFileHandler(
+            LOG_FILE,
+            maxBytes=5 * 1024 * 1024,
+            backupCount=5,
+            encoding="utf-8"
+        )    
+
+        file_handler.setFormatter(formatter)
+
+        # Root logger configuration
+        logging.basicConfig(
+            level=LoggingConfig.get_logging_level(env),
+            handlers=[
+                console_handler,
+                file_handler
+            ],
+            force=True
+        )

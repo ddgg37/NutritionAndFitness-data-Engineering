@@ -20,15 +20,15 @@
 
 - Run the medallion pipeline and create a duckdb database
 
-`python -m src.RunPipeline [--env dev or prod] [--pipeline_mode offline or online] [--page_size 150] [--max_pages 20]`
+  `python -m src.RunPipeline [--env dev or prod] [--pipeline_mode offline or online] [--page_size 150] [--max_pages 20]`
 
 - Run the localhost website in port 8501
 
-`python -m streamlit run src/front_end/app.py`
+  `python -m streamlit run src/front_end/app.py`
 
 - Run all test cases
 
-`python -m pytest`
+  `python -m pytest`
 
 - Create Duckdb database without connecting online API
 
@@ -37,8 +37,6 @@
 - Create Duckdb database connecting online API and overwriting existing json files
 
   `python -m src.run_pipleline [-env dev or prod] [-mode online]`
-
-
 
 <h3 align="center">Sources</h3>
 
@@ -101,13 +99,13 @@
 
 &nbsp;&nbsp;The principal page shows:
 
-&nbsp;&nbsp;- Calendar with number of activities each day
+- Calendar with number of activities each day
 
-&nbsp;&nbsp;- Activities in the selected day, by default the day of today
+- Activities in the selected day, by default the day of today
 
-&nbsp;&nbsp;- Monthly activities summary
+- Monthly activities summary
 
-&nbsp;&nbsp;- Chart with monthly activities for better visual clarity
+- Chart with monthly activities for better visual clarity
 
 ![Nutrition & Fitness Dashboard](screenshots/mainpage.png)
 
@@ -147,11 +145,11 @@
 
 &nbsp;&nbsp;Recommendations are organised into three daily meals:
 
-&nbsp;&nbsp;- Breakfast: Approximately 25% of daily calorie requirements.
+- Breakfast: Approximately 25% of daily calorie requirements.
 
-&nbsp;&nbsp;- Lunch: Approximately 35% of daily calorie requirements.
+- Lunch: Approximately 35% of daily calorie requirements.
 
-&nbsp;&nbsp;- Dinner: Approximately 40% of daily calorie requirements.
+- Dinner: Approximately 40% of daily calorie requirements.
 
 &nbsp;&nbsp;Explore the recommended foods and their nutritional values, including calories, proteins, carbohydrates and fats.
 
@@ -171,16 +169,16 @@ Note: Calorie expenditure and meal recommendations are estimates intended for ge
 
 &nbsp;&nbsp;To be able to calculate the amount of energy we burn we need first to know the daily energy we consume without doing any activity.
 
-&nbsp;&nbsp;- BMR (Basal Metabolic Rate) is the minimum energy your body needs to maintain vital functions like breathing, blood circulation, or brain function. This is the **baseline** value.
-&nbsp;&nbsp;- The activity factor is based on a sedentary activity (1.2).
-&nbsp;&nbsp;- MET is the estimation of burned energy when doing an activity
-&nbsp;&nbsp;- The recommended calories we calculate are: Recommended calories = BMR* 1.2) + Net exercise calories
+- BMR (Basal Metabolic Rate) is the minimum energy your body needs to maintain vital functions like breathing, blood circulation, or brain function. This is the **baseline** value.
+- The activity factor is based on a sedentary activity (1.2).
+- MET is the estimation of burned energy when doing an activity
+- The recommended calories we calculate are: Recommended calories = BMR* 1.2) + Net exercise calories
 
 <h3 align="center">Project structure</h3>
 
 &nbsp;&nbsp;The project is organised into several main directories:
 
-&nbsp;&nbsp;- config/ — Contains application settings, database configurations and logging management.
+- config/ — Contains application settings, database configurations and logging management.
 
 &nbsp;&nbsp;- src/ — Contains the core Python code, including API integration, PDF data extraction, activity tracking, user profile management, database conversion and meal recommendation services.
 

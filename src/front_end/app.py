@@ -43,11 +43,12 @@ st.set_page_config(
 
 loading_message_title()
 
-env = st.sidebar.selectbox(
+env = st.sidebar.radio(
     "Environment",
-    ["dev", "prod"],
-    index=0
+    ["dev", "prod"]
 )
+
+st.sidebar.divider()
 
 page = st.sidebar.radio(
     "Navigation",

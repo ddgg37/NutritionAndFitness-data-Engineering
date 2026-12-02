@@ -8,7 +8,7 @@
 
 <h3 align="center">How does it work</h3>
 
-&nbsp;&nbsp;Users can then record their physical activities, including running, cycling, swimming and other exercises. By selecting an activity and entering its duration, the application estimates the calories burned using recognised physical activity intensity values (METs). Recorded activities are stored and displayed in an interactive calendar, allowing users to review their exercise history and monitor daily and monthly activity totals.
+&nbsp;&nbsp;Users can record their physical activities, including running, cycling, swimming and other exercises. By selecting an activity and entering its duration, the application estimates the calories burned using recognised physical activity intensity values (Metabolic Equivalent of Task. MET). Recorded activities are stored and displayed in an interactive calendar, allowing users to review their exercise history and monitor daily and monthly activity totals.
 
 &nbsp;&nbsp;One of the application's main features is its personalised daily meal recommendation system. Using nutritional information from the Open Food Facts database, the application identifies suitable food products and calculates recommended portion sizes based on the user's estimated energy requirements and calories burned during exercise.
 
@@ -32,11 +32,14 @@
 
 <h3 align="center">Sources</h3>
 
-&nbsp;&nbsp;The Nutrition & Fitness application integrates information from two main publicly available data sources: the Open Food Facts API and the Compendium of Physical Activities.
+&nbsp;&nbsp;The Nutrition & Fitness application integrates information from two main publicly available data sources: 
+
+- Open Food Facts API.
+- Compendium of Physical Activities.
 
 &nbsp;&nbsp;Open Food Facts is an open, collaborative database containing nutritional information about food products from around the world. Its data is contributed by consumers, manufacturers and other organisations.
 
-&nbsp;&nbsp;The application retrieves food product information through the Open Food Facts REST API, including:
+&nbsp;&nbsp;The application retrieves food product information through the **Open Food Facts REST API**, including:
 
 - **Product information:** Product name, brand and food category.
 
@@ -50,7 +53,7 @@
 
 &nbsp;&nbsp;Each activity is associated with a Metabolic Equivalent of Task (MET) value, which represents its energy intensity relative to resting metabolic expenditure.
 
-&nbsp;&nbsp;The application extracts and processes the following information from the Compendium:
+&nbsp;&nbsp;The application extracts and processes the following information, from a downloaded pdf data, from the Compendium:
 
 - **Activity code:** A unique identifier assigned to each physical activity.
 
@@ -63,8 +66,6 @@
 <h3 align="center">How data work together</h3>
 
 &nbsp;&nbsp;The application combines both datasets to establish a connection between physical activity and nutritional requirements.
-
-&nbsp;&nbsp;The Compendium provides the information needed to estimate exercise-related calorie expenditure, while Open Food Facts provides nutritional information about food products.
 
 <h4 align="center">Open Food Facts API</h4>
 
@@ -86,23 +87,39 @@
 
 <h3 align="center">Nutrition & Fitness app user guide</h3>
 
-&nbsp;&nbsp;The Nutrition & Fitness application helps users track physical activities, estimate calories burned during exercise and discover personalised meal recommendations based on their daily energy requirements.
+&nbsp;&nbsp;The **Nutrition & Fitness** application helps users track physical activities, estimate calories burned during exercise and discover personalised meal recommendations based on their daily energy requirements.
+
+&nbsp;&nbsp;The principal page shows:
+
+&nbsp;&nbsp;- Calendar with number of activities each day
+
+&nbsp;&nbsp;- Activities in the selected day, by default the day of today
+
+&nbsp;&nbsp;- Monthly activities summary
+
+&nbsp;&nbsp;- Chart with monthly activities for better visual clarity
 
 ![Nutrition & Fitness Dashboard](screenshots/mainpage.png)
 
-<h5 align="left">1. Create Your Personal Profile</h5>
+<h4 align="center">1. Left hand side panel</h4>
+
+This panel will show you the environment you are connected to and the way to navigate between the main page and the weekly energy page
+
+![Left panel](screenshots/sidebar.png)
+
+<h4 align="left">2. Create Your Personal Profile</h4>
 
 &nbsp;&nbsp;Start by entering your personal information, including your date of birth, sex, height, weight and activity level. The application uses this information to estimate your daily calorie requirements.
 
 ![Profile](screenshots/profile.png)
 
-<h5 align="left">2. Record Your Physical Activities</h5>
+<h4 align="left">3. Record Your Physical Activities</h4>
 
 Select an activity from the available exercise categories, such as running, cycling, swimming or walking. Enter the duration of your exercise. Save the activity to add it to your exercise history.
 
 ![Record activity](screenshots/recordactivity.png)
 
-<h5 align="left">3. Explore Your Activity Calendar</h5>
+<h4 align="left">4. Explore Your Activity Calendar</h4>
 
 The interactive calendar provides an overview of your recorded physical activities.
 
@@ -110,7 +127,7 @@ Navigate between months to review your exercise history, select a date to view i
 
 ![Activity calendar](screenshots/calendar.png)
 
-<h5 align="left">4. Generate Your Daily Nutrition Menu</h5>
+<h4 align="left">5. Generate Your Daily Nutrition Menu</h4>
 
 The application generates personalised food recommendations based on your profile and exercise information.
 
@@ -130,7 +147,7 @@ Explore the recommended foods and their nutritional values, including calories, 
 
 The suggested portion sizes help you understand how different food products contribute to your estimated daily energy requirements.
 
-<h5 align="left">6. Monitor Your Progress</h5>
+<h4 align="left">6. Monitor Your Progress</h4>
 
 You can build a personal exercise history:
 

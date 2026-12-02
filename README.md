@@ -180,23 +180,23 @@ Note: Calorie expenditure and meal recommendations are estimates intended for ge
 
 - config/ — Contains application settings, database configurations and logging management.
 
-&nbsp;&nbsp;- src/ — Contains the core Python code, including API integration, PDF data extraction, activity tracking, user profile management, database conversion and meal recommendation services.
+- src/ — Contains the core Python code, including API integration, PDF data extraction, activity tracking, user profile management, database conversion and meal recommendation services.
 
-&nbsp;&nbsp;- src/frontend/ — Contains the **Streamlit** user interface and application controller, responsible for user interactions and displaying information.
+- src/frontend/ — Contains the **Streamlit** user interface and application controller, responsible for user interactions and displaying information.
 
-&nbsp;&nbsp;- src/services/ — Implements business logic and database operations used by the application.
+- src/services/ — Implements business logic and database operations used by the application.
 
-&nbsp;&nbsp;- src/queries/ — Stores SQL queries used by the Python services.
+- src/queries/ — Stores SQL queries used by the Python services.
 
-&nbsp;&nbsp;- sql/ — Contains SQL scripts for creating **database schemas**, tables and views, including the **Bronze, Silver and Gold transformation layers**.
+- sql/ — Contains SQL scripts for creating **database schemas**, tables and views, including the **Bronze, Silver and Gold transformation layers**.
 
-&nbsp;&nbsp;- data/ — Stores source **Duckdb datasets** and extracted JSON files containing nutritional and physical activity information.
+- data/ — Stores source **Duckdb datasets** and extracted JSON files containing nutritional and physical activity information.
 
-&nbsp;&nbsp;- tests/ — Contains automated **Pytest** tests to validate data transformations, database operations and application functionality.
+- tests/ — Contains automated **Pytest** tests to validate data transformations, database operations and application functionality.
 
 &nbsp;&nbsp;**Flow:** app → controller → services → DuckDB
 
-&nbsp;&nbsp;- Two environments: **dev** and **prod**. Environment settings can be found in **.env.dev** and **.env.prod**
+- Two environments: **dev** and **prod**. Environment settings can be found in **.env.dev** and **.env.prod**
 
 
 <h3 align="center">Setup a small Data Warehouse</h3>

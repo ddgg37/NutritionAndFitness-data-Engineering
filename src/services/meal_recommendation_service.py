@@ -1,6 +1,7 @@
 import duckdb
 import logging
 
+from pathlib import Path
 from src.queries.sql_helper import (
     GET_MEAL_KEYWORDS, 
     GET_MATCHING_PRODUCTS, 
@@ -16,7 +17,7 @@ logger = logging.getLogger(__name__)
 #     Get meal recommendations for the given calories
 #------------------------------------------------
 
-def get_meal_recommendations_service(db_path, meal_targets, env):
+def get_meal_recommendations_service(db_path: str | Path, meal_targets, env):
 
     config = load_environment(env)
     

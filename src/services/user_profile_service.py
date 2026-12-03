@@ -1,6 +1,7 @@
 import logging
 import duckdb
 
+from pathlib import Path
 from src.exceptions.duckdb_exceptions import DuckDBExceptionHandler
 from datetime import date
 from src.queries.sql_helper import (
@@ -12,7 +13,7 @@ from src.queries.sql_helper import (
 
 logger = logging.getLogger(__name__)
 
-def get_first_user_service(db_path):
+def get_first_user_service(db_path: str | Path):
 
     try:    
         with duckdb.connect(str(db_path)) as conn:
@@ -32,7 +33,9 @@ def get_first_user_service(db_path):
         DuckDBExceptionHandler.handle_exception(exc)
         raise  
 
-def get_user_profile_service(db_path, user_id: int):
+def get_user_profile_service(db_path: str | Path, 
+                             user_id: int
+                             ):
 
     try:
         with duckdb.connect(str(db_path)) as conn:
@@ -59,7 +62,7 @@ def get_user_profile_service(db_path, user_id: int):
 #------------------------------------------------
 
 def save_user_profile(
-    db_path,    
+    db_path: str | Path,    
     user_id: int,
     nick_name,
     sex: str,
@@ -84,7 +87,7 @@ def save_user_profile(
         raise    
 
 def get_user_baseline_service(
-    db_path,
+    db_path: str | Path,
     user_id: int,
     activity_factor: float = 1.2
 ) -> float | None:
@@ -105,7 +108,9 @@ def get_user_baseline_service(
         DuckDBExceptionHandler.handle_exception(exc)
         raise
 
-def get_selected_month_exercise_service(db_path, selected_date: date) -> dict:
+def get_selected_month_exercise_service(db_path: str | Path, 
+                                        selected_date: date
+                                        ) -> dict:
     """Return saved exercise totals for the selected month, including empty months."""
 
     try:

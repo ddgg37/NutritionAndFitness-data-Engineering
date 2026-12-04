@@ -15,4 +15,4 @@ data/database
 #Python generated files
 **/__pycache__/
 
-logs/*
+/logs/*

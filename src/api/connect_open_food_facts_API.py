@@ -4,7 +4,6 @@ import requests
 
 from config.settings import load_environment
 from src.exceptions.api_exceptions import ApiException
-from config.logging_config import LoggingConfig
 
 logger = logging.getLogger(__name__)
 

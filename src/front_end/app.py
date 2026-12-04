@@ -3,7 +3,7 @@ import logging
 import streamlit as st
 
 from datetime import date
-from config.logging_config import LoggingConfig
+from config.logging_config import logging_config
 from src.front_end.app_controller import (load_daily_activities_in_session,
                                           duckdb_path,                                          
                                           loading_message_title,                                          
@@ -27,7 +27,7 @@ else:
         ["dev", "prod"]
     )
 
-LoggingConfig.setupLogging(env)
+logging_config.setup_logging(env)
 logger = logging.getLogger(__name__)
 
 logger.info(f"Loading environment: {env} - deployment: {deployment}")

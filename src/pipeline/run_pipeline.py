@@ -2,7 +2,7 @@
 import logging
 import argparse
 
-from config.logging_config import LoggingConfig
+from config.logging_config import logging_config
 from src.api.run_nutrition_ingestion import run_nutrition_ingestion
 from src.pipeline.build_database import build_database
 from config.settings import load_environment,PIPELINE_ONLINE_MODE
@@ -20,7 +20,7 @@ def run_pipeline(
     retrieving new data from Open Food Facts to updating your 
     DuckDB database."""
 
-    LoggingConfig.setupLogging(env)
+    logging_config.setup_logging(env)
 
     logger.debug(f"Starting pipeline: {env} - {logger.getEffectiveLevel()}")
 

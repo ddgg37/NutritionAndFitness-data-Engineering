@@ -3,7 +3,7 @@ import logging
 from config.settings import LOG_FILE
 from logging.handlers import RotatingFileHandler
 
-class LoggingConfig:
+class logging_config:
     """This class provides a centralised logging functionality"""
 
     @staticmethod
@@ -15,9 +15,9 @@ class LoggingConfig:
 
 
     @staticmethod
-    def setupLogging(env):
+    def setup_logging(env):
         logging.basicConfig(
-            level=LoggingConfig.get_logging_level(env),
+            level=logging_config.get_logging_level(env),
             format="%(asctime)s - %(levelname)s - %(name)s - %(message)s",
             datefmt="%Y-%m-%d %H:%M:%S"
         )
@@ -42,7 +42,7 @@ class LoggingConfig:
 
         # Root logger configuration
         logging.basicConfig(
-            level=LoggingConfig.get_logging_level(env),
+            level=logging_config.get_logging_level(env),
             handlers=[
                 console_handler,
                 file_handler

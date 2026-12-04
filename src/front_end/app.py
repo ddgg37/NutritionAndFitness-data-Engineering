@@ -1,7 +1,10 @@
 import os
 import logging
 import streamlit as st
+import sys
+import streamlit as st
 
+from pathlib import Path
 from datetime import date
 from config.logging_config import logging_config
 from src.front_end.app_controller import (load_daily_activities_in_session,
@@ -16,6 +19,11 @@ from src.front_end.app_controller import (load_daily_activities_in_session,
 from src.front_end.energy_balance_controller import (
     show_energy_balance_dashboard
 )
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 deployment = os.getenv("DEPLOYMENT", "local")
 

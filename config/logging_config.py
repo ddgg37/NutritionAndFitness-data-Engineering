@@ -31,6 +31,8 @@ class logging_config:
         console_handler = logging.StreamHandler()
         console_handler.setFormatter(formatter)
 
+        LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
+
         # Rotating file handler
         file_handler = RotatingFileHandler(
             LOG_FILE,

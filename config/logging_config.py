@@ -6,7 +6,7 @@ from logging.handlers import RotatingFileHandler
 class logging_config:
     """This class provides a centralised logging functionality"""
 
-    @staticmethod
+    #@staticmethod
     def get_logging_level(env: str) -> int:
         if env.lower() == "dev":
             return logging.DEBUG
@@ -14,7 +14,7 @@ class logging_config:
         return logging.DEBUG
 
 
-    @staticmethod
+    #@staticmethod
     def setup_logging(env):
         logging.basicConfig(
             level=logging_config.get_logging_level(env),

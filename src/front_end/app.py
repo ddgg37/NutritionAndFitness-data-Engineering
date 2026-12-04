@@ -16,10 +16,10 @@ if str(PROJECT_ROOT) not in sys.path:
 print(f"Project root: {PROJECT_ROOT}")
 print(f"Config exists: {(PROJECT_ROOT / 'config').exists()}")
 print(f"Logging module exists: "
-      f"{(PROJECT_ROOT / 'config/logging_config.py').exists()}")
+      f"{(PROJECT_ROOT / 'config/LoggingConfig.py').exists()}")
 print(f"Python paths: {sys.path}")
 
-from config.logging_config import logging_config
+from config.logging_config import LoggingConfig
 from src.front_end.app_controller import (load_daily_activities_in_session,
                                           duckdb_path,                                          
                                           loading_message_title,                                          
@@ -43,7 +43,7 @@ else:
         ["dev", "prod"]
     )
 
-logging_config.setup_logging(env)
+LoggingConfig.setup_logging(env)
 logger = logging.getLogger(__name__)
 
 logger.info(f"Loading environment: {env} - deployment: {deployment}")

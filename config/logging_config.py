@@ -1,12 +1,13 @@
 import logging
+from pathlib import Path
 
 from config.settings import LOG_FILE
 from logging.handlers import RotatingFileHandler
 
-class logging_config:
+class LoggingConfig:
     """This class provides a centralised logging functionality"""
 
-    #@staticmethod
+    @staticmethod
     def get_logging_level(env: str) -> int:
         if env.lower() == "dev":
             return logging.DEBUG
@@ -14,10 +15,10 @@ class logging_config:
         return logging.DEBUG
 
 
-    #@staticmethod
+    @staticmethod
     def setup_logging(env):
         logging.basicConfig(
-            level=logging_config.get_logging_level(env),
+            level=LoggingConfig.get_logging_level(env),
             format="%(asctime)s - %(levelname)s - %(name)s - %(message)s",
             datefmt="%Y-%m-%d %H:%M:%S"
         )
@@ -42,7 +43,7 @@ class logging_config:
 
         # Root logger configuration
         logging.basicConfig(
-            level=logging_config.get_logging_level(env),
+            level=LoggingConfig.get_logging_level(env),
             handlers=[
                 console_handler,
                 file_handler

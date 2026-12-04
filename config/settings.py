@@ -6,7 +6,7 @@ from dotenv import dotenv_values
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-DEPLOYMENT="local" #local or cloud
+DEPLOYMENT="cloud" #local or cloud
 
 # Pipeline configuration online or offline
 PIPELINE_ONLINE_MODE = "online" 

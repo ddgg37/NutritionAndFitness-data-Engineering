@@ -13,15 +13,24 @@ from src.front_end.app_controller import (load_daily_activities_in_session,
                                           calendarChartAndSummaries
                                           )
 
-from config.settings import (
-    DEPLOYMENT
-)
-
 from src.front_end.energy_balance_controller import (
     show_energy_balance_dashboard
 )
 
+deployment = os.getenv("DEPLOYMENT", "local")
+
+if deployment == "cloud":    
+    env = "prod"
+else:
+    env = st.sidebar.radio(
+        "Environment",
+        ["dev", "prod"]
+    )
+
+LoggingConfig.setupLogging(env)
 logger = logging.getLogger(__name__)
+
+logger.info(f"Loading environment: {env} - deployment: {deployment}")
 
 st.set_page_config(
     page_title="Nutrition & Fitness",
@@ -46,17 +55,6 @@ st.markdown("""
 
 loading_message_title()
 
-
-if DEPLOYMENT == "cloud":    
-    env = "prod"
-else:
-    env = st.sidebar.radio(
-        "Environment",
-        ["dev", "prod"]
-    )
-
-logger.info(f"Loading environment: {env} - deployment: {DEPLOYMENT}")
-
 st.sidebar.divider()
 
 page = st.sidebar.radio(
@@ -66,9 +64,6 @@ page = st.sidebar.radio(
         "Weekly Energy Balance"
     ]
 )
-
-LoggingConfig.setupLogging(env)
-logger = logging.getLogger(__name__)
 
 db_file = duckdb_path(env)
 logger.debug(f"Database file {db_file}")

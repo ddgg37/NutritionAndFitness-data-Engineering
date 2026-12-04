@@ -2,8 +2,12 @@
 #.vscode/
 NutritionAndFitness-data-Engineering.code-workspace
 
-#environment
-#.env.*
+#environment URLs and credentials
+.env.dev.secrets
+.env.prod.secrets
+
+#streamlit
+.streamlit/secrets.toml
 
 #Data folder with duckdb files 
 data/database

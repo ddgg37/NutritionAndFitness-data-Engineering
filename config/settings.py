@@ -1,12 +1,12 @@
 
-import os
-
 from pathlib import Path
 from dotenv import dotenv_values
 
 """Centralised config file for constants"""
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+DEPLOYMENT="local" #local or cloud
 
 # Pipeline configuration online or offline
 PIPELINE_ONLINE_MODE = "online" 
@@ -27,22 +27,31 @@ def load_environment(env: str) -> dict:
             f"Environment file not found: {env_file}"
         )
 
+    env_secret_file = PROJECT_ROOT / f".env.{env}.secrets"
+
+    if not env_secret_file.is_file():
+        raise FileNotFoundError(
+            f"Environment file not found: {env_secret_file}"
+        )
+
+
     config = dotenv_values(env_file)
+    config_secret = dotenv_values(env_secret_file)
 
     for key in ("API_URL", "API_USER_AGENT"):
-        if not config.get(key):
+        if not config_secret.get(key):
             raise ValueError(f"Missing {key} in {env_file.name}")
 
     if env == "dev":
         for key in ("API_USERNAME", "API_PASSWORD"):
-            if not config.get(key):
+            if not config_secret.get(key):
                 raise ValueError(f"Missing {key} in {env_file.name}")
 
     return {
-        "api_url": config["API_URL"],
-        "api_user_agent": config["API_USER_AGENT"],
-        "api_username": config.get("API_USERNAME"),
-        "api_password": config.get("API_PASSWORD"),
+        "api_url": config_secret["API_URL"],
+        "api_user_agent": config_secret["API_USER_AGENT"],
+        "api_username": config_secret.get("API_USERNAME"),
+        "api_password": config_secret.get("API_PASSWORD"),
         "ofoods_json_path": config.get("OFOODS_JSON_PATH"),
         "compendium_json_path": config.get("COMPENDIUM_JSON_PATH"),
         "category": config.get("CATEGORY"),

@@ -1,27 +1,27 @@
-
+import os
 import logging
 import streamlit as st
 
 from datetime import date
 from config.logging_config import LoggingConfig
-from src.front_end.app_controller import (monthly_activity_summary,
-                                          calendar_navigation,                                          
-                                          load_daily_activities_in_session,
+from src.front_end.app_controller import (load_daily_activities_in_session,
                                           duckdb_path,                                          
                                           loading_message_title,                                          
                                           get_all_compendium_activities,
                                           select_day,
-                                          render_calendar,
-                                          monthly_daily_activity_summary,
-                                          daily_activity_summary,
-                                          right_hand_chart,
                                           display_action_buttons,
                                           calendarChartAndSummaries
                                           )
 
+from config.settings import (
+    DEPLOYMENT
+)
+
 from src.front_end.energy_balance_controller import (
     show_energy_balance_dashboard
 )
+
+logger = logging.getLogger(__name__)
 
 st.set_page_config(
     page_title="Nutrition & Fitness",
@@ -46,10 +46,16 @@ st.markdown("""
 
 loading_message_title()
 
-env = st.sidebar.radio(
-    "Environment",
-    ["dev", "prod"]
-)
+
+if DEPLOYMENT == "cloud":    
+    env = "prod"
+else:
+    env = st.sidebar.radio(
+        "Environment",
+        ["dev", "prod"]
+    )
+
+logger.info(f"Loading environment: {env} - deployment: {DEPLOYMENT}")
 
 st.sidebar.divider()
 

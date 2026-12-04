@@ -16,7 +16,7 @@ if str(PROJECT_ROOT) not in sys.path:
 print(f"Project root: {PROJECT_ROOT}")
 print(f"Config exists: {(PROJECT_ROOT / 'config').exists()}")
 print(f"Logging module exists: "
-      f"{(PROJECT_ROOT / 'config/LoggingConfig.py').exists()}")
+      f"{(PROJECT_ROOT / 'config/logging_config.py').exists()}")
 print(f"Python paths: {sys.path}")
 
 from config.logging_config import LoggingConfig

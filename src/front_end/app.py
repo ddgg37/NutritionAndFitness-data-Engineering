@@ -35,6 +35,11 @@ from src.front_end.energy_balance_controller import (
 )
 
 deployment = os.getenv("DEPLOYMENT", "local")
+
+try:
+    deployment = st.secrets.get("DEPLOYMENT", deployment)
+except FileNotFoundError:
+    pass
 env = select_environment(deployment)
 
 logging_config.setup_logging(env)

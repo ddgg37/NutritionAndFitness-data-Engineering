@@ -1488,7 +1488,7 @@ def initialise_database(env: str, db_file: Path, project_root: Path):
             [
                 sys.executable,
                 "-m",
-                "src.run_pipeline",
+                "src.pipeline.run_pipeline",
                 "--env",
                 env,
                 "--pipeline_mode",
@@ -1507,7 +1507,7 @@ def initialise_database(env: str, db_file: Path, project_root: Path):
         logger.error("Pipeline exit code: %s", exc.returncode)
         logger.error("Pipeline output:\n%s", exc.stdout)
         logger.error("Pipeline error:\n%s", exc.stderr)
-        
+
 def select_environment(deployment) -> str:   
 
     if deployment == "cloud":

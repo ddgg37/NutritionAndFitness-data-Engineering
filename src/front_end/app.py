@@ -35,7 +35,7 @@ from src.front_end.energy_balance_controller import (
 )
 
 deployment = os.getenv("DEPLOYMENT", "local")
-env = select_environment()
+env = select_environment(deployment)
 
 logging_config.setup_logging(env)
 logger = logging.getLogger(__name__)

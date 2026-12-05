@@ -75,7 +75,7 @@ page = st.sidebar.radio(
     ]
 )
 
-db_file = duckdb_path(env)
+db_file = duckdb_path(env, deployment)
 logger.debug(f"Database file {db_file}")
 logger.debug(f"Database file type {type(db_file)}")
 
@@ -84,7 +84,6 @@ if deployment == "cloud":
     with st.spinner("Initialising Nutrition & Fitness database..."):
 
         initialise_database(env, db_file, PROJECT_ROOT)
-
 
 if page == "Nutrition & Fitness":
 

@@ -33,10 +33,11 @@ from src.services.activity_logger_service import (
 logger = logging.getLogger(__name__)
 
 #To get the dev or production duckdb database
-def duckdb_path(env: str) -> Path: 
-    logger.debug(f"Current environment {env}")
+def duckdb_path(env: str,
+                deployment:str
+                ) -> Path:     
     db_location = DB_PATH / f"nutrition_fitness_{env}.duckdb"
-    if not db_location.is_file():
+    if deployment != "cloud" and not db_location.is_file():
         raise FileNotFoundError(
             f"Database not found: {db_location}"
         )

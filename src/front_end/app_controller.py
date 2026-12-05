@@ -1,7 +1,6 @@
 import streamlit as st
 import logging
 import time
-import os
 import pandas as pd
 import altair as alt
 import base64
@@ -1492,9 +1491,7 @@ def initialise_database(env: str, db_file: Path, project_root: Path):
         check=True
     )            
 
-def select_environment() -> str:
-
-    deployment = os.getenv("DEPLOYMENT", "local")
+def select_environment(deployment) -> str:   
 
     if deployment == "cloud":
         return "prod"

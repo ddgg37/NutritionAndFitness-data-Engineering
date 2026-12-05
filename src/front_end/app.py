@@ -1,6 +1,7 @@
 import logging
 import streamlit as st
 import sys
+import os
 
 from pathlib import Path
 from datetime import date
@@ -33,6 +34,7 @@ from src.front_end.energy_balance_controller import (
     show_energy_balance_dashboard
 )
 
+deployment = os.getenv("DEPLOYMENT", "local")
 env = select_environment()
 
 logging_config.setup_logging(env)

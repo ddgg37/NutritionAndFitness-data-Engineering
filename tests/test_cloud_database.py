@@ -1,4 +1,5 @@
 import sys
+import os
 from unittest.mock import patch
 
 from src.front_end.app_controller import (
@@ -35,10 +36,11 @@ def test_initialise_database(tmp_path):
 def test_cloud_deployment(monkeypatch):
 
     monkeypatch.setenv("DEPLOYMENT", "cloud")
+    deployment = os.getenv("DEPLOYMENT")
 
     with patch("streamlit.sidebar.radio") as mock_radio:
 
-        env = select_environment()
+        env = select_environment(deployment)
 
         assert env == "prod"
 
@@ -47,12 +49,13 @@ def test_cloud_deployment(monkeypatch):
 def test_local_deployment(monkeypatch):
 
     monkeypatch.setenv("DEPLOYMENT", "local")
+    deployment = os.getenv("DEPLOYMENT")
 
     with patch("streamlit.sidebar.radio") as mock_radio:
 
         mock_radio.return_value = "dev"
 
-        env = select_environment()
+        env = select_environment(deployment)
 
         assert env == "dev"
 

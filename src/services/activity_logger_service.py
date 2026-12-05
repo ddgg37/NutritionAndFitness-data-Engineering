@@ -15,7 +15,7 @@ from src.queries.sql_helper import (
 
 logger = logging.getLogger(__name__)
 
-def get_all_activities(db_path: Path) -> list[tuple]:
+def get_all_activities(db_path: str | Path) -> list[tuple]:
     """Return available Compendium activities."""
 
     start = time.perf_counter()

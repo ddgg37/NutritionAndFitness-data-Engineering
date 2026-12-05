@@ -12,7 +12,7 @@ class logging_config:
         if env.lower() == "dev":
             return logging.DEBUG
 
-        return logging.DEBUG
+        return logging.INFO
 
 
     @staticmethod
@@ -52,3 +52,9 @@ class logging_config:
             ],
             force=True
         )
+
+        # Reduce third-party library logging
+        logging.getLogger("watchdog").setLevel(logging.WARNING)
+        logging.getLogger("pdfminer").setLevel(logging.WARNING)
+        logging.getLogger("pdfplumber").setLevel(logging.WARNING)
+        logging.getLogger("urllib3").setLevel(logging.WARNING)

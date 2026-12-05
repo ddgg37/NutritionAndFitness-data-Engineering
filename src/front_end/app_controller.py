@@ -41,7 +41,7 @@ def duckdb_path(env: str) -> Path:
     return db_location
 
 #returns all Compendium activities
-def get_all_compendium_activities(db_file):
+def get_all_compendium_activities(db_file: str | Path):
     try:
         #all available Compendium activities.
         return get_all_activities(db_file)
@@ -550,6 +550,12 @@ def user_profile_dialog(
     ):
 
     user_id = 1
+
+    user_profile = get_first_user_service(db_file)
+    if user_profile is None:
+        st.warning(
+            "The user does not exist. Please create a user profile before recording an activity."
+        )    
 
     # Retrieve saved profile from DuckDB
     profile = get_user_profile_service(db_file, user_id)

@@ -32,11 +32,11 @@
 
 - Create Duckdb database without connecting online API
 
-  `python -m src.run_pipleline [-env dev or prod] [-mode offline]`
+  `python -m src.pipeline.run_pipeline [--env dev or prod] [--pipeline_mode offline]`
 
 - Create Duckdb database connecting online API and overwriting existing json files
 
-  `python -m src.run_pipleline [-env dev or prod] [-mode online]`
+  `python -m src.pipeline.run_pipeline [--env dev or prod] [--pipeline_mode online]`
 
 <h3 align="center">Sources</h3>
 

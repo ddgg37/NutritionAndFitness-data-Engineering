@@ -6,7 +6,9 @@ import altair as alt
 from pathlib import Path
 from datetime import date, timedelta
 from datetime import date
-from src.front_end.app_controller import generate_weekly_meal_recommendations_dialog
+from src.front_end.app_controller import (generate_weekly_meal_recommendations_dialog, 
+                                            get_first_user_service
+                                        )
 from src.services.energy_balance_service import (
     load_weekly_energy_balance
 )
@@ -32,6 +34,14 @@ def show_energy_balance_dashboard(
             value=date.today(),
             key="energy_balance_date"
         )
+
+
+    user_profile = get_first_user_service(db_file)
+    if user_profile is None:
+        st.warning(
+            "Please create a user profile before recording an activity."
+        )
+        return
 
     with col2:
         if st.button(

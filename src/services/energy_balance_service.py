@@ -63,7 +63,7 @@ def get_daily_energy_balance(
         raise  
 
 def get_weekly_daily_energy_balance(
-    conn,
+    conn: str | Path,
     user_id: int,
     selected_date: date
 ) -> pd.DataFrame:
@@ -88,28 +88,23 @@ def get_weekly_daily_energy_balance(
         raise  
 
 def get_weekly_energy_balance(
-    conn,
+    conn: str | Path,
     user_id: int,
     selected_date: date
 ) -> pd.DataFrame:
-
-    # user = get_user_profile_service(db_file, user_id)
-    # if user is None:
-    #     return
 
     week_start = selected_date - timedelta(
         days=selected_date.weekday()
     )
 
     try:    
-        #with duckdb.connect(str(db_file)) as conn:
-            return conn.execute(
-                GET_WEEKLY_ENERGY_BALANCE,
-                {
-                    "user_id": user_id,
-                    "week_start": week_start
-                }
-            ).fetchdf()
+        return conn.execute(
+            GET_WEEKLY_ENERGY_BALANCE,
+            {
+                "user_id": user_id,
+                "week_start": week_start
+            }
+        ).fetchdf()
     except duckdb.Error as exc:
         DuckDBExceptionHandler.handle_exception(exc)
         raise  

@@ -1,8 +1,6 @@
-import os
 import logging
 import streamlit as st
 import sys
-import streamlit as st
 
 from pathlib import Path
 from datetime import date
@@ -26,22 +24,16 @@ from src.front_end.app_controller import (load_daily_activities_in_session,
                                           get_all_compendium_activities,
                                           select_day,
                                           display_action_buttons,
-                                          calendarChartAndSummaries
+                                          calendarChartAndSummaries,
+                                          initialise_database,
+                                          select_environment
                                           )
 
 from src.front_end.energy_balance_controller import (
     show_energy_balance_dashboard
 )
 
-deployment = os.getenv("DEPLOYMENT", "local")
-
-if deployment == "cloud":    
-    env = "prod"
-else:
-    env = st.sidebar.radio(
-        "Environment",
-        ["dev", "prod"]
-    )
+env = select_environment()
 
 logging_config.setup_logging(env)
 logger = logging.getLogger(__name__)
@@ -84,6 +76,12 @@ page = st.sidebar.radio(
 db_file = duckdb_path(env)
 logger.debug(f"Database file {db_file}")
 logger.debug(f"Database file type {type(db_file)}")
+
+if deployment == "cloud":
+    #This is for Streamlit cloud deployment so that it loads duckdb database from json
+    with st.spinner("Initialising Nutrition & Fitness database..."):
+
+        initialise_database(env, db_file, PROJECT_ROOT)
 
 
 if page == "Nutrition & Fitness":
@@ -132,4 +130,3 @@ elif page == "Weekly Energy Balance":
         user_id=1,
         env=env
     )        
-

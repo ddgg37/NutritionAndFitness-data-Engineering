@@ -1,9 +1,12 @@
 import streamlit as st
 import logging
 import time
+import os
 import pandas as pd
 import altair as alt
 import base64
+import subprocess
+import sys
 
 from pathlib import Path
 from calendar import monthrange, month_name
@@ -1466,3 +1469,37 @@ def calendarChartAndSummaries(db_file: str | Path):
     with chart_col:
         with st.container(border=True):
             right_hand_chart(daily_summary)            
+
+
+def initialise_database(env: str, db_file: Path, project_root: Path):
+
+    if db_file.exists():
+        return
+
+    db_file.parent.mkdir(parents=True, exist_ok=True)
+
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "src.run_pipeline",
+            "--env",
+            env,
+            "--pipeline_mode",
+            "offline"
+        ],
+        cwd=project_root,
+        check=True
+    )            
+
+def select_environment() -> str:
+
+    deployment = os.getenv("DEPLOYMENT", "local")
+
+    if deployment == "cloud":
+        return "prod"
+
+    return st.sidebar.radio(
+        "Environment",
+        ["dev", "prod"]
+    ) 

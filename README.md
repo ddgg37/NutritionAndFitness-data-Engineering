@@ -176,7 +176,7 @@ Note: Calorie expenditure and meal recommendations are estimates intended for ge
 
 <h3 align="center">Project structure</h3>
 
-&nbsp;&nbsp;The project is organised into several main directories:
+&nbsp;&nbsp;The project is organised into several main directories:scale
 
 - config/ — Contains application settings, database configurations and logging management.
 

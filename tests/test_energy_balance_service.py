@@ -1,4 +1,5 @@
 import pytest
+import duckdb
 
 from pathlib import Path
 from tests.conf_test import (
@@ -32,10 +33,11 @@ def test_get_daily_energy_balance(mock_energy_connection):
         == pytest.approx(400)
 
 
-def test_get_weekly_daily_energy_balance(mock_energy_connection):
+def test_get_weekly_daily_energy_balance(weekly_db):
 
+    #with duckdb.connect(mock_energy_connection) as conn: 
     result = get_weekly_daily_energy_balance(
-        db_file=mock_energy_connection,
+        conn=weekly_db,
         user_id=1,
         selected_date=date(2026, 11, 20)
     )
@@ -49,10 +51,10 @@ def test_get_weekly_daily_energy_balance(mock_energy_connection):
         == pytest.approx(900)
 
 
-def test_get_weekly_energy_balance(mock_energy_connection):
+def test_get_weekly_energy_balance(weekly_db):
 
     result = get_weekly_energy_balance(
-        db_file=mock_energy_connection,
+        conn=weekly_db,
         user_id=1,
         selected_date=date(2026, 11, 20)
     )

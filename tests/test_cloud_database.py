@@ -1,4 +1,5 @@
 import sys
+import pytest
 import os
 from unittest.mock import patch
 
@@ -12,7 +13,11 @@ def test_initialise_database(tmp_path):
     db_file = tmp_path / "nutrition_fitness_prod.duckdb"
     project_root = tmp_path
 
-    with patch("subprocess.run") as mock_run:
+    with patch("subprocess.run") as mock_run, \
+        patch(
+            "src.services.database_service.is_database_initialised",
+            return_value=True
+        ) as mock_validation:
 
         initialise_database("prod", db_file, project_root)
 
@@ -20,18 +25,39 @@ def test_initialise_database(tmp_path):
             [
                 sys.executable,
                 "-m",
-                "src.run_pipeline",
+                "src.pipeline.run_pipeline",
                 "--env",
                 "prod",
                 "--pipeline_mode",
                 "offline"
             ],
             cwd=project_root,
-            check=True
+            check=True,
+            capture_output=True,
+            text=True
         )
 
-    mock_run.assert_called_once()    
+        mock_validation.assert_called_once_with(db_file)   
 
+def test_initialise_database_incomplete(tmp_path):
+
+    db_file = tmp_path / "nutrition_fitness_prod.duckdb"
+    project_root = tmp_path
+
+    with patch("subprocess.run") as mock_run, \
+         patch(
+             "src.services.database_service.is_database_initialised",
+             return_value=False
+         ):
+
+        with pytest.raises(
+            RuntimeError,
+            match="Database initialisation incomplete"
+        ):
+
+            initialise_database("prod", db_file, project_root)
+
+        mock_run.assert_called_once()
 
 def test_cloud_deployment(monkeypatch):
 

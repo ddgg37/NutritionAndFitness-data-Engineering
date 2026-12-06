@@ -26,7 +26,7 @@ from src.front_end.app_controller import (load_daily_activities_in_session,
                                           select_day,
                                           display_action_buttons,
                                           calendarChartAndSummaries,
-                                          initialise_database,
+                                          initialise_database_service,
                                           select_environment
                                           )
 
@@ -88,7 +88,7 @@ if deployment == "cloud":
     #This is for Streamlit cloud deployment so that it loads duckdb database from json
     with st.spinner("Initialising Nutrition & Fitness database..."):
 
-        initialise_database(env, db_file, PROJECT_ROOT)
+        initialise_database_service(env, db_file, PROJECT_ROOT)
 
 if page == "Nutrition & Fitness":
 

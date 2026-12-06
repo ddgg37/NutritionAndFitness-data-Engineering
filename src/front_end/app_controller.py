@@ -4,8 +4,6 @@ import time
 import pandas as pd
 import altair as alt
 import base64
-import subprocess
-import sys
 
 from pathlib import Path
 from calendar import monthrange, month_name
@@ -19,7 +17,10 @@ from src.services.user_profile_service import (
     get_first_user_service,
     get_user_profile_service,
     save_user_profile,
-    get_user_baseline_service
+    get_user_baseline_service    
+)
+from src.services.database_service import (
+    initialise_database_service
 )
 from src.services.meal_recommendation_service import get_meal_recommendations_service
 from src.services.activity_logger_service import (
@@ -1470,44 +1471,6 @@ def calendarChartAndSummaries(db_file: str | Path):
         with st.container(border=True):
             right_hand_chart(daily_summary)            
 
-
-def initialise_database(env: str, db_file: Path, project_root: Path):
-
-    if db_file.exists():
-        return
-
-    db_file.parent.mkdir(parents=True, exist_ok=True)
-
-    logger.info("Initialising database")
-    logger.info("Environment: %s", env)
-    logger.info("Database path: %s", db_file)
-    logger.info("Project root: %s", project_root)
-
-    try:
-        result = subprocess.run(
-            [
-                sys.executable,
-                "-m",
-                "src.pipeline.run_pipeline",
-                "--env",
-                env,
-                "--pipeline_mode",
-                "offline"
-            ],
-            cwd=project_root,
-            check=True,
-            capture_output=True,
-            text=True
-        )
-
-        logger.info("Pipeline output:\n%s", result.stdout)
-
-    except subprocess.CalledProcessError as exc:
-
-        logger.error("Pipeline exit code: %s", exc.returncode)
-        logger.error("Pipeline output:\n%s", exc.stdout)
-        logger.error("Pipeline error:\n%s", exc.stderr)
-
 def select_environment(deployment) -> str:   
 
     if deployment == "cloud":
@@ -1517,3 +1480,17 @@ def select_environment(deployment) -> str:
         "Environment",
         ["dev", "prod"]
     ) 
+
+
+def initialise_database(
+        env: str, 
+        db_file: Path, 
+        project_root: Path
+
+):
+    initialise_database_service(
+            env, 
+            db_file, 
+            project_root
+            )
+    

@@ -52,43 +52,54 @@ def is_database_initialised(db_file: Path) -> bool:
 
 def initialise_database_service(env: str, db_file: Path, project_root: Path):
 
+    logger.info("Checking database initialisation: %s", db_file)
+
     if db_file.exists():
-        return
 
-    db_file.parent.mkdir(parents=True, exist_ok=True)
+        if is_database_initialised(db_file):
+            logger.info("Database already initialised")
+            return
 
-    logger.info("Initialising database")
-    logger.info("Environment: %s", env)
-    logger.info("Database path: %s", db_file)
-    logger.info("Project root: %s", project_root)
+        logger.warning("Removing incomplete database: %s", db_file)
+        db_file.unlink()
 
-    try:
-        result = subprocess.run(
-            [
-                sys.executable,
-                "-m",
-                "src.pipeline.run_pipeline",
-                "--env",
-                env,
-                "--pipeline_mode",
-                "offline"
-            ],
-            cwd=project_root,
-            check=True,
-            capture_output=True,
-            text=True
-        )
+        db_file.parent.mkdir(parents=True, exist_ok=True)
 
-        logger.info("Pipeline output:\n%s", result.stdout)
+        logger.info("Initialising database")
+        logger.info("Environment: %s", env)
+        logger.info("Database path: %s", db_file)
+        logger.info("Project root: %s", project_root)
 
-    except subprocess.CalledProcessError as exc:
+        try:
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "src.pipeline.run_pipeline",
+                    "--env",
+                    env,
+                    "--pipeline_mode",
+                    "offline"
+                ],
+                cwd=project_root,
+                check=True,
+                capture_output=True,
+                text=True
+            )
 
-        logger.error("Pipeline exit code: %s", exc.returncode)
-        logger.error("Pipeline output:\n%s", exc.stdout)
-        logger.error("Pipeline error:\n%s", exc.stderr)
+            logger.info("Pipeline output:\n%s", result.stdout)
+            logger.info("Pipeline stderr:\n%s", result.stderr)
 
-    if not is_database_initialised(db_file):
-        raise RuntimeError("Database initialisation incomplete")
+        except subprocess.CalledProcessError as exc:
 
-    logger.info("Database successfully initialised")    
+            logger.error("Pipeline exit code: %s", exc.returncode)
+            logger.error("Pipeline output:\n%s", exc.stdout)
+            logger.error("Pipeline error:\n%s", exc.stderr)
+
+            raise
+
+        if not is_database_initialised(db_file):
+            raise RuntimeError("Database initialisation incomplete")
+
+        logger.info("Database successfully initialised")
     

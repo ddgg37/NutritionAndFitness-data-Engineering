@@ -34,13 +34,12 @@ from src.front_end.energy_balance_controller import (
     show_energy_balance_dashboard
 )
 
-#deployment = os.getenv("DEPLOYMENT", "local")
-deployment = "cloud"
+deployment = os.getenv("DEPLOYMENT", "local")
 
-# try:
-#     deployment = st.secrets.get("DEPLOYMENT", deployment)
-# except FileNotFoundError:
-#     pass
+try:
+    deployment = st.secrets.get("DEPLOYMENT", deployment)
+except FileNotFoundError:
+    pass
 env = select_environment(deployment)
 
 logging_config.setup_logging(env)
@@ -89,7 +88,14 @@ if deployment == "cloud":
     #This is for Streamlit cloud deployment so that it loads duckdb database from json
     with st.spinner("Initialising Nutrition & Fitness database..."):
 
-        initialise_database(env, db_file, PROJECT_ROOT)
+        try:
+
+            initialise_database(env, db_file, PROJECT_ROOT)
+
+        except Exception:
+            logger.exception("Database initialisation failed")
+            st.error("Database initialisation failed")
+            st.stop()
 
 if page == "Nutrition & Fitness":
 
@@ -117,11 +123,11 @@ if page == "Nutrition & Fitness":
         "daily_activities" not in st.session_state
         or st.session_state.get("daily_activities_date") != st.session_state.selected_date
     ):
+
         st.session_state.daily_activities = load_daily_activities_in_session(
                 db_file,
                 st.session_state.selected_date
             )
-
 
     display_action_buttons(db_file, env, activities)
     calendarChartAndSummaries(db_file)

@@ -17,7 +17,7 @@ from src.services.user_profile_service import (
     get_first_user_service,
     get_user_profile_service,
     save_user_profile,
-    get_user_baseline_service    
+    get_user_baseline_service
 )
 from src.services.database_service import (
     initialise_database_service

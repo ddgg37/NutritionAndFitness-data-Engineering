@@ -12,7 +12,7 @@ class logging_config:
         if env.lower() == "dev":
             return logging.DEBUG
 
-        return logging.INFO
+        return logging.DEBUG
 
 
     @staticmethod

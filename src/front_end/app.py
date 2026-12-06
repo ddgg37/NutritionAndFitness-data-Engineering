@@ -83,6 +83,7 @@ page = st.sidebar.radio(
 db_file = duckdb_path(env, deployment)
 logger.debug(f"Database file {db_file}")
 logger.debug(f"Database file type {type(db_file)}")
+logger.info(f"Database exists: {db_file.exists()}")
 
 if deployment == "cloud":
     #This is for Streamlit cloud deployment so that it loads duckdb database from json
@@ -91,6 +92,8 @@ if deployment == "cloud":
         try:
 
             initialise_database(env, db_file, PROJECT_ROOT)
+
+            logger.info("Initialisation completed")
 
         except Exception:
             logger.exception("Database initialisation failed")

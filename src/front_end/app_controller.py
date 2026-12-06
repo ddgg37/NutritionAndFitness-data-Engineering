@@ -1488,6 +1488,8 @@ def initialise_database(
         project_root: Path
 
 ):
+    logger.info("Entering initialise_database controller")
+    
     initialise_database_service(
             env, 
             db_file, 

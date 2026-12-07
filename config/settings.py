@@ -67,8 +67,8 @@ def load_environment(env: str) -> dict:
     return {
         "api_url": api_config["API_URL"],
         "api_user_agent": api_config["API_USER_AGENT"],
-        "api_username": config_secret.get("API_USERNAME", "off"),
-        "api_password": config_secret.get("API_PASSWORD", "off"),
+        "api_username": config_secret.get("API_USERNAME") or "off",
+        "api_password": config_secret.get("API_PASSWORD") or "off",
         "ofoods_json_path": config.get("OFOODS_JSON_PATH"),
         "compendium_json_path": config.get("COMPENDIUM_JSON_PATH"),
         "category": config.get("CATEGORY"),

@@ -1,10 +1,7 @@
 import os
-import logging
 
 from pathlib import Path
 from dotenv import dotenv_values
-
-logger = logging.getLogger(__name__)
 
 """Centralised config file for constants"""
 
@@ -21,10 +18,7 @@ SEDENTARY_ACTIVITY_FACTOR = 1.2
 def load_environment(env: str) -> dict:
     """It will load the settngs fron dev/prod environments configuration."""
 
-
     deployment = os.getenv("DEPLOYMENT", "local")
-
-    logger.debug(f"Loading environment in settings: {env}")
 
     if env not in ("dev", "prod"):
         raise ValueError("Environment must be 'dev' or 'prod'")
@@ -38,7 +32,6 @@ def load_environment(env: str) -> dict:
 
     config = dotenv_values(env_file)
     
-
     if deployment == "local":
         env_secret_file = PROJECT_ROOT / f".env.{env}.secrets"
 
@@ -56,32 +49,25 @@ def load_environment(env: str) -> dict:
 
 
     api_config = {}
-    api_username_str = ""
-    api_password_str = ""
 
     for key in ("API_URL", "API_USER_AGENT"):
 
         if deployment == "cloud":
-            value = os.getenv(key)            
+            value = os.getenv(key)
         else:
             value = config_secret.get(key)
-    
-        if not value:
-            source = "Capi_usernameloud secrets" if deployment == "cloud" else env_file.name
 
-            raise ValueError(f"Missing {key} in {source}")
+        if not value:
+            raise ValueError(f"Missing {key} in {env_file.name}")
 
         api_config[key] = value
 
-    if deployment != "cloud" and env == "dev":
-        api_username_str = config_secret.get("API_USERNAME")
-        api_password_str = config_secret.get("API_PASSWORD")
 
     return {
         "api_url": api_config["API_URL"],
         "api_user_agent": api_config["API_USER_AGENT"],        
-        "api_username": api_username_str,
-        "api_password": api_password_str,
+        "api_username": config_secret.get("API_USERNAME"),
+        "api_password": config_secret.get("API_PASSWORD"),
         "ofoods_json_path": config.get("OFOODS_JSON_PATH"),
         "compendium_json_path": config.get("COMPENDIUM_JSON_PATH"),
         "category": config.get("CATEGORY"),

@@ -1,7 +1,10 @@
 import os
+import logging
 
 from pathlib import Path
 from dotenv import dotenv_values
+
+logger = logging.getLogger(__name__)
 
 """Centralised config file for constants"""
 
@@ -18,7 +21,10 @@ SEDENTARY_ACTIVITY_FACTOR = 1.2
 def load_environment(env: str) -> dict:
     """It will load the settngs fron dev/prod environments configuration."""
 
+
     deployment = os.getenv("DEPLOYMENT", "local")
+
+    logger.debug(f"Loading environment in settings: {env}")
 
     if env not in ("dev", "prod"):
         raise ValueError("Environment must be 'dev' or 'prod'")

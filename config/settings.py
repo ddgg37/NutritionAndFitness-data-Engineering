@@ -67,7 +67,7 @@ def load_environment(env: str) -> dict:
 
         api_config[key] = value
 
-    if deployment == "cloud" and env == "dev":
+    if deployment != "cloud" and env == "dev":
         api_username_str = config_secret.get("API_USERNAME")
         api_password_str = config_secret.get("API_PASSWORD")
 

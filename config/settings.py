@@ -40,8 +40,12 @@ def load_environment(env: str) -> dict:
                 f"Environment file not found: {env_secret_file}"
             )
 
-        
         config_secret = dotenv_values(env_secret_file)
+
+        if env == "dev":
+            for key in ("API_USERNAME", "API_PASSWORD"):
+                if not config_secret.get(key):
+                    raise ValueError(f"Missing {key} in {env_file.name}")
 
 
     api_config = {}
@@ -63,8 +67,8 @@ def load_environment(env: str) -> dict:
     return {
         "api_url": api_config["API_URL"],
         "api_user_agent": api_config["API_USER_AGENT"],
-        "api_username": config_secret.get("API_USERNAME"),
-        "api_password": config_secret.get("API_PASSWORD"),
+        "api_username": config_secret.get("API_USERNAME", "off"),
+        "api_password": config_secret.get("API_PASSWORD", "off"),
         "ofoods_json_path": config.get("OFOODS_JSON_PATH"),
         "compendium_json_path": config.get("COMPENDIUM_JSON_PATH"),
         "category": config.get("CATEGORY"),

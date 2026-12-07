@@ -90,11 +90,8 @@ if deployment == "cloud":
     with st.spinner("Initialising Nutrition & Fitness database..."):
 
         try:
-
             initialise_database(env, db_file, PROJECT_ROOT)
-
             logger.info("Initialisation completed")
-
         except Exception:
             logger.exception("Database initialisation failed")
             st.error("Database initialisation failed")

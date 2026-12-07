@@ -18,6 +18,8 @@ SEDENTARY_ACTIVITY_FACTOR = 1.2
 def load_environment(env: str) -> dict:
     """It will load the settngs fron dev/prod environments configuration."""
 
+    deployment = os.getenv("DEPLOYMENT", "local")
+
     if env not in ("dev", "prod"):
         raise ValueError("Environment must be 'dev' or 'prod'")
 
@@ -28,17 +30,19 @@ def load_environment(env: str) -> dict:
             f"Environment file not found: {env_file}"
         )
 
-    env_secret_file = PROJECT_ROOT / f".env.{env}.secrets"
-
-    if not env_secret_file.is_file():
-        raise FileNotFoundError(
-            f"Environment file not found: {env_secret_file}"
-        )
-
-
     config = dotenv_values(env_file)
-    config_secret = dotenv_values(env_secret_file)
-    deployment = os.getenv("DEPLOYMENT", "local")
+
+    if deployment == "local":
+        env_secret_file = PROJECT_ROOT / f".env.{env}.secrets"
+
+        if not env_secret_file.is_file():
+            raise FileNotFoundError(
+                f"Environment file not found: {env_secret_file}"
+            )
+
+        
+        config_secret = dotenv_values(env_secret_file)
+
 
     api_config = {}
 

@@ -31,7 +31,10 @@ def load_environment(env: str) -> dict:
         )
 
     config = dotenv_values(env_file)
-    
+
+    api_username_str = ""
+    api_password_str = ""
+
     if deployment == "local":
         env_secret_file = PROJECT_ROOT / f".env.{env}.secrets"
 
@@ -46,6 +49,8 @@ def load_environment(env: str) -> dict:
             for key in ("API_USERNAME", "API_PASSWORD"):
                 if not config_secret.get(key):
                     raise ValueError(f"Missing {key} in {env_file.name}")
+                api_username_str = config_secret.get("API_USERNAME")
+                api_password_str = config_secret.get("API_PASSWORD")
 
 
     api_config = {}
@@ -61,13 +66,6 @@ def load_environment(env: str) -> dict:
             raise ValueError(f"Missing {key} in {env_file.name}")
 
         api_config[key] = value
-
-    api_username_str = ""
-    api_password_str = ""
-
-    if deployment != "cloud" and env == "dev":
-        api_username_str = config_secret.get("API_USERNAME")
-        api_password_str = config_secret.get("API_PASSWORD")
 
     return {
         "api_url": api_config["API_URL"],

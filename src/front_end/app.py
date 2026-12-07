@@ -34,18 +34,18 @@ from src.front_end.energy_balance_controller import (
     show_energy_balance_dashboard
 )
 
-deployment = os.getenv("DEPLOYMENT", "local")
+st.session_state.deployment = os.getenv("DEPLOYMENT", "local")
 
-try:
-    deployment = st.secrets.get("DEPLOYMENT", deployment)
-except FileNotFoundError:
-    pass
-env = select_environment(deployment)
+# try:
+#     deployment = st.secrets.get("DEPLOYMENT", st.session_state.deployment)
+# except FileNotFoundError:
+#     pass
+env = select_environment(st.session_state.deployment)
 
 logging_config.setup_logging(env)
 logger = logging.getLogger(__name__)
 
-logger.info(f"Loading environment: {env} - deployment: {deployment}")
+logger.info(f"Loading environment: {env} - deployment: {st.session_state.deployment}")
 
 st.set_page_config(
     page_title="Nutrition & Fitness",
@@ -80,12 +80,12 @@ page = st.sidebar.radio(
     ]
 )
 
-db_file = duckdb_path(env, deployment)
+db_file = duckdb_path(env, st.session_state.deployment)
 logger.debug(f"Database file {db_file}")
 logger.debug(f"Database file type {type(db_file)}")
 logger.info(f"Database exists: {db_file.exists()}")
 
-if deployment == "cloud":
+if st.session_state.deployment == "cloud":
     #This is for Streamlit cloud deployment so that it loads duckdb database from json
     with st.spinner("Initialising Nutrition & Fitness database..."):
 

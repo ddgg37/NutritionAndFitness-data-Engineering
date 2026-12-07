@@ -87,7 +87,7 @@ def create_save_button(env,
 
     try:
         activity_id = save_activity(
-            db_path=duckdb_path(env),
+            db_path=duckdb_path(env, st.session_state.deployment),
             user_id=1,
             activity_date=selected_date,
             activity_code=selected_code,            

@@ -1,5 +1,5 @@
 import logging
-from pathlib import Path
+import os
 
 from config.settings import LOG_FILE
 from logging.handlers import RotatingFileHandler
@@ -9,10 +9,13 @@ class logging_config:
 
     @staticmethod
     def get_logging_level(env: str) -> int:
-        if env.lower() == "dev":
-            return logging.DEBUG
 
-        return logging.DEBUG
+        log_level = os.getenv("LOG_LEVEL", "debug")
+
+        #if env.lower() == "dev":
+        return logging.DEBUG if log_level == "debug" else logging.INFO
+
+        #return logging.DEBUG
 
 
     @staticmethod

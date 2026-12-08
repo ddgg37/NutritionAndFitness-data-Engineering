@@ -20,7 +20,7 @@ def run_pipeline(
     retrieving new data from Open Food Facts to updating your 
     DuckDB database."""
 
-    logging_config.setup_logging(env)
+    logging_config.setup_logging()
 
     logger.debug(f"Starting pipeline: {env} - {logger.getEffectiveLevel()}")
 

@@ -8,20 +8,19 @@ class logging_config:
     """This class provides a centralised logging functionality"""
 
     @staticmethod
-    def get_logging_level(env: str) -> int:
+    def get_logging_level() -> int:
 
         log_level = os.getenv("LOG_LEVEL", "debug")
 
-        #if env.lower() == "dev":
-        return logging.DEBUG if log_level == "debug" else logging.INFO
+        print(f"LOG LEVEL {log_level}")
 
-        #return logging.DEBUG
+        return logging.DEBUG if log_level == "debug" else logging.INFO
 
 
     @staticmethod
-    def setup_logging(env):
+    def setup_logging():
         logging.basicConfig(
-            level=logging_config.get_logging_level(env),
+            level=logging_config.get_logging_level(),
             format="%(asctime)s - %(levelname)s - %(name)s - %(message)s",
             datefmt="%Y-%m-%d %H:%M:%S"
         )
@@ -48,7 +47,7 @@ class logging_config:
 
         # Root logger configuration
         logging.basicConfig(
-            level=logging_config.get_logging_level(env),
+            level=logging_config.get_logging_level(),
             handlers=[
                 console_handler,
                 file_handler

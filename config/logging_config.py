@@ -12,8 +12,6 @@ class logging_config:
 
         log_level = os.getenv("LOG_LEVEL", "debug")
 
-        print(f"LOG LEVEL {log_level}")
-
         return logging.DEBUG if log_level == "debug" else logging.INFO
 
 

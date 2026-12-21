@@ -46,3 +46,11 @@ WHERE product_code IS NOT NULL
       fat_100g IS NULL
       OR fat_100g >= 0
   );
+
+
+-- Classify food categories into breakfast, lunch and dinner 
+CREATE OR REPLACE TABLE staging.meal_category_mapping (
+    category VARCHAR NOT NULL,
+    meal_type VARCHAR NOT NULL,
+    PRIMARY KEY (category, meal_type)
+);

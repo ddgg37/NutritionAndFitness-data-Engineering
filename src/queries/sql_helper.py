@@ -12,33 +12,28 @@ CREATE_TEMP_TABLE = """
     ) AS t(meal_type, target_kcal)
 """
 
-#This is meal_keywords view
+DELETE_MEAL_CATEGORY_MAPPING = """
+    DELETE FROM staging.meal_category_mapping
+"""
+
 GET_MEAL_KEYWORDS = """
-    SELECT meal_type, keyword
+    SELECT DISTINCT
+        key AS meal_type,
+        UNNEST(CAST(value AS VARCHAR[])) AS keyword
+    FROM json_each(CAST($meal_categories AS JSON))
+"""
+
+INSERT_MEAL_CATEGORY_MAPPING = f"""
+    INSERT INTO staging.meal_category_mapping (
+        meal_type,
+        category        
+    )
+    SELECT
+        meal_type,
+        keyword AS category        
     FROM (
-        VALUES
-            ('Breakfast', 'oats'),
-            ('Breakfast', 'cereal'),
-            ('Breakfast', 'muesli'),
-            ('Breakfast', 'granola'),
-            ('Breakfast', 'porridge'),
-            ('Breakfast', 'yogurt'),
-
-            ('Lunch', 'sandwich'),
-            ('Lunch', 'salad'),
-            ('Lunch', 'soup'),
-            ('Lunch', 'wrap'),
-            ('Lunch', 'pasta'),
-            ('Lunch', 'rice'),
-
-            ('Dinner', 'chicken'),
-            ('Dinner', 'fish'),
-            ('Dinner', 'salmon'),
-            ('Dinner', 'beef'),
-            ('Dinner', 'lentil'),
-            ('Dinner', 'vegetable'),
-            ('Dinner', 'potato')
-    ) AS k(meal_type, keyword)
+        {GET_MEAL_KEYWORDS}
+    ) AS k
 """
 
 #This is matching_products keyword
@@ -56,13 +51,13 @@ GET_MATCHING_PRODUCTS = """
     FROM marts.meal_portions p
     WHERE EXISTS (
         SELECT 1
-        FROM meal_keywords k
+        FROM staging.meal_category_mapping k
         WHERE k.meal_type = p.meal_type
-          AND p.product_name ILIKE '%' || k.keyword || '%'
+          AND p.product_name ILIKE '%' || k.category || '%'
     )
 """
 
-#Final meal suggestion result combined from matching_products and meal_keywords
+#Final meal suggestion result combined from matching_products and meal_category_mapping
 GET_RANKED_RECOMMENDATIONS = """
     WITH ranked_products AS (
         SELECT

@@ -33,12 +33,6 @@ def get_meal_recommendations_service(db_path: str | Path, meal_targets, env):
                 float(targets["Dinner"])
             ])
 
-            # we will assign few meals specific for breakfast lunch and dinner
-            conn.execute(
-                "CREATE TEMP VIEW meal_keywords AS "
-                + GET_MEAL_KEYWORDS
-            )
-
             #We will search for the keywords in the meal_portions result
             conn.execute(
                 "CREATE TEMP VIEW matching_products AS "

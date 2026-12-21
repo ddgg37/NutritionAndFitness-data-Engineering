@@ -85,17 +85,6 @@ WHERE product_code IS NOT NULL
   AND energy_kcal_100g > 0;
 
 -- ==========================================
--- GOLD 6: Classify food categories into breakfast, lunch and dinner 
--- ==========================================
-
-CREATE TABLE IF NOT EXISTS marts.meal_category_mapping (
-    category VARCHAR NOT NULL,
-    meal_type VARCHAR NOT NULL,
-    PRIMARY KEY (category, meal_type)
-);
-
-
--- ==========================================
 -- GOLD 7: 	Identify products suitable for each meal
 -- ==========================================
 
@@ -110,7 +99,7 @@ SELECT
     n.carbohydrates_100g,
     n.fat_100g
 FROM staging.nutrition n
-JOIN marts.meal_category_mapping m
+JOIN staging.meal_category_mapping m
     ON list_contains(
         list_transform(
             string_split(

@@ -93,10 +93,10 @@ def test_raw_columns_exist(raw_db_connection):
 
     column_names = {row[0] for row in fitness_columns}
 
-    assert "Activity Code" in column_names
-    assert "Activity Description" in column_names
-    assert "MET Value" in column_names
-    assert "Major Heading" in column_names
+    assert "activity_code" in column_names
+    assert "activity_description" in column_names
+    assert "met_value" in column_names
+    assert "major_heading" in column_names
     assert "_source_file" in column_names
 
 

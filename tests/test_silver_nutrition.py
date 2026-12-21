@@ -1,15 +1,20 @@
 import duckdb
 import pytest
+
+from datetime import datetime
 from config.settings import PROJECT_ROOT
 
 @pytest.fixture
 def nutrition_connection():
     """Create a temporary DuckDB database with Nutrition table."""
 
+    source_file = "tests/data/openfoodfacts/products.json"
+    imported_datetime = datetime(2026, 12, 21, 10, 30, 0)
+
     with duckdb.connect(":memory:") as con:
         try:
             # Create a raw table with sample data
-            con.execute("""
+            con.execute(f"""
                 CREATE SCHEMA IF NOT EXISTS raw;
 
                 CREATE TABLE raw.nutrition (
@@ -23,7 +28,9 @@ def nutrition_connection():
                     energy_kcal_100g DOUBLE,
                     proteins_100g DOUBLE,
                     carbohydrates_100g DOUBLE,
-                    fat_100g DOUBLE
+                    fat_100g DOUBLE,
+                    _source_file VARCHAR,
+                    _imported_datetime TIMESTAMP
                 );
 
 
@@ -31,12 +38,12 @@ def nutrition_connection():
                 (
                     '123', ' Oat flakes ', 'Brand A',
                     'Breakfast cereals', '500g', '50g', 'UK',
-                    380, 13, 67, 7
+                    380, 13, 67, 7, '{source_file}', '{imported_datetime}'
                 ),
                 (
                     '456', 'Banana', 'Brand B',
                     'Fruits', '100g', '100g', 'UK',
-                    89, 1.1, 23, 0.3
+                    89, 1.1, 23, 0.3, '{source_file}', '{imported_datetime}'
                 );
             """)
 

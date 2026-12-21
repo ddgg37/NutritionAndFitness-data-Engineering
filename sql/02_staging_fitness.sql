@@ -11,7 +11,7 @@ SELECT
     met_value,
     TRIM(activity_description) AS activity_description,
     _source_file,
-    _imported_date_time
+    _imported_datetime
 FROM raw.fitness_activities
 WHERE major_heading IS NOT NULL
   AND TRIM(major_heading) <> ''

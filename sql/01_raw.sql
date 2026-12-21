@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS raw.fitness_activities (
     met_value            DOUBLE,
     activity_description VARCHAR,
     _source_file         VARCHAR,
-    _imported_date_time  TIMESTAMP
+    _imported_datetime  TIMESTAMP
 );
 
 -- Open Food Facts
@@ -38,7 +38,7 @@ INSERT INTO raw.fitness_activities (
     met_value,
     activity_description,
     _source_file,
-    _imported_date_time
+    _imported_datetime
 )
 SELECT
     "Major Heading"        AS major_heading,
@@ -46,7 +46,7 @@ SELECT
     "MET Value"            AS met_value,
     "Activity Description" AS activity_description,
     filename            AS _source_file,
-    CURRENT_TIMESTAMP   AS _imported_date_time
+    CURRENT_TIMESTAMP   AS _imported_datetime
 FROM read_json(
     '__FITNESS_RAW_GLOB__',
     columns = {

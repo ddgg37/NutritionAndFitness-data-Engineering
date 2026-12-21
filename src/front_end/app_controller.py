@@ -483,13 +483,6 @@ def record_activity_dialog(
     selected_date = st.session_state.selected_date
     st.write(f"Record exercise for **{selected_date:%A %d %B %Y}**.")
 
-    user_profile = get_first_user_service(db_path)
-    if user_profile is None:
-        st.warning(
-            "Please create a user profile before recording an activity."
-        )
-        return
-
     menu_categories = sorted({row[1] for row in activities if row[1]})
     menu_category = st.selectbox(
         "Exercise category", menu_categories, key="menu_category"
@@ -519,6 +512,13 @@ def record_activity_dialog(
             "MET (Metabolic Equivalent of Task)",
             value=f"{menu_met:.1f}",disabled=True
         )
+
+    user_profile = get_first_user_service(db_path)
+    if user_profile is None:
+        st.warning(
+            "Please create a user profile before recording an activity."
+        )
+        return
 
     gross_calories = calculate_calories(menu_met, user_profile["weight_kg"], menu_minutes)
     st.metric("Estimated exercise energy expenditure", f"{gross_calories:,.1f} kcal")

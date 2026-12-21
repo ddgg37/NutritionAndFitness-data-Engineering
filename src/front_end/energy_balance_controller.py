@@ -175,9 +175,9 @@ def show_energy_balance_dashboard(
 
     st.altair_chart(chart, width="stretch")
 
-    st.caption(
-        "Values represent recorded consumption and "
-        "exercise only. Missing food records do not "
-        "necessarily indicate zero consumption."
-    )
+    #st.caption(
+    #    "Values represent recorded consumption and "
+    #    "exercise only. Missing food records do not "
+    #    "necessarily indicate zero consumption."
+    #)
 

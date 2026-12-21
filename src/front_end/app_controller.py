@@ -965,7 +965,7 @@ def generate_weekly_meal_recommendations_dialog(
             "dinner_target"
         ],
         as_=["meal", "calories"]
-    ).mark_bar().encode(
+    ).mark_line().encode(
         x=alt.X(
             "log_date:N",
             title="Day of the week",

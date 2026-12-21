@@ -8,35 +8,11 @@
 
 <h3 align="center">How does it work</h3>
 
-&nbsp;&nbsp;Users can record their physical activities, including running, cycling, swimming and other exercises. By selecting an activity and entering its duration, the application estimates the calories burned using recognised physical activity intensity values (Metabolic Equivalent of Task. MET). Recorded activities are stored and displayed in an interactive calendar, allowing users to review their exercise history and monitor daily and monthly activity totals.
+&nbsp;&nbsp;Users can record their physical activities. By selecting an activity and entering its duration, the application estimates the calories burned using recognised physical activity intensity values (Metabolic Equivalent of Task. MET). Recorded activities are stored and displayed in an interactive calendar, allowing users to review their exercise history and monitor daily and monthly activity totals.
 
-&nbsp;&nbsp;One of the application's main features is its personalised daily meal recommendation system. Using nutritional information from the Open Food Facts database, the application identifies suitable food products and calculates recommended portion sizes based on the user's estimated energy requirements and calories burned during exercise.
+&nbsp;&nbsp;The application is a personalised daily meal recommendation system. Using nutritional information from the Open Food Facts database, the application identifies suitable food products and calculates the best 10 recommended portion sizes based on the user's profile and calories burned during exercise.
 
-&nbsp;&nbsp;Meal recommendations are organised into breakfast, lunch and dinner, with calorie targets distributed throughout the day. Users can explore suggested foods, their portion sizes and nutritional values, including calories, proteins, carbohydrates and fats.
-
-&nbsp;&nbsp;By bringing together personal information, exercise records and nutritional data, Nutrition & Fitness provides a convenient way to track physical activity, explore food choices and better understand how exercise influences daily nutritional needs.
-
-<h3 align="center">Commands to start the application</h3>
-
-- Run the medallion pipeline and create a duckdb database
-
-  `python -m src.pipeline.run_pipeline [--env dev or prod] [--pipeline_mode offline or online] [--page_size 150] [--max_pages 20]`
-
-- Run the localhost website in port 8501
-
-  `python -m streamlit run src/front_end/app.py`
-
-- Run all test cases
-
-  `python -m pytest`
-
-- Create Duckdb database without connecting online API
-
-  `python -m src.pipeline.run_pipeline [--env dev or prod] [--pipeline_mode offline]`
-
-- Create Duckdb database connecting online API and overwriting existing json files
-
-  `python -m src.pipeline.run_pipeline [--env dev or prod] [--pipeline_mode online]`
+&nbsp;&nbsp;Meal recommendations are organised into breakfast, lunch and dinner. Users can explore suggested foods, their portion sizes and nutritional values, including calories, proteins, carbohydrates and fats.
 
 <h3 align="center">Sources</h3>
 
@@ -45,7 +21,7 @@
 - Open Food Facts API.
 - Compendium of Physical Activities.
 
-&nbsp;&nbsp;Open Food Facts is an open, collaborative database containing nutritional information about food products from around the world. Its data is contributed by consumers, manufacturers and other organisations.
+&nbsp;&nbsp;**Open Food Facts** is an open, collaborative database containing nutritional information about food products from around the world.
 
 &nbsp;&nbsp;The application retrieves food product information through the **Open Food Facts REST API**, including:
 
@@ -57,9 +33,11 @@
 
 - **Portion information:** Product quantity and serving size, when available.
 
-&nbsp;&nbsp;The **Compendium of Physical Activities** is a scientific reference developed to standardise the classification of physical activities according to their energy expenditure.
+&nbsp;&nbsp;API requests are organised by food category and support pagination, allowing the application to retrieve products in manageable batches. Each request returns information such as product names, brands, categories and nutritional values.
 
-&nbsp;&nbsp;Each activity is associated with a Metabolic Equivalent of Task (MET) value, which represents its energy intensity relative to resting metabolic expenditure.
+&nbsp;&nbsp;The API responses are saved locally as JSON files, preserving the original source data before it is processed and loaded into DuckDB.
+
+&nbsp;&nbsp;The **Compendium of Physical Activities** is a scientific reference developed to standardise the classification of physical activities. Each activity is associated with a Metabolic Equivalent of Task (MET) value; this value will be used in calories calculation.
 
 &nbsp;&nbsp;The application extracts and processes the following information, from a downloaded pdf data, from the Compendium:
 
@@ -71,31 +49,11 @@
 
 - **MET value:** A numerical measure of the activity's energy intensity.
 
-<h3 align="center">How data work together</h3>
-
-&nbsp;&nbsp;The application combines both datasets to establish a connection between physical activity and nutritional requirements.
-
-<h4 align="center">Open Food Facts API</h4>
-
-&nbsp;&nbsp;The application retrieves nutritional information from the Open Food Facts REST API, using two separate API environments:
-
-- **Staging:** Used during development and testing to retrieve a limited number of food products, allowing the application to validate API requests and data processing without affecting the production workflow.
-
-- **Production:** Used to retrieve live nutritional information from the public Open Food Facts database.
-
-&nbsp;&nbsp;API requests are organised by food category and support pagination, allowing the application to retrieve products in manageable batches. Each request returns information such as product names, brands, categories and nutritional values.
-
-&nbsp;&nbsp;The API responses are saved locally as JSON files, preserving the original source data before it is processed and loaded into DuckDB.
-
-<h4 align="center">Compendium fitness data</h4>
-
 &nbsp;&nbsp;Unlike the Open Food Facts API, this information is obtained from a PDF document containing a comprehensive list of physical activities and their associated energy expenditure values.
 
 &nbsp;&nbsp;A Python extraction process reads the PDF and the extracted data is structured and saved locally as JSON files, preserving the information in a format suitable for further processing.
 
 <h3 align="center">Nutrition & Fitness app user guide</h3>
-
-&nbsp;&nbsp;The **Nutrition & Fitness** application helps users track physical activities, estimate calories burned during exercise and discover personalised meal recommendations based on their daily energy requirements.
 
 &nbsp;&nbsp;The principal page shows:
 
@@ -214,6 +172,29 @@ The Nutrition & Fitness project implements a **lightweight analytical data platf
           + energy_balance: Calculates the daily calorie consumption.
           + weekly_energy_balance: Aggregates daily energy data into weekly summary.
       
+
+<h3 align="center">Commands to retrieve data and store in DuckDB database</h3>
+
+- Run the medallion pipeline and create a duckdb database
+
+  `python -m src.pipeline.run_pipeline [--env dev or prod] [--pipeline_mode offline or online] [--page_size 150] [--max_pages 20]`
+
+- Run the localhost website in port 8501
+
+  `python -m streamlit run src/front_end/app.py`
+
+- Run all test cases
+
+  `python -m pytest`
+
+- Create Duckdb database without connecting online API
+
+  `python -m src.pipeline.run_pipeline [--env dev or prod] [--pipeline_mode offline]`
+
+- Create Duckdb database connecting online API and overwriting existing json files
+
+  `python -m src.pipeline.run_pipeline [--env dev or prod] [--pipeline_mode online]`
+
 
 <h3 align="center">How to setup this project locally</h3>
 

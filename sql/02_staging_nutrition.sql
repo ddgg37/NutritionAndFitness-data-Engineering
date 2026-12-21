@@ -14,10 +14,13 @@ SELECT
     TRIM(serving_size) AS serving_size,
     TRIM(countries) AS countries,
 
-    TRY_CAST(energy_kcal_100g AS DOUBLE) AS energy_kcal_100g,
-    TRY_CAST(proteins_100g AS DOUBLE) AS proteins_100g,
-    TRY_CAST(carbohydrates_100g AS DOUBLE) AS carbohydrates_100g,
-    TRY_CAST(fat_100g AS DOUBLE) AS fat_100g
+    energy_kcal_100g,
+    proteins_100g,
+    carbohydrates_100g,
+    fat_100g,
+
+    _source_file,
+    _imported_datetime
 
 FROM raw.nutrition
 
@@ -27,19 +30,19 @@ WHERE product_code IS NOT NULL
   AND product_name IS NOT NULL
   AND TRIM(product_name) <> ''
 
-  AND TRY_CAST(energy_kcal_100g AS DOUBLE) >= 0
+  AND energy_kcal_100g >= 0
 
   AND (
-      TRY_CAST(proteins_100g AS DOUBLE) IS NULL
-      OR TRY_CAST(proteins_100g AS DOUBLE) >= 0
+      proteins_100g IS NULL
+      OR proteins_100g >= 0
   )
 
   AND (
-      TRY_CAST(carbohydrates_100g AS DOUBLE) IS NULL
-      OR TRY_CAST(carbohydrates_100g AS DOUBLE) >= 0
+      carbohydrates_100g IS NULL
+      OR carbohydrates_100g >= 0
   )
 
   AND (
-      TRY_CAST(fat_100g AS DOUBLE) IS NULL
-      OR TRY_CAST(fat_100g AS DOUBLE) >= 0
+      fat_100g IS NULL
+      OR fat_100g >= 0
   );

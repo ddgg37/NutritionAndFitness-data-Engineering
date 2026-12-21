@@ -483,6 +483,13 @@ def record_activity_dialog(
     selected_date = st.session_state.selected_date
     st.write(f"Record exercise for **{selected_date:%A %d %B %Y}**.")
 
+    user_profile = get_first_user_service(db_path)
+    if user_profile is None:
+        st.warning(
+            "Please create a user profile before recording an activity."
+        )
+        return
+
     menu_categories = sorted({row[1] for row in activities if row[1]})
     menu_category = st.selectbox(
         "Exercise category", menu_categories, key="menu_category"
@@ -500,12 +507,7 @@ def record_activity_dialog(
 
     duration_col, met_col = st.columns(2)
 
-    user_profile = get_first_user_service(db_path)
-    if user_profile is None:
-        st.warning(
-            "Please create a user profile before recording an activity."
-        )
-        return
+   
 
     with duration_col:
         menu_minutes = st.number_input(

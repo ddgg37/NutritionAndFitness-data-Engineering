@@ -23,13 +23,13 @@ def build_database(env: str) -> Path:
     # Each environment has its own DuckDB database.
     full_db_path = DB_PATH / f"nutrition_fitness_{env}.duckdb"
 
-    # Separate nutrition JSON files by environment.
+    # Nutrition JSON files location
     logger.debug("nutrition json from : %s", PROJECT_ROOT / config["ofoods_json_path"])
     foods_raw_glob = (
         PROJECT_ROOT / config["ofoods_json_path"] / "*.json"
     ).as_posix()
 
-    # Compendium fitness data is shared between environments.
+    # Compendium fitness json files location
     logger.debug("fitness json from : %s", PROJECT_ROOT / config["compendium_json_path"])
     fitness_raw_glob = (
         PROJECT_ROOT / config["compendium_json_path"] / "*.json"
@@ -47,14 +47,22 @@ def build_database(env: str) -> Path:
         conn.execute("BEGIN TRANSACTION")
 
         try:
-            for filename in SQL_FILES:
+            for filename in SQL_FILES: # will execute all the sql files inside sql folder
+
                 sql_path = PROJECT_ROOT / "sql" / filename
+
+                if not sql_path.is_file():
+                    raise FileNotFoundError(
+                        f"SQL file not found: {sql_path}"
+                    )
+                
                 sql = sql_path.read_text(encoding="utf-8")
 
                 for placeholder, value in replacements.items():
                     sql = sql.replace(placeholder, value)
 
                 logger.debug("Executing: %s", filename)
+                
                 conn.execute(sql)
 
                 if filename == "03_marts.sql":

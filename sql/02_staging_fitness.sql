@@ -6,17 +6,19 @@ CREATE SCHEMA IF NOT EXISTS staging;
 
 CREATE OR REPLACE TABLE staging.fitness_activities AS
 SELECT
-    TRIM(CAST("Major Heading" AS VARCHAR)) AS major_heading,
-    TRIM(CAST("Activity Code" AS VARCHAR)) AS activity_code,
-    TRY_CAST("MET Value" AS DOUBLE) AS met_value,
-    TRIM("Activity Description") AS activity_description
+    TRIM(major_heading) AS major_heading,
+    TRIM(activity_code) AS activity_code,
+    met_value,
+    TRIM(activity_description) AS activity_description,
+    _source_file,
+    _imported_date_time
 FROM raw.fitness_activities
-WHERE "Major Heading" IS NOT NULL
-  AND TRIM("Major Heading") <> ''
+WHERE major_heading IS NOT NULL
+  AND TRIM(major_heading) <> ''
   AND REGEXP_FULL_MATCH(
-      TRIM(CAST("Activity Code" AS VARCHAR)),
+      TRIM(activity_code),
       '[0-9]{5}'
   )
-  AND TRY_CAST("MET Value" AS DOUBLE) > 0
-  AND "Activity Description" IS NOT NULL
-  AND TRIM("Activity Description") <> '';
+  AND met_value > 0
+  AND activity_description IS NOT NULL
+  AND TRIM(activity_description) <> '';

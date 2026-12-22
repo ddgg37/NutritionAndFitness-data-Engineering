@@ -6,6 +6,7 @@ CREATE SCHEMA IF NOT EXISTS staging;
 
 CREATE OR REPLACE TABLE staging.nutrition AS
 SELECT
+    nutrition_id,
     TRIM(product_code) AS product_code,
     TRIM(product_name) AS product_name,
     TRIM(brands) AS brands,

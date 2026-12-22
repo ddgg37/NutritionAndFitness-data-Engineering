@@ -4,7 +4,13 @@
 
 CREATE SCHEMA IF NOT EXISTS raw;
 
+-- Primary key sequences
+CREATE SEQUENCE IF NOT EXISTS raw.fitness_activities_seq START 1;
+CREATE SEQUENCE IF NOT EXISTS raw.nutrition_seq START 1;
+
 CREATE TABLE IF NOT EXISTS raw.fitness_activities (
+    fitness_activity_id  INT PRIMARY KEY
+                         DEFAULT nextval('raw.fitness_activities_seq'),
     major_heading        VARCHAR,
     activity_code        VARCHAR,
     met_value            DOUBLE,
@@ -15,7 +21,9 @@ CREATE TABLE IF NOT EXISTS raw.fitness_activities (
 
 -- Open Food Facts
 CREATE TABLE IF NOT EXISTS raw.nutrition (
-    product_code            VARCHAR,
+    nutrition_id    BIGINT PRIMARY KEY
+                    DEFAULT nextval('raw.nutrition_seq'),
+    product_code    VARCHAR,
     product_name    VARCHAR,
     brands          VARCHAR,
     categories      VARCHAR,

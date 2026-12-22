@@ -6,6 +6,7 @@ CREATE SCHEMA IF NOT EXISTS marts;
 
 CREATE OR REPLACE TABLE marts.nutrition AS
 SELECT
+    nutrition_id,
     product_code,
     product_name,
     brands,
@@ -31,6 +32,7 @@ FROM staging.nutrition;
 
 CREATE OR REPLACE TABLE marts.fitness_activities AS
 SELECT
+    fitness_activity_id,
     activity_code,
     major_heading,
     activity_description,

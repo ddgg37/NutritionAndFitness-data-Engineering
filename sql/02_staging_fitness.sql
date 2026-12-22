@@ -6,6 +6,7 @@ CREATE SCHEMA IF NOT EXISTS staging;
 
 CREATE OR REPLACE TABLE staging.fitness_activities AS
 SELECT
+    fitness_activity_id,
     TRIM(major_heading) AS major_heading,
     TRIM(activity_code) AS activity_code,
     met_value,

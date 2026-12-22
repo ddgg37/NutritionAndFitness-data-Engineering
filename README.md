@@ -8,7 +8,7 @@
 
 <h3 align="center">How does it work</h3>
 
-&nbsp;&nbsp;Users can record their physical activities. By selecting an activity and entering its duration, the application estimates the calories burned using recognised physical activity intensity values (Metabolic Equivalent of Task. MET). Recorded activities are stored and displayed in an interactive calendar, allowing users to review their exercise history and monitor daily and monthly activity totals.
+&nbsp;&nbsp;Users can record their physical activities. By selecting an activity and entering its duration, the application estimates the calories burned using recognised physical activity intensity values (Metabolic Equivalent of Task. MET).
 
 &nbsp;&nbsp;The application is a personalised daily meal recommendation system. Using nutritional information from the Open Food Facts database, the application identifies suitable food products and calculates the best 10 recommended portion sizes based on the user's profile and calories burned during exercise.
 
@@ -62,24 +62,36 @@
 
 <h3 align="center">Medeallion structure</h3>
 
-I followed ETL (Extraction Transform Loading) pipeline.
+&nbsp;&nbsp;I followed ETL (Extraction Transform Loading) pipeline.
 
 **Bronze layer**
 
-I created the DDL (Data Definition Layer) tables. This happens in **01_raw.sql**. The tables are created and populated from json files. 
+&nbsp;&nbsp;I created the DDL (Data Definition Layer) tables. This happens in **01_raw.sql**. The tables are created and populated from json files. 
 Json files contain fitness and nutrition data. 
+
 - Fitness data is retrieved from a PDF downloaded from Compendium
 - Nutrition data is retrieved from Food Facts API
 
-
-
 **Silver Layer**
 
-<h3 align="center">DuckDB database data population</h3>
+&nbsp;&nbsp;From raw data tables, I clean up the data so that it is ready for next layer:
+
+**In Fitness**
+- Checking the heading is not empty
+- Remove not necessary empty spaces
+- Checking activity codes format
+- Checking MET value is higher than zero
+- Each activity has a description
+
+**In Nutrition**
+- Checking no empty values in product code
+- Ensuring the values from energy, protein, carbohydrate and fat are bigger than zero
 
 <h3 align="center">Database Model</h3>
 
-![Data Model](screenshots/FitnessNutritionDiagram.drawio.png)
+<p align="center">
+    <img src="screenshots/FitnessNutritionDiagram.drawio.png">
+</p>
 
 <h3 align="center">Nutrition & Fitness app user guide</h3>
 
@@ -95,25 +107,33 @@ Json files contain fitness and nutrition data.
 
 - Chart with monthly activities for better visual clarity
 
-<p align="left">![Nutrition & Fitness Dashboard](screenshots/mainpage.png)</p>
+<p align="center">
+  <img src="screenshots/mainpage.png">
+</p>
 
 <h4 align="left">1. Left hand side panel</h4>
 
 &nbsp;&nbsp;This panel will show you the environment you are connected to and the way to navigate between the main page and the weekly energy page
 
-![Left panel](screenshots/sidebar.png)
+<p align="center">
+  <img src="screenshots/sidebar.png">
+</p>
 
 <h4 align="left">2. Create Your Personal Profile</h4>
 
 &nbsp;&nbsp;Start by entering your personal information, including your date of birth, sex, height, weight and activity level. The application uses this information to estimate your daily calorie requirements.
 
-![Profile](screenshots/profile.png)
+<p align="center">
+  <img src="screenshots/profile.png">
+</p>
 
 <h4 align="left">3. Record Your Physical Activities</h4>
 
 &nbsp;&nbsp;Select an activity from the available exercise categories, such as running, cycling, swimming or walking. Enter the duration of your exercise. Save the activity to add it to your exercise history.
 
-![Record activity](screenshots/recordactivity.png)
+<p align="center">
+  <img src="screenshots/recordactivity.png">
+</p>
 
 <h4 align="left">4. Explore Your Activity Calendar</h4>
 
@@ -121,7 +141,9 @@ Json files contain fitness and nutrition data.
 
 &nbsp;&nbsp;Navigate between months to review your exercise history, select a date to view its recorded activities and explore daily or monthly summaries, including exercise duration and estimated calories burned.
 
-![Activity calendar](screenshots/calendar.png)
+<p align="center">
+  <img src="screenshots/calendar.png">
+</p>
 
 <h4 align="left">5. Generate Your Daily Nutrition Menu</h4>
 
@@ -129,7 +151,9 @@ Json files contain fitness and nutrition data.
 
 &nbsp;&nbsp;Using nutritional data from Open Food Facts, it identifies suitable products and calculates portion sizes to match your estimated calorie requirements.
 
-![Activity calendar](screenshots/nutritionmenu.png)
+<p align="center">
+  <img src="screenshots/nutritionmenu.png">
+</p>
 
 &nbsp;&nbsp;Recommendations are organised into three daily meals:
 
@@ -149,9 +173,9 @@ Json files contain fitness and nutrition data.
 
 &nbsp;&nbsp;Use the calendar, the monthly chart and activity summaries to monitor your exercise frequency, duration and estimated calorie expenditure over time.
 
-![Activity summary](screenshots/activitysummary.png)
-
-Note: Calorie expenditure and meal recommendations are estimates intended for general fitness and nutritional awareness, rather than individual medical or dietary advice.
+<p align="center">
+  <img src="screenshots/activitysummary.png">
+</p>
 
 <h3 align="center">Concepts used in the app</h3>
 

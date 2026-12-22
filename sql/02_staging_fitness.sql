@@ -1,9 +1,6 @@
 CREATE SCHEMA IF NOT EXISTS staging;
 
--- ==========================================
--- SILVER: Fitness 
--- ==========================================
-
+-- Fitness 
 CREATE OR REPLACE TABLE staging.fitness_activities AS
 SELECT
     fitness_activity_id,

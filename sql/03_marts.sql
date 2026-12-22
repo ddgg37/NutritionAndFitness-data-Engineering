@@ -1,9 +1,6 @@
 CREATE SCHEMA IF NOT EXISTS marts;
 
--- ==========================================
--- GOLD 1: Nutrition products
--- ==========================================
-
+-- Nutrition products
 CREATE OR REPLACE TABLE marts.nutrition AS
 SELECT
     nutrition_id,
@@ -25,11 +22,7 @@ SELECT
 
 FROM staging.nutrition;
 
-
--- ==========================================
--- GOLD 2: To show all fitness activities in App
--- ==========================================
-
+-- To show all fitness activities in App
 CREATE OR REPLACE TABLE marts.fitness_activities AS
 SELECT
     fitness_activity_id,
@@ -46,11 +39,7 @@ SELECT
 
 FROM staging.fitness_activities;
 
-
--- ==========================================
--- GOLD 3: Fitness summary by category
--- ==========================================
-
+-- Fitness summary by category
 CREATE OR REPLACE TABLE marts.fitness_summary AS
 SELECT
     major_heading,
@@ -67,10 +56,8 @@ FROM marts.fitness_activities
 
 GROUP BY major_heading;
 
--- ==========================================
--- GOLD 4: VIEW - Food products and nutritional information view
--- ==========================================
 
+-- Food products and nutritional information view
 CREATE OR REPLACE VIEW marts.food_nutrition AS
 SELECT
     product_code,
@@ -86,10 +73,8 @@ WHERE product_code IS NOT NULL
   AND TRIM(product_name) <> ''
   AND energy_kcal_100g > 0;
 
--- ==========================================
--- GOLD 7: 	Identify products suitable for each meal
--- ==========================================
 
+-- Identify products suitable for each meal
 CREATE OR REPLACE VIEW marts.meal_candidates AS
 SELECT
     n.product_code,
@@ -126,10 +111,8 @@ QUALIFY ROW_NUMBER() OVER (
         m.category
 ) = 1;
 
--- ==========================================
--- GOLD 9: Meal portions for meal recommendations
--- ==========================================
 
+-- Meal portions for meal recommendations
 CREATE OR REPLACE VIEW marts.meal_portions AS
 SELECT
     m.product_code,
@@ -160,56 +143,3 @@ SELECT
 
 FROM marts.meal_candidates m
 CROSS JOIN generate_series(50, 1000, 50) AS p(portion_grams);
-
--- ==========================================
--- GOLD 8: Meal templates with ingredients
--- ==========================================
-
--- CREATE TABLE IF NOT EXISTS marts.meal_templates (
---     meal_id INTEGER PRIMARY KEY,
---     meal_name VARCHAR,
---     meal_type VARCHAR
--- );
-
--- CREATE TABLE IF NOT EXISTS marts.meal_ingredients (
---     meal_id INTEGER,
---     product_code VARCHAR,
---     quantity_grams DOUBLE
--- );
-
--- ==========================================
--- GOLD 8: Calculate nutritional value 
--- ==========================================
-
--- CREATE OR REPLACE VIEW marts.meal_nutrition AS
--- SELECT
---     m.meal_id,
---     m.meal_name,
---     m.meal_type,
-
---     ROUND(
---         SUM(
---             f.energy_kcal_100g
---             * i.quantity_grams / 100.0
---         ), 1
---     ) AS total_kcal,
-
---     ROUND(
---         SUM(
---             f.proteins_100g
---             * i.quantity_grams / 100.0
---         ), 1
---     ) AS total_protein_g
-
--- FROM marts.meal_templates m
--- JOIN marts.meal_ingredients i
---     ON m.meal_id = i.meal_id
--- JOIN marts.food_nutrition f
---     ON i.product_code = f.product_code
-
--- GROUP BY
---     m.meal_id,
---     m.meal_name,
---     m.meal_type;
-
-    

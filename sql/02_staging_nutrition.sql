@@ -1,9 +1,7 @@
 CREATE SCHEMA IF NOT EXISTS staging;
 
--- ==========================================
--- SILVER: Nutrition 
--- ==========================================
 
+-- Nutrition 
 CREATE OR REPLACE TABLE staging.nutrition AS
 SELECT
     nutrition_id,

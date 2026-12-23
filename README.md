@@ -1,4 +1,4 @@
-<h1 align="center">Nutrition and Fitness Dashboard</h1>
+# Nutrition and Fitness Dashboard
 
 &nbsp;&nbsp;**Nutrition & Fitness** is an application designed to help users monitor their physical activities, estimate calories burned during exercise and discover personalised meal recommendations.
 
@@ -8,7 +8,7 @@
 
 &nbsp;&nbsp;You can access the Streamlit cloud version: https://nutritionandfitness.streamlit.app
 
-<h3 align="center">How does it work</h3>
+## How does it work
 
 &nbsp;&nbsp;Users can record their physical activities. By selecting an activity and entering its duration, the application estimates the calories burned using recognised physical activity intensity values (Metabolic Equivalent of Task. MET).
 
@@ -16,12 +16,12 @@
 
 &nbsp;&nbsp;Meal recommendations are organised into breakfast, lunch and dinner. Users can explore suggested foods, their portion sizes and nutritional values, including calories, proteins, carbohydrates and fats.
 
-<h3 align="center">Data Sources</h3>
+## Data Sources
 
 &nbsp;&nbsp;The Nutrition & Fitness application integrates information from two main publicly available data sources: 
 
-- Open Food Facts API.
-- Compendium of Physical Activities.
+- Open Food Facts API: https://world.openfoodfacts.org
+- Compendium of Physical Activities: https://pacompendium.com/adult-compendium/
 
 &nbsp;&nbsp;**Open Food Facts** is an open, collaborative database containing nutritional information about food products from around the world.
 
@@ -37,18 +37,18 @@
 
 &nbsp;&nbsp;API requests are organised by food category and support pagination, allowing the application to retrieve products in manageable batches. Each request returns information such as product names, brands, categories and nutritional values.
 
-- API requests settings are set by dev and prod environments
+- API requests settings are set by **dev** and **prod** environments
 - So that the communication is as smooth as possible, there are different values that can be controlled in API communication through each environment settings:
-  + Maximum number of pages to retrieve
-  + Number of products per page 
-  + Delay in seconds per failed attempt
-  + Maximum number of failed attempts
+  + Maximum number of pages to retrieve.
+  + Number of products per page.
+  + Delay in seconds per failed attempt.
+  + Maximum number of failed attempts.
 
 &nbsp;&nbsp;The API responses are saved locally as JSON files, preserving the original source data before it is processed and loaded into DuckDB.
 
-&nbsp;&nbsp;The **Compendium of Physical Activities** is a scientific reference developed to standardise the classification of physical activities. Each activity is associated with a Metabolic Equivalent of Task (MET) value; this value will be used in calories calculation. This information is obtained from a PDF document.
+&nbsp;&nbsp;The **Compendium of Physical Activities** is a standardised classification of physical activities. Each activity is associated with a Metabolic Equivalent of Task (MET) value; this value will be used in calories calculation. This information is obtained from a PDF document.
 
-&nbsp;&nbsp;The application extracts the following information, from a downloaded pdf data:
+&nbsp;&nbsp;The application extracts the following information:
 
 - **Activity code:** A unique identifier assigned to each physical activity.
 
@@ -58,25 +58,24 @@
 
 - **MET value:** A numerical measure of the activity's energy intensity.
 
-<h2 align="center">Data Engineering analysis</h2>
+[!NOTE]
+I am not storing th duckdb files in Github, but there are development and production json files that can be converted into duckdb. This will require **offline** option when [running the pipeline](#commands-to-run-the-app-and-store-data-in-duckdb-database).
 
-&nbsp;&nbsp;This secion is just a small description regarding how the data is organized
+## Data Engineering analysis
 
-<h3 align="center">Medeallion structure</h3>
+&nbsp;&nbsp;This secion is just a small description regarding how the data is organized.
+
+### Medeallion structure
 
 &nbsp;&nbsp;I followed ETL (Extraction Transform Loading) pipeline.
 
 **Bronze layer**
 
-&nbsp;&nbsp;I created the DDL (Data Definition Layer) tables. This happens in **01_raw.sql**. The tables are created and populated from json files. 
-Json files contain fitness and nutrition data. 
-
-- Fitness data is retrieved from a PDF downloaded from Compendium
-- Nutrition data is retrieved from Food Facts API
+&nbsp;&nbsp;I created the DDL (Data Definition Layer) tables. This happens in **01_raw.sql**. The tables are created and populated from json files which contain fitness and nutrition data. 
 
 **Silver Layer**
 
-&nbsp;&nbsp;From raw data tables, I clean up the data so that it is ready for next layer:
+&nbsp;&nbsp;From raw data tables, I check the data is in correct state:
 
 **In Fitness**
 - Checking the heading is not empty
@@ -86,16 +85,17 @@ Json files contain fitness and nutrition data.
 - Each activity has a description
 
 **In Nutrition**
-- Checking no empty values in product code
+- Checking no empty product code values
 - Ensuring the values from energy, protein, carbohydrate and fat are bigger than zero
 
-<h3 align="center">Database Model</h3>
+## Database Model
 
 <p align="center">
     <img src="screenshots/FitnessNutritionDiagram.drawio.png">
 </p>
 
-<h3 align="center">Nutrition & Fitness app user guide</h3>
+
+## Nutrition & Fitness app user guide
 
 &nbsp;&nbsp;You can find the Streamlit live version here: https://nutritionandfitness.streamlit.app
 
@@ -113,7 +113,7 @@ Json files contain fitness and nutrition data.
   <img src="screenshots/mainpage.png">
 </p>
 
-<h4 align="left">1. Left hand side panel</h4>
+### 1. Left hand side panel
 
 &nbsp;&nbsp;This panel will show you the environment you are connected to and the way to navigate between the main page and the weekly energy page
 
@@ -121,7 +121,7 @@ Json files contain fitness and nutrition data.
   <img src="screenshots/sidebar.png">
 </p>
 
-<h4 align="left">2. Create Your Personal Profile</h4>
+### 2. Create Your Personal Profile
 
 &nbsp;&nbsp;Start by entering your personal information, including your date of birth, sex, height, weight and activity level. The application uses this information to estimate your daily calorie requirements.
 
@@ -129,7 +129,7 @@ Json files contain fitness and nutrition data.
   <img src="screenshots/profile.png">
 </p>
 
-<h4 align="left">3. Record Your Physical Activities</h4>
+### 3. Record Your Physical Activities
 
 &nbsp;&nbsp;Select an activity from the available exercise categories, such as running, cycling, swimming or walking. Enter the duration of your exercise. Save the activity to add it to your exercise history.
 
@@ -137,7 +137,7 @@ Json files contain fitness and nutrition data.
   <img src="screenshots/recordactivity.png">
 </p>
 
-<h4 align="left">4. Explore Your Activity Calendar</h4>
+### 4. Explore Your Activity Calendar
 
 &nbsp;&nbsp;The interactive calendar provides an overview of your recorded physical activities.
 
@@ -147,7 +147,7 @@ Json files contain fitness and nutrition data.
   <img src="screenshots/calendar.png">
 </p>
 
-<h4 align="left">5. Generate Your Daily Nutrition Menu</h4>
+### 5. Generate Your Daily Nutrition Menu
 
 &nbsp;&nbsp;The application generates personalised food recommendations based on your profile and exercise information.
 
@@ -169,7 +169,7 @@ Json files contain fitness and nutrition data.
 
 &nbsp;&nbsp;The suggested portion sizes help you understand how different food products contribute to your estimated daily energy requirements.
 
-<h4 align="left">6. Monitor Your Progress</h4>
+### 6. Monitor Your Progress
 
 &nbsp;&nbsp;You can build a personal exercise history:
 
@@ -179,7 +179,7 @@ Json files contain fitness and nutrition data.
   <img src="screenshots/activitysummary.png">
 </p>
 
-<h3 align="center">Concepts used in the app</h3>
+## Concepts used in the app
 
 &nbsp;&nbsp;To be able to calculate the amount of energy we burn we need first to know the daily energy we consume without doing any activity.
 
@@ -189,7 +189,7 @@ Json files contain fitness and nutrition data.
 - The recommended calories we calculate are: Recommended calories = BMR* 1.2 + Net exercise calories
 
 
-<h3 align="center">Project structure</h3>
+## Project structure
 
 &nbsp;&nbsp;The project is organised into several main directories:scale
 
@@ -214,7 +214,7 @@ Json files contain fitness and nutrition data.
 - Two environments: **dev** and **prod**. Environment settings can be found in **.env.dev** and **.env.prod**
 
 
-<h3 align="center">Setup a small Data Warehouse</h3>
+## Setup a small Data Warehouse
 
 The Nutrition & Fitness project implements a **lightweight analytical data platform** using DuckDB and a **Medallion pipeline**. 
 
@@ -230,7 +230,7 @@ The Nutrition & Fitness project implements a **lightweight analytical data platf
           + weekly_energy_balance: Aggregates daily energy data into weekly summary.
       
 
-<h3 align="center">Commands to retrieve data and store in DuckDB database</h3>
+## Commands to run the app and store data in DuckDB database
 
 - Run the medallion pipeline and create a duckdb database
 
@@ -253,7 +253,7 @@ The Nutrition & Fitness project implements a **lightweight analytical data platf
   `python -m src.pipeline.run_pipeline [--env dev or prod] [--pipeline_mode online]`
 
 
-<h3 align="center">How to setup this project locally</h3>
+## How to setup this project locally
 
 I recommend creating a **virtual environment** for Python
 
@@ -267,7 +267,7 @@ In **requirements.txt** you will find all the technologies you need to run this 
 `python -m pip install --upgrade pip`
 `python -m pip install -r requirements.txt`
 
-<h3 align="center">Streamlit cloud installation</h3>
+## Streamlit cloud installation
 
 &nbsp;&nbsp;When uploading to Streamlit cloud, the application detects it is in cloud deployment this will trigger few steps:
 

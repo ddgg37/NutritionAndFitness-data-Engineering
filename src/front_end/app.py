@@ -30,10 +30,6 @@ from src.front_end.app_controller import (load_daily_activities_in_session,
                                           select_environment
                                           )
 
-from src.front_end.energy_balance_controller import (
-    show_energy_balance_dashboard
-)
-
 st.session_state.deployment = os.getenv("DEPLOYMENT", "local")
 
 env = select_environment(st.session_state.deployment)
@@ -71,8 +67,7 @@ st.sidebar.divider()
 page = st.sidebar.radio(
     "Navigation",
     [
-        "Nutrition & Fitness",
-        "Weekly Energy Balance"
+        "Nutrition & Fitness"
     ]
 )
 
@@ -127,15 +122,3 @@ if page == "Nutrition & Fitness":
 
     display_action_buttons(db_file, env, activities)
     calendarChartAndSummaries(db_file)
-
-elif page == "Weekly Energy Balance":
-    #----------------------------------
-    # to show the energy balanace panel
-    #----------------------------------
-    logger.debug(f"Database file {db_file}")
-    logger.debug(f"Database file type {type(db_file)}")
-    show_energy_balance_dashboard(
-        db_file=db_file,
-        user_id=1,
-        env=env
-    )        

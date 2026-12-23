@@ -14,7 +14,6 @@ from config.settings import (
     )
 from src.services.activity_logger_service import get_activity_log
 from src.services.user_profile_service import (
-    get_first_user_service,
     get_user_profile_service,
     save_user_profile,
     get_user_baseline_service
@@ -463,10 +462,6 @@ def load_daily_activities_in_session(db_path: str | Path,
         selected_date
     )
 
-    #if activity_log is None or activity_log.empty:
-    #    st.info("No activities recorded for this date.")
-    #    st.stop
-
     return activity_log
 
 
@@ -513,7 +508,7 @@ def record_activity_dialog(
             value=f"{menu_met:.1f}",disabled=True
         )
 
-    user_profile = get_first_user_service(db_path)
+    user_profile = get_user_profile_service(db_path,1)
     if user_profile is None:
         st.warning(
             "Please create a user profile before recording an activity."
@@ -555,16 +550,8 @@ def user_profile_dialog(
     db_file
     ):
 
-    user_id = 1
-
-    user_profile = get_first_user_service(db_file)
-    if user_profile is None:
-        st.warning(
-            "The user does not exist. Please create a user profile before recording an activity."
-        )    
-
     # Retrieve saved profile from DuckDB
-    profile = get_user_profile_service(db_file, user_id)
+    profile = get_user_profile_service(db_file, 1)
 
     if profile is None:
         profile = {
@@ -682,7 +669,7 @@ def generate_meal_recommendations_dialog(db_path, selected_date, env):
         selected_date
     )
 
-    user_profile = get_first_user_service(db_path)
+    user_profile = get_user_profile_service(db_path,1)
     if user_profile is None:
         st.warning(
             "Please create a user profile before recording an activity."
@@ -850,7 +837,6 @@ def calculate_meal_targets(daily_activities,
                            ):
 
     # Exercise calories above resting expenditure.
-    # Assumes calories_burned = MET * weight * hours.
     net_calories = (
         float(
             (
@@ -909,7 +895,7 @@ def generate_weekly_meal_recommendations_dialog(
     )
 
     # Retrieve user profile
-    user_profile = get_first_user_service(db_path)
+    user_profile = get_user_profile_service(db_path,1)
 
     if user_profile is None:
         st.warning(
@@ -1223,73 +1209,6 @@ def render_calendar(
             days_in_month,
             activity_summary
         )
-
-#----------------------------------------------------------
-# It sets up the calendar data for fill_in_calendar
-#---------------------------------------------------------
-# def draw_calendar(
-#         week_start,
-#         first_weekday,
-#         days_in_month,
-#         activity_summary
-# ):
-#     columns = st.columns(7, gap="small")
-
-#     for weekday_index in range(7):
-
-#         cell_index = week_start + weekday_index
-#         day_number = cell_index - first_weekday + 1
-
-#         with columns[weekday_index]:
-
-#             if not (1 <= day_number <= days_in_month):
-#                 st.empty()
-#                 continue
-
-#             current_date = date(st.session_state.calendar_year, 
-#                                 st.session_state.calendar_month, 
-#                                 day_number
-#                                 )                
-            
-#             summary = activity_summary.get(
-#                 current_date,
-#                 {"count": 0, "minutes": 0, "calories": 0.0}
-#             )
-
-#             logger.debug(
-#                 f"222CURRENT DATE: {current_date} - "
-#                 f"count: {summary['count']} - "
-#                 f"minutes: {summary['minutes']} - "
-#                 f"calories: {summary['calories']}"
-#             )
-
-#             is_selected = (
-#                 current_date ==
-#                 st.session_state.selected_date
-#             )
-
-#             is_today = current_date == date.today()
-
-#             count = summary["count"]
-#             calories = summary["calories"]
-
-#             # Card colours
-#             border_color = (
-#                 "#3b82f6" if is_selected else "#d1d5db"
-#             )
-
-#             background = (
-#                 "rgba(59,130,246,0.08)"
-#                 if is_selected else "transparent"
-#             )
-
-#             activity_color = (
-#                 "#16a34a" if count > 0 else "#9ca3af"
-#             )
-
-#             today_label = " • Today" if is_today else ""
-
-#             fill_in_calendar(is_today,current_date,is_selected,day_number,count,calories)
 
 def daily_activity_summary(db_file: str | Path):
 

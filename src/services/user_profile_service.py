@@ -13,7 +13,7 @@ from src.queries.sql_helper import (
 
 logger = logging.getLogger(__name__)
 
-def get_first_user_service(db_path: str | Path):
+'''def get_first_user_service(db_path: str | Path):
 
     try:    
         with duckdb.connect(str(db_path)) as conn:
@@ -32,7 +32,7 @@ def get_first_user_service(db_path: str | Path):
     except duckdb.Error as exc:
         DuckDBExceptionHandler.handle_exception(exc)
         raise  
-
+'''
 def get_user_profile_service(db_path: str | Path, 
                              user_id: int
                              ):
@@ -44,7 +44,7 @@ def get_user_profile_service(db_path: str | Path,
         if result is None:
             return None
 
-        logger.debug(f"user profile {len(result)}")
+        logger.debug(f"user profile attributes {len(result)}")
 
         return {
             "nick_name": result[0],

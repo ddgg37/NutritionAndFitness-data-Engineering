@@ -62,27 +62,3 @@ def energy_db():
 
     finally:
         conn.close()
-
-
-@pytest.fixture
-def weekly_db(energy_db):
-
-    energy_db.execute(
-        (SQL_DIR / "07_weekly_energy_balance.sql").read_text(
-            encoding="utf-8"
-        )
-    )
-
-    return energy_db
-
-# monkeypatch allow us to keep the test cases in duckdb memory database,
-# instead of a physical database
-@pytest.fixture
-def mock_energy_connection(weekly_db, monkeypatch):
-
-    monkeypatch.setattr(
-        "src.services.energy_balance_service.duckdb.connect",
-        lambda *args, **kwargs: weekly_db.cursor()
-    )
-
-    return ":memory:"

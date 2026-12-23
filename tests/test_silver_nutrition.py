@@ -17,7 +17,11 @@ def nutrition_connection():
             con.execute(f"""
                 CREATE SCHEMA IF NOT EXISTS raw;
 
+                CREATE SEQUENCE IF NOT EXISTS raw.nutrition_seq START 1;
+
                 CREATE TABLE raw.nutrition (
+                    nutrition_id BIGINT PRIMARY KEY
+                        DEFAULT nextval('raw.nutrition_seq'),
                     product_code VARCHAR,
                     product_name VARCHAR,
                     brands VARCHAR,
@@ -36,12 +40,12 @@ def nutrition_connection():
 
                 INSERT INTO raw.nutrition VALUES
                 (
-                    '123', ' Oat flakes ', 'Brand A',
+                    1,'123', ' Oat flakes ', 'Brand A',
                     'Breakfast cereals', '500g', '50g', 'UK',
                     380, 13, 67, 7, '{source_file}', '{imported_datetime}'
                 ),
                 (
-                    '456', 'Banana', 'Brand B',
+                    2,'456', 'Banana', 'Brand B',
                     'Fruits', '100g', '100g', 'UK',
                     89, 1.1, 23, 0.3, '{source_file}', '{imported_datetime}'
                 );

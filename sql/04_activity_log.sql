@@ -57,10 +57,7 @@ SELECT
 FROM app.activity_log
 GROUP BY activity_date;
 
--- ==========================================
--- GOLD 5: VIEW - Daily exercise 
--- ==========================================
-
+-- Daily exercise 
 CREATE OR REPLACE VIEW marts.daily_exercise AS
 SELECT
     activity_date,

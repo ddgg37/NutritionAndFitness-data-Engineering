@@ -16,16 +16,27 @@ def fitness_connection():
             con.execute(f"""
                 CREATE SCHEMA IF NOT EXISTS raw;
 
+                CREATE SEQUENCE IF NOT EXISTS raw.fitness_activities_seq START 1;
+
                 CREATE TABLE raw.fitness_activities (
-                    "major_heading" VARCHAR,
-                    "activity_code" VARCHAR,                
-                    "met_value" DOUBLE,
-                    "activity_description" VARCHAR,
-                    "_source_file" VARCHAR,
-                    "_imported_datetime" TIMESTAMP
+                    fitness_activity_id  INT PRIMARY KEY
+                         DEFAULT nextval('raw.fitness_activities_seq'),
+                    major_heading VARCHAR,
+                    activity_code VARCHAR,                
+                    met_value DOUBLE,
+                    activity_description VARCHAR,
+                    _source_file VARCHAR,
+                    _imported_datetime TIMESTAMP
                 );
 
-                INSERT INTO raw.fitness_activities VALUES
+                INSERT INTO raw.fitness_activities (
+                    major_heading,
+                    activity_code,
+                    met_value,
+                    activity_description,
+                    _source_file,
+                    _imported_datetime
+                )VALUES
                     ('Bicycling', '13030', 1.5, ' Eating, sitting ','{source_file}', '{imported_datetime}'),
                     ('Bicycling', '15010', 4.3, 'Archery','{source_file}', '{imported_datetime}'),
                     ('Bicycling', '99999', -2.0, 'Invalid activity','{source_file}', '{imported_datetime}');
@@ -93,14 +104,20 @@ def test_fitness_empty_activity_description(fitness_connection):
 
     fitness_connection.execute("""
         INSERT INTO raw.fitness_activities (
-            "major_heading",
-            "activity_code",
-            "activity_description",
-            "met_value"
+            major_heading,
+            activity_code,
+            activity_description,
+            met_value
         )
-        VALUES ('Bicycling','99999', '', 2.5);
+        VALUES ('Bicycling','88888', '', 2.5);
     """)
 
+
+    # Refresh Silver
+    fitness_connection.execute(
+        (PROJECT_ROOT / "sql/02_staging_fitness.sql")
+        .read_text(encoding="utf-8")
+    )
 
     # Check whether the invalid record reached Silver
     result = fitness_connection.execute("""

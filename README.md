@@ -223,11 +223,9 @@ The Nutrition & Fitness project implements a **lightweight analytical data platf
     + Bronze: To ingest raw data, loading from JSON files into Duckdb using **01_raw.sql**
     + Silver: Clean and standardise data, converting data types, structuring records and preparing datasets using **02_staging_*.sql**
     + Gold: Applying business transformation, calculating food portions, classifying products and creating analytical views using **03_marts.sql**
-    + App: The rest of the sql queries are calculations related to app functionality
+    + App: The rest of the sql queries are calculations related to app functionality: **04_activity_log.sql** and **05_food_log.sql**
           + activity_log: Stores recorded physical activities and their estimated energy burned
-          + food_log: Stores food consumption like portions, calories and macronutrients.
-          + energy_balance: Calculates the daily calorie consumption.
-          + weekly_energy_balance: Aggregates daily energy data into weekly summary.
+          + food_log: Stores food consumption like portions, calories and macronutrients.          
       
 
 ## Commands to run the app and store data in DuckDB database

@@ -1,29 +1,7 @@
 CREATE SCHEMA IF NOT EXISTS marts;
 
--- Nutrition products
-CREATE OR REPLACE TABLE marts.nutrition AS
-SELECT
-    nutrition_id,
-    product_code,
-    product_name,
-    brands,
-    categories,
-
-    ROUND(energy_kcal_100g, 2) AS calories_per_100g,
-    ROUND(proteins_100g, 2) AS proteins_per_100g,
-    ROUND(carbohydrates_100g, 2) AS carbohydrates_per_100g,
-    ROUND(fat_100g, 2) AS fat_per_100g,
-
-    CASE
-        WHEN energy_kcal_100g < 100 THEN 'Low calorie'
-        WHEN energy_kcal_100g < 300 THEN 'Medium calorie'
-        ELSE 'High calorie'
-    END AS calorie_category
-
-FROM staging.nutrition;
-
 -- To show all fitness activities in App
-CREATE OR REPLACE TABLE marts.fitness_activities AS
+CREATE OR REPLACE VIEW marts.fitness_activities AS
 SELECT
     fitness_activity_id,
     activity_code,
@@ -38,41 +16,6 @@ SELECT
     END AS intensity_level
 
 FROM staging.fitness_activities;
-
--- Fitness summary by category
-CREATE OR REPLACE TABLE marts.fitness_summary AS
-SELECT
-    major_heading,
-
-    COUNT(*) AS total_activities,
-
-    ROUND(AVG(met_value), 2) AS average_met,
-
-    ROUND(MIN(met_value), 2) AS minimum_met,
-
-    ROUND(MAX(met_value), 2) AS maximum_met
-
-FROM marts.fitness_activities
-
-GROUP BY major_heading;
-
-
--- Food products and nutritional information view
-CREATE OR REPLACE VIEW marts.food_nutrition AS
-SELECT
-    product_code,
-    product_name,
-    categories,
-    energy_kcal_100g,
-    proteins_100g,
-    carbohydrates_100g,
-    fat_100g
-FROM staging.nutrition
-WHERE product_code IS NOT NULL
-  AND product_name IS NOT NULL
-  AND TRIM(product_name) <> ''
-  AND energy_kcal_100g > 0;
-
 
 -- Identify products suitable for each meal
 CREATE OR REPLACE VIEW marts.meal_candidates AS

@@ -69,18 +69,3 @@ def test_fitness_intensity_classification(gold_db_connection):
     assert result is not None
     assert result[0] == "High"
 
-
-def test_fitness_summary_totals(gold_db_connection):
-    """We check that the fitness_summary comes from fitness_activities"""
-
-    result = gold_db_connection.execute("""
-        SELECT SUM(total_activities)
-        FROM marts.fitness_summary
-    """).fetchone()[0]
-
-    activity_count = gold_db_connection.execute("""
-        SELECT COUNT(*)
-        FROM marts.fitness_activities
-    """).fetchone()[0]
-
-    assert result == activity_count

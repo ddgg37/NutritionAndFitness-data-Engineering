@@ -6,6 +6,8 @@
 
 &nbsp;&nbsp;The application combines nutritional information with physical activity data to recommend daily meals based on individual characteristics, energy requirements and exercise levels, helping users better understand the relationship between nutrition and physical fitness.
 
+&nbsp;&nbsp;You can access the Streamlit cloud version: https://nutritionandfitness.streamlit.app
+
 <h3 align="center">How does it work</h3>
 
 &nbsp;&nbsp;Users can record their physical activities. By selecting an activity and entering its duration, the application estimates the calories burned using recognised physical activity intensity values (Metabolic Equivalent of Task. MET).
@@ -95,7 +97,7 @@ Json files contain fitness and nutrition data.
 
 <h3 align="center">Nutrition & Fitness app user guide</h3>
 
-&nbsp;&nbsp;You can find the Streamlit live version here: 
+&nbsp;&nbsp;You can find the Streamlit live version here: https://nutritionandfitness.streamlit.app
 
 &nbsp;&nbsp;The principal page shows:
 
@@ -265,5 +267,16 @@ In **requirements.txt** you will find all the technologies you need to run this 
 `python -m pip install --upgrade pip`
 `python -m pip install -r requirements.txt`
 
+<h3 align="center">Streamlit cloud installation</h3>
 
+&nbsp;&nbsp;When uploading to Streamlit cloud, the application detects it is in cloud deployment this will trigger few steps:
+
+- In app.py checks if environment variable DEPLOYMENT exist, if cloud is set then prod database will be loaded
+
+The rest of varibales that will be loaded in Streamlit cloud:
+
+`DEPLOYMENT = "cloud"
+API_URL = "https://world.openfoodfacts.org/api/v2/search"
+API_USER_AGENT = "NutritionFitnessDataEngineering/1.0 (contact: techgorimprove@gmail.com)"
+LOG_LEVEL = "info"`
 

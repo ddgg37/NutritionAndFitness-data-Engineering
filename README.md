@@ -1,4 +1,35 @@
-# Nutrition and Fitness Dashboard
+
+
+# Nutrition and Fitness App
+
+
+## Table of Contents
+
+- [Introduction](#introduction-to-nutrition-and-fitness-dashboard)
+- [How does it work](#how-does-it-work)
+- [Data Sources](#data-sources)
+- [How data is structured](#how-data-is-structured)
+  - [Medallion structure](#medallion-structure)
+  - [Database Model](#database-model)
+- [Nutrition & Fitness app user guide](#nutrition--fitness-app-user-guide)    
+	- [1. Left hand side panel](#1-left-hand-side-panel)
+	- [2. Create Your Personal Profile](#2-create-your-personal-profile)
+	- [3. Record Your Physical Activities](#3-record-your-physical-activities)
+	- [4. Explore Your Activity Calendar](#4-explore-your-activity-calendar)
+	- [5. Generate Your Daily Nutrition Menu](#5-generate-your-daily-nutrition-menu)
+	- [6. Monitor Your Progress](#6-monitor-your-progress)
+- [Concepts used in the app](#concepts-used-in-the-app)
+- [Project structure](#project-structure)
+  - [Other project features](#other-project-features)
+- [Setup a small Data Warehouse](#setup-a-small-data-warehouse)
+- [Commands to run the app and store data in DuckDB database](#commands-to-run-the-app-and-store-data-in-duckDB-database)
+- [How to setup this project locally](#how-to-setup-this-project-locally)
+- [Streamlit cloud installation](#streamlit-cloud-installation)
+- [How AI helped me creating this project](#how-ai-helped-me-creating-this-project)
+- [Next steps in this project](#next-steps-in-this-project)
+
+
+## Introduction
 
 &nbsp;&nbsp;**Nutrition & Fitness** is an application designed to help users monitor their physical activities, estimate calories burned during exercise and discover personalised meal recommendations.
 
@@ -6,7 +37,7 @@
 
 &nbsp;&nbsp;The application combines nutritional information with physical activity data to recommend daily meals based on individual characteristics, energy requirements and exercise levels, helping users better understand the relationship between nutrition and physical fitness.
 
-&nbsp;&nbsp;You can access the Streamlit cloud version: https://nutritionandfitness.streamlit.app
+&nbsp;&nbsp;You can access **Nutrition & Fitness** the Streamlit cloud version: https://nutritionandfitness.streamlit.app
 
 ## How does it work
 
@@ -18,7 +49,7 @@
 
 ## Data Sources
 
-&nbsp;&nbsp;The Nutrition & Fitness application integrates information from two main publicly available data sources: 
+&nbsp;&nbsp;The application integrates information from two main publicly available data sources: 
 
 - Open Food Facts API: https://world.openfoodfacts.org
 - Compendium of Physical Activities: https://pacompendium.com/adult-compendium/
@@ -35,7 +66,7 @@
 
 - **Portion information:** Product quantity and serving size, when available.
 
-&nbsp;&nbsp;API requests are organised by food category and support pagination, allowing the application to retrieve products in manageable batches. Each request returns information such as product names, brands, categories and nutritional values.
+&nbsp;&nbsp;API requests are made from Python project and it supports few settings, allowing the application to retrieve products in manageable batches. Each request returns information such as product names, brands, categories and nutritional values.
 
 - API requests settings are set by **dev** and **prod** environments
 - So that the communication is as smooth as possible, there are different values that can be controlled in API communication through each environment settings:
@@ -59,13 +90,16 @@
 - **MET value:** A numerical measure of the activity's energy intensity.
 
 [!NOTE]
-I am not storing th duckdb files in Github, but there are development and production json files that can be converted into duckdb. This will require **offline** option when [running the pipeline](#commands-to-run-the-app-and-store-data-in-duckdb-database).
+I am not uploading the duckdb files in Github, but there are development and production json files that can be converted into duckdb. This will require **offline** option when [running the pipeline](#commands-to-run-the-app-and-store-data-in-duckdb-database).
 
-## Data Engineering analysis
+## How data is structured
 
-&nbsp;&nbsp;This secion is just a small description regarding how the data is organized.
+&nbsp;&nbsp;The data goes through multiple stages:
+  - Data extraction from json
+  - Data transformation regarding, spaces or wrong values
+  - Data loading into a final **mart** and **app** tables and views
 
-### Medeallion structure
+### Medallion structure
 
 &nbsp;&nbsp;I followed ETL (Extraction Transform Loading) pipeline.
 
@@ -78,17 +112,20 @@ I am not storing th duckdb files in Github, but there are development and produc
 &nbsp;&nbsp;From raw data tables, I check the data is in correct state:
 
 **In Fitness**
-- Checking the heading is not empty
+
 - Remove not necessary empty spaces
 - Checking activity codes format
 - Checking MET value is higher than zero
 - Each activity has a description
 
 **In Nutrition**
+
 - Checking no empty product code values
 - Ensuring the values from energy, protein, carbohydrate and fat are bigger than zero
 
-## Database Model
+### Database Model
+
+&nbsp;&nbsp;This picture is a more graphic way to describe how the data flows from the raw to the ready to use stage.
 
 <p align="center">
     <img src="screenshots/FitnessNutritionDiagram.drawio.png">
@@ -96,8 +133,6 @@ I am not storing th duckdb files in Github, but there are development and produc
 
 
 ## Nutrition & Fitness app user guide
-
-&nbsp;&nbsp;You can find the Streamlit live version here: https://nutritionandfitness.streamlit.app
 
 &nbsp;&nbsp;The principal page shows:
 
@@ -123,7 +158,7 @@ I am not storing th duckdb files in Github, but there are development and produc
 
 ### 2. Create Your Personal Profile
 
-&nbsp;&nbsp;Start by entering your personal information, including your date of birth, sex, height, weight and activity level. The application uses this information to estimate your daily calorie requirements.
+&nbsp;&nbsp;Start by entering your personal information, including your date of birth, sex, height, weight and activity level. The application uses this information to estimate your daily calorie requirements. With this inofmration the application will be able to calculate you MET value.
 
 <p align="center">
   <img src="screenshots/profile.png">
@@ -131,7 +166,7 @@ I am not storing th duckdb files in Github, but there are development and produc
 
 ### 3. Record Your Physical Activities
 
-&nbsp;&nbsp;Select an activity from the available exercise categories, such as running, cycling, swimming or walking. Enter the duration of your exercise. Save the activity to add it to your exercise history.
+&nbsp;&nbsp;Select an activity from the available exercise categories. Enter the duration of your exercise. Save the activity to add it to your exercise calendar.
 
 <p align="center">
   <img src="screenshots/recordactivity.png">
@@ -181,38 +216,57 @@ I am not storing th duckdb files in Github, but there are development and produc
 
 ## Concepts used in the app
 
-&nbsp;&nbsp;To be able to calculate the amount of energy we burn we need first to know the daily energy we consume without doing any activity.
+&nbsp;&nbsp;To be able to calculate the amount of energy we burn, we need first to know the daily energy we consume without doing any activity.
 
 - BMR (Basal Metabolic Rate) is the minimum energy your body needs to maintain vital functions like breathing, blood circulation, or brain function. This is the **baseline** value.
 - The activity factor is based on a sedentary activity (1.2).
 - MET is the estimation of burned energy when doing an activity
-- The recommended calories we calculate are: Recommended calories = BMR* 1.2 + Net exercise calories
+- The recommended calories we calculate are: 
+
+`Recommended calories = BMR* 1.2 + Net exercise calories`
 
 
 ## Project structure
 
-&nbsp;&nbsp;The project is organised into several main directories:scale
+&nbsp;&nbsp;The project is organised into several folders:
 
 - config/ — Contains application settings, database configurations and logging management.
 
-- src/ — Contains the core Python code, including API integration, PDF data extraction, activity tracking, user profile management, database conversion and meal recommendation services.
+- data/database/ — Stores source **Duckdb datasets**.
 
-- src/frontend/ — Contains the **Streamlit** user interface and application controller, responsible for user interactions and displaying information.
+- data/raw/ — Json files extracted from pdf and API requests, this is the **prod** data.
 
-- src/services/ — Implements business logic and database operations used by the application.
+- data/staging/ — Json files extracted from API requests, this is **dev** data.
 
-- src/queries/ — Stores SQL queries used by the Python services.
+- logs/ — where all debug, info level logging is stored
 
-- sql/ — Contains SQL scripts for creating **database schemas**, tables and views, including the **Bronze, Silver and Gold transformation layers**.
+- screenshots/ — pictures to add in README
 
-- data/ — Stores source **Duckdb datasets** and extracted JSON files containing nutritional and physical activity information.
+- sql/ - Contains SQL scripts for creating **database schemas**, tables and views, including the **Bronze, Silver and Gold layers**.
 
-- tests/ — Contains automated **Pytest** tests to validate data transformations, database operations and application functionality.
+- src/api/ - API request and joson file creating functionality.
+
+- src/exception/ - These are the only classes I use to handle API and DuckDB exceptions
+
+- src/front_end/ - Contains the **Streamlit** user interface and application controller, responsible for user interactions and displaying information.
+
+- src/pipeline/ - It contains the implementation regarding going the whole DuckDB database creation.
+
+- src/queries/ - Stores SQL queries used by the Python services.
+
+- src/services/ - Implements business logic and database operations used by the application.
+
+- tests/ - Contains automated **Pytest** tests to validate data transformations, database operations and application functionality.
 
 &nbsp;&nbsp;**Flow:** app → controller → services → DuckDB
 
 - Two environments: **dev** and **prod**. Environment settings can be found in **.env.dev** and **.env.prod**
 
+### Other project features
+
+- .gitignore - To avoid uploading few files/folders into Github
+- requirements.txt - Contains all the technologies used in this project. It is useful to setup quickly a Nutrition and Fitness application locally.
+- .env.* - We have two environments, these files contain some application settings variables.
 
 ## Setup a small Data Warehouse
 
@@ -220,10 +274,10 @@ The Nutrition & Fitness project implements a **lightweight analytical data platf
 
 - Data from Open Food Facts API and the Compendium of Physical Activities is ingested, cleaned and transformed (ETL) through Bronze, Silver and Gold layers (Medallion pipeline). 
 
-    + Bronze: To ingest raw data, loading from JSON files into Duckdb using **01_raw.sql**
-    + Silver: Clean and standardise data, converting data types, structuring records and preparing datasets using **02_staging_*.sql**
-    + Gold: Applying business transformation, calculating food portions, classifying products and creating analytical views using **03_marts.sql**
-    + App: The rest of the sql queries are calculations related to app functionality: **04_activity_log.sql** and **05_food_log.sql**
+    + Bronze (raw): To ingest raw data, loading from JSON files into Duckdb using **01_raw.sql**
+    + Silver (staging): Clean and standardise data, converting data types, structuring records and preparing datasets using **02_staging_*.sql**
+    + Gold (marts): Applying business transformation, calculating food portions, classifying products and creating analytical views using **03_marts.sql**
+    + App (app): The rest of the sql queries are calculations related to app functionality: **04_activity_log.sql** and **05_food_log.sql**
           + activity_log: Stores recorded physical activities and their estimated energy burned
           + food_log: Stores food consumption like portions, calories and macronutrients.          
       
@@ -255,15 +309,15 @@ The Nutrition & Fitness project implements a **lightweight analytical data platf
 
 I recommend creating a **virtual environment** for Python
 
-`python3 -m venv .venv`
-`sudo apt update`
-`sudo apt install python3-venv python3-pip`
-`source .venv/bin/activate`
+`python3 -m venv .venv` <br>
+`sudo apt update` <br>
+`sudo apt install python3-venv python3-pip` <br>
+`source .venv/bin/activate` <br>
 
 In **requirements.txt** you will find all the technologies you need to run this project:
 
-`python -m pip install --upgrade pip`
-`python -m pip install -r requirements.txt`
+`python -m pip install --upgrade pip` <br>
+`python -m pip install -r requirements.txt` <br>
 
 ## Streamlit cloud installation
 
@@ -273,8 +327,27 @@ In **requirements.txt** you will find all the technologies you need to run this 
 
 The rest of varibales that will be loaded in Streamlit cloud:
 
-`DEPLOYMENT = "cloud"
-API_URL = "https://world.openfoodfacts.org/api/v2/search"
-API_USER_AGENT = "NutritionFitnessDataEngineering/1.0 (contact: techgorimprove@gmail.com)"
-LOG_LEVEL = "info"`
+  `DEPLOYMENT = "cloud"` <br>
+  `API_URL = "https://world.openfoodfacts.org/api/v2/search"` <br>
+  `API_USER_AGENT = "NutritionFitnessDataEngineering/1.0 (contact: techgorimprove@gmail.com)"` <br>
+  `LOG_LEVEL = "info"` <br>
+
+## How AI helped me creating this project
+
+&nbsp;&nbsp;AI is a very effective tool when you need some guidance regarding:
+
+  - Data source information clues
+  - New technologies kick off like streamlit or DuckDB
+  - Extrapolating concepts from other type of projects, like requirements, environment variables, exceptions, logging
+
+
+## Next steps in this project
+
+&nbsp;&nbsp;I want to carry on working on few steps that would turn this project into a better level
+
+  - Adapt the code for multiple users, at them moment the project only stores one user.
+  - Store the food diet per selected day
+  - Create a weekly/monthly energy balance chart based on the activities and nutrition
+  - Data Engineering analysis based on activities and food intake
+
 

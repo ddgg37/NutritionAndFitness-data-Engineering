@@ -57,16 +57,4 @@ SELECT
 FROM app.activity_log
 GROUP BY activity_date;
 
--- Daily exercise 
-CREATE OR REPLACE VIEW marts.daily_exercise AS
-SELECT
-    activity_date,
-    COUNT(*) AS total_activities,
-    COALESCE(SUM(duration_minutes), 0) AS total_minutes,
-    ROUND(
-        COALESCE(SUM(calories_burned), 0),
-        1
-    ) AS total_calories_burned
-FROM app.activity_log
-GROUP BY activity_date;
 

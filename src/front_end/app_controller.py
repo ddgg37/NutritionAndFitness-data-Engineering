@@ -13,6 +13,7 @@ from config.settings import (
     SEDENTARY_ACTIVITY_FACTOR
     )
 from src.services.activity_logger_service import get_activity_log
+from src.services.food_logger_service import save_meal_products_service
 from src.services.user_profile_service import (
     get_user_profile_service,
     save_user_profile,
@@ -654,7 +655,7 @@ def get_user_baseline(
     return baseline_kcal
 
 # --------------------------------------------------
-# Dialog 4: Shows meal suggestions based on monthly activity
+# Dialog 4: Shows meal suggestions based on selected date
 # --------------------------------------------------
 @st.dialog(" ", width="large")
 def generate_meal_recommendations_dialog(db_path, selected_date, env):
@@ -763,17 +764,25 @@ def generate_meal_recommendations_dialog(db_path, selected_date, env):
             if meal_df.empty:
                 st.info("No suitable products found.")
             else:
-                st.dataframe(
+                #checkbox on the left side column
+                meal_df.insert(0, "selected", False)
+                
+                edited_data = st.data_editor(
                     meal_df,
                     column_config={
-                        "meal_type": None,                            
+                        "selected": st.column_config.CheckboxColumn(
+                            "Select",
+                            default=False,
+                            width="small"
+                        ),
+                        "meal_type": None,
                         "product_name": st.column_config.TextColumn(
                             "Product",
                             width="large"
                         ),
                         "food_group": "Food group",
                         "product_code": None,
-                        "portion_grams": "Portion (g)",                            
+                        "portion_grams": "Portion (g)",
                         "portion_proteins": "Portion protein (g)",
                         "portion_carbohydrates": "Portion carbs (g)",
                         "portion_fat": "Portion fat (g)",
@@ -782,10 +791,49 @@ def generate_meal_recommendations_dialog(db_path, selected_date, env):
                         "calorie_difference": "port - targ",
                         "food_group_rank": None
                     },
+                    disabled=[
+                        column for column in meal_df.columns
+                        if column != "selected"
+                    ],
+                    num_rows="fixed",
                     hide_index=True,
-                    width="stretch"
+                    width="stretch",
+                    key=f"meal_editor_{selected_date}_{meal_type}"
                 )
 
+                #Save meal for selected date
+                if st.button(
+                    f"Save {meal_type}",
+                    key=f"save_meal_{selected_date}_{meal_type}"
+                ):
+
+                    product_codes = edited_data.loc[
+                        edited_data["selected"],
+                        "product_code"
+                    ].tolist()
+
+                    if not product_codes:
+                        st.warning("Please select at least one product.")
+
+                    else:
+                        try:
+                            records = [
+                                (1, selected_date, meal_type, product_code)
+                                for product_code in product_codes
+                            ]
+
+                            save_meal_products_service(
+                                db_path=db_path,
+                                records=records
+                            )
+
+                            st.success(
+                                f"{meal_type} selection saved successfully."
+                            )
+
+                        except Exception:
+                            logger.exception("Error saving meal products")
+                            st.error("Unable to save the selected products.")
 
 # Shows main information about calories burned, baseline, calory target, 
 # activity minutes and number activities

@@ -255,3 +255,15 @@ CREATE_USER_PROFILE = """
         height_cm = EXCLUDED.height_cm,
         weight_kg = EXCLUDED.weight_kg
 """
+
+INSERT_FOOD_LOG = """
+    INSERT INTO app.food_log (
+        user_id,
+        food_date,
+        meal_type,
+        product_code
+    )
+    VALUES (?, ?, ?, ?)
+    ON CONFLICT (user_id, food_date, meal_type, product_code)
+    DO NOTHING;
+"""

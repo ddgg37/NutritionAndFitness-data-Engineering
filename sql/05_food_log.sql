@@ -8,22 +8,16 @@ CREATE TABLE IF NOT EXISTS app.food_log (
         DEFAULT nextval('app.food_log_id_seq'),
 
     user_id INTEGER NOT NULL,
+
     food_date DATE NOT NULL,
 
-    product_code VARCHAR,
-    product_name VARCHAR NOT NULL,
+    meal_type VARCHAR NOT NULL
+        CHECK (meal_type IN ('Breakfast', 'Lunch', 'Dinner')),
 
-    portion_grams DOUBLE NOT NULL,
-    calories_consumed DOUBLE NOT NULL,
+    product_code VARCHAR NOT NULL,
 
-    proteins DOUBLE,
-    carbohydrates DOUBLE,
-    fat DOUBLE,
+    FOREIGN KEY (user_id)
+        REFERENCES app.user_profile(user_id),
 
-    meal_type VARCHAR,
-
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-
-    CHECK (portion_grams > 0),
-    CHECK (calories_consumed >= 0)
+    UNIQUE (user_id, food_date, meal_type, product_code)
 );

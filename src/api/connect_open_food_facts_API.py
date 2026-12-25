@@ -98,8 +98,8 @@ def fetch_products(
             except requests.exceptions.RequestException as exc:
                 ApiException.handleApiException(exc, "Open Food Facts API")
                 logger.warning(
-                    "Page %s, attempt %s failed: %s",
-                    page, attempt, exc
+                    "Page %s, attempt %s, delaying %s sec, failed: %s",
+                    page, attempt, request_delay, exc
                 )
 
                 if attempt == max_retries:
@@ -131,6 +131,11 @@ def fetch_products(
                 "carbohydrates_100g": nutriments.get("carbohydrates_100g"),
                 "fat_100g": nutriments.get("fat_100g"),
             })
+
+        logger.debug(
+            "Page %s, attempt %s, delaying %s sec",
+            page, attempt, request_delay
+        )
 
         # Respect production search rate limits
         time.sleep(request_delay * (2 ** (attempt - 1)))

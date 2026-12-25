@@ -298,11 +298,11 @@ The Nutrition & Fitness project implements a **lightweight analytical data platf
 
 - Create Duckdb database without connecting online API
 
-  `python -m src.pipeline.run_pipeline [--env dev or prod] [--pipeline_mode offline]`
+  `python -m src.pipeline.run_pipeline --env dev or prod --pipeline_mode offline`
 
 - Create Duckdb database connecting online API and overwriting existing json files
 
-  `python -m src.pipeline.run_pipeline [--env dev or prod] [--pipeline_mode online]`
+  `python -m src.pipeline.run_pipeline --env dev or prod --pipeline_mode online`
 
 
 ## How to setup this project locally

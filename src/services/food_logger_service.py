@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 
 def save_meal_products_service(
     db_path: str | Path,
-    records: list[tuple[int, date, str, str]]
+    records: list[tuple[int, date, str, str, float]]
 ) -> None:
 
     if not records:

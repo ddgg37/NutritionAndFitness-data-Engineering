@@ -261,9 +261,39 @@ INSERT_FOOD_LOG = """
         user_id,
         food_date,
         meal_type,
+        product_code,
+        portion_grams
+    )
+    VALUES (?, ?, ?, ?, ?)
+
+    ON CONFLICT (
+        user_id,
+        food_date,
+        meal_type,
         product_code
     )
-    VALUES (?, ?, ?, ?)
-    ON CONFLICT (user_id, food_date, meal_type, product_code)
-    DO NOTHING;
+    DO NOTHING
+"""
+
+GET_MONTHLY_ENERGY_BALANCE = """
+    SELECT
+        log_date,
+        activity_description,
+        total_activities,
+        total_products,
+        energy_burned,
+        energy_intake,
+        energy_difference
+
+    FROM app.daily_energy_balance
+
+    WHERE user_id = $user_id
+
+      AND DATE_TRUNC('month', log_date) =
+          DATE_TRUNC(
+              'month',
+              CAST($selected_date AS DATE)
+          )
+
+    ORDER BY log_date
 """

@@ -19,6 +19,7 @@ print(f"Logging module exists: "
 print(f"Python paths: {sys.path}")
 
 from config.logging_config import logging_config
+from src.front_end.energy_balance_controller import show_monthly_energy_balance_dashboard
 from src.front_end.app_controller import (load_daily_activities_in_session,
                                           duckdb_path,                                          
                                           loading_message_title,                                          
@@ -67,7 +68,8 @@ st.sidebar.divider()
 page = st.sidebar.radio(
     "Navigation",
     [
-        "Nutrition & Fitness"
+        "Nutrition & Fitness",
+        "Weekly Energy Balance"
     ]
 )
 
@@ -122,3 +124,15 @@ if page == "Nutrition & Fitness":
 
     display_action_buttons(db_file, env, activities)
     calendarChartAndSummaries(db_file)
+
+elif page == "Weekly Energy Balance":
+    #----------------------------------
+    # to show the energy balanace panel
+    #----------------------------------
+    logger.debug(f"Database file {db_file}")
+    logger.debug(f"Database file type {type(db_file)}")
+    show_monthly_energy_balance_dashboard(
+        db_file=db_file,
+        selected_date=st.session_state.selected_date,
+        user_id=1
+    )     

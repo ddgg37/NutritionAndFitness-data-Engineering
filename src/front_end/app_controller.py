@@ -807,20 +807,30 @@ def generate_meal_recommendations_dialog(db_path, selected_date, env):
                     key=f"save_meal_{selected_date}_{meal_type}"
                 ):
 
-                    product_codes = edited_data.loc[
-                        edited_data["selected"],
-                        "product_code"
-                    ].tolist()
+                    selected_products = edited_data.loc[
+                        edited_data["selected"]
+                    ]
 
-                    if not product_codes:
+                    if selected_products.empty:
                         st.warning("Please select at least one product.")
 
                     else:
                         try:
-                            records = [
-                                (1, selected_date, meal_type, product_code)
-                                for product_code in product_codes
-                            ]
+
+                            records = []
+
+                            #interrows returns 2 values, we do not use index
+                            for index, row in selected_products.iterrows():
+
+                                records.append(
+                                    (
+                                        1,
+                                        selected_date,
+                                        meal_type,
+                                        str(row["product_code"]),
+                                        float(row["portion_grams"])
+                                    )
+                                )
 
                             save_meal_products_service(
                                 db_path=db_path,

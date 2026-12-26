@@ -23,11 +23,14 @@ daily_food AS (
     SELECT
         f.user_id,
         f.food_date AS log_date,
-        COUNT(*) AS total_products,
-
+        CONCAT_WS(
+            ', ',
+            CASE WHEN COUNT_IF(f.meal_type = 'Breakfast') > 0 THEN 'Breakfast' END,
+            CASE WHEN COUNT_IF(f.meal_type = 'Lunch') > 0 THEN 'Lunch' END,
+            CASE WHEN COUNT_IF(f.meal_type = 'Dinner') > 0 THEN 'Dinner' END
+        ) AS meal_type,
         CASE
-            WHEN COUNT(p.portion_kcal) = COUNT(*)
-            THEN SUM(p.portion_kcal)
+            WHEN COUNT(p.portion_kcal) = COUNT(*) THEN SUM(p.portion_kcal)
             ELSE NULL
         END AS energy_intake
 
@@ -41,7 +44,6 @@ daily_food AS (
     GROUP BY
         f.user_id,
         f.food_date
-
 )
 
 SELECT
@@ -51,23 +53,31 @@ SELECT
 
     a.activity_description,
 
-    COALESCE(a.total_activities, 0)
-        AS total_activities,
+    COALESCE(a.total_activities, 0) AS total_activities,
 
-    COALESCE(f.total_products, 0)
-        AS total_products,
+    meal_type,
 
-    ROUND(COALESCE(a.energy_burned, 0), 2)
-        AS energy_burned,
+    ROUND(COALESCE(a.energy_burned, 0), 2) AS energy_burned,
 
-    ROUND(f.energy_intake, 2)
-        AS energy_intake,
+    ROUND(f.energy_intake, 2) AS energy_intake,
 
     ROUND(
         f.energy_intake -
         COALESCE(a.energy_burned, 0),
         2
-    ) AS energy_difference
+    ) AS energy_difference,
+    CASE
+        WHEN energy_difference IS NULL THEN 'Insufficient food data'
+
+        WHEN energy_difference > 500 THEN 'High energy intake'
+
+        WHEN energy_difference >= 0 THEN 'Moderate energy intake'
+
+        WHEN energy_difference >= -500 THEN 'Moderate energy burned'
+
+        ELSE 'High energy burned'
+    END AS energy_status
+    
 
 FROM daily_activities a
 

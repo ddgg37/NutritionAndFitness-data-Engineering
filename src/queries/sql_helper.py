@@ -280,10 +280,11 @@ GET_MONTHLY_ENERGY_BALANCE = """
         log_date,
         activity_description,
         total_activities,
-        total_products,
+        meal_type,
         energy_burned,
         energy_intake,
-        energy_difference
+        energy_difference,
+        energy_status
 
     FROM app.daily_energy_balance
 

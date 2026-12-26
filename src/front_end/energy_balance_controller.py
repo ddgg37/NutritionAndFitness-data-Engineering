@@ -96,7 +96,7 @@ def show_monthly_energy_balance_dashboard(
                 width="large"
             ),
             "total_activities": "Total activities",
-            "total_products": "Food products",
+            "meal_type": "Meal type",
             "energy_burned": st.column_config.NumberColumn(
                 "Energy burned (kcal)",
                 format="%.0f"
@@ -108,16 +108,18 @@ def show_monthly_energy_balance_dashboard(
             "energy_difference": st.column_config.NumberColumn(
                 "Difference (kcal)",
                 format="%.0f"
-            )
+            ),
+            "energy_status": "Energy status",
         },
         column_order=[
             "log_date",
             "activity_description",
             "total_activities",
-            "total_products",
+            "meal_type",
             "energy_burned",
             "energy_intake",
-            "energy_difference"
+            "energy_difference",
+            "energy_status"
         ],
         hide_index=True,
         width="stretch"

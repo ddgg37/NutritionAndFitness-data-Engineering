@@ -550,9 +550,13 @@ def record_activity_dialog(
 def user_profile_dialog(
     db_file
     ):
-
+    
     # Retrieve saved profile from DuckDB
     profile = get_user_profile_service(db_file, 1)
+    if profile is None:
+        st.warning(
+            "The user does not exist. Please create a user profile before recording an activity."
+        )    
 
     if profile is None:
         profile = {

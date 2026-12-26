@@ -395,10 +395,10 @@ def fill_in_calendar(
             <div style="font-size:23px; font-weight:700;">
                 {day_number}
             </div>
-            <div style="font-size:12px; color:#16a34a;">
+            <div style="font-size:17px; color:#16a34a;">
                 {count} activities
             </div>
-            <div style="font-size:12px; color:#888;">
+            <div style="font-size:17px; color:#888;">
                 {calories:,.0f} kcal
             </div>
             """
@@ -599,7 +599,8 @@ def user_profile_dialog(
             value=profile["height_cm"],
             min_value=100.0,
             max_value=250.0,
-            step=1.0
+            step=1.0,
+            format="%.2f"
         )
 
         weight_kg = st.number_input(
@@ -607,8 +608,15 @@ def user_profile_dialog(
             value=profile["weight_kg"],
             min_value=20.0,
             max_value=300.0,
-            step=0.5
+            step=0.5,
+            format="%.2f"
         )
+
+        if height_cm is None:
+            height_cm = 0
+
+        if weight_kg is None:
+            weight_kg = 0
 
         submitted = st.form_submit_button(
             "Save Profile",
@@ -619,6 +627,7 @@ def user_profile_dialog(
     logger.debug(f"user nick name {result_nick}")
     if submitted:
         try:
+            
             save_user_profile(
                 db_path=db_file,
                 user_id=1,
@@ -635,11 +644,7 @@ def user_profile_dialog(
         except Exception as e:
             logger.exception("Unable to save profile")
             st.error("Unable to save profile")
-            st.stop()
-        except Exception:
-            logger.exception("An unexpected error occurred")
-            st.error("An unexpected error occurred")
-            st.stop()  
+            st.stop() 
 
 def get_user_baseline(
     db_path,
@@ -1237,7 +1242,7 @@ def render_calendar(
     st.html(""" 
         <style>
             .st-key-calendar_today {
-                background-color: #ADD8E6;
+                background-color: #545070;
             }
         </style>
     """)
@@ -1256,7 +1261,7 @@ def render_calendar(
         with col:
             st.markdown(
                 f"<div style='text-align:center;"
-                f"font-weight:600'>{weekday}</div>",
+                f"font-weight:700'>{weekday}</div>",
                 unsafe_allow_html=True
             )
 
@@ -1278,8 +1283,8 @@ def daily_activity_summary(db_file: str | Path):
 
     try:
         activity_log = get_activity_log(
-            db_file,
-            st.session_state.selected_date
+            db_path=db_file,
+            selected_date=st.session_state.selected_date
         )
 
         selected_day_activity_summary(activity_log)

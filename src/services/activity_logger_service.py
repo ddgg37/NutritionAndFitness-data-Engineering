@@ -78,6 +78,9 @@ def save_activity(
                 calories_burned
             ]).fetchone()
 
+            if result is None:
+                return 0
+
             return result[0]
     except duckdb.Error as exc:
         DuckDBExceptionHandler.handle_exception(exc)
@@ -85,7 +88,7 @@ def save_activity(
 
 
 def get_activity_log(
-    db_path: Path,
+    db_path: str | Path,
     selected_date: date
 ):
     """Retrieve activities and calculated calories for a date."""

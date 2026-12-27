@@ -32,3 +32,34 @@ CREATE TABLE IF NOT EXISTS app.food_log (
         product_code
     )
 );
+
+
+CREATE OR REPLACE VIEW app.daily_food_summary AS
+
+SELECT
+    f.user_id,
+
+    f.food_date,
+
+    COUNT(*) AS total_products,
+
+    COUNT(DISTINCT f.meal_type) AS total_meals,
+
+    ROUND(SUM(f.portion_grams), 1) AS total_grams,
+
+    CASE
+        WHEN COUNT(p.portion_kcal) = COUNT(*)
+            THEN ROUND(SUM(p.portion_kcal), 1)
+        ELSE NULL
+    END AS total_calories
+
+FROM app.food_log f
+
+LEFT JOIN marts.meal_portions p
+    ON f.product_code = p.product_code
+    AND f.meal_type = p.meal_type
+    AND f.portion_grams = p.portion_grams
+
+GROUP BY
+    f.user_id,
+    f.food_date;

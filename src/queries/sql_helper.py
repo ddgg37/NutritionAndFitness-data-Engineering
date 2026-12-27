@@ -186,20 +186,34 @@ GET_MONTHLY_ACTIVITY_SUMMARY = """
     AND activity_date < ?;
 """
 
-GET_MONTH_ACTIVITIES = """
+GET_MONTHLY_FOOD_INTAKE = """
     SELECT
-        COUNT(*) AS total_activities,
-        COALESCE(SUM(duration_minutes), 0) AS total_minutes,
-        COALESCE(SUM(calories_burned), 0) AS total_calories_burned
-    FROM app.activity_log
-    WHERE activity_date >= ?
-        AND activity_date < ?
+        food_date,
+        total_products,
+        total_meals,
+        total_grams,
+        total_calories
+
+    FROM app.daily_food_summary
+
+    WHERE user_id = $user_id
+      AND food_date >= $first_day
+      AND food_date < $last_day
+
+    ORDER BY food_date
 """
+#GET_MONTH_ACTIVITIES = """
+#    SELECT
+#        COUNT(*) AS total_activities,
+#        COALESCE(SUM(duration_minutes), 0) AS total_minutes,
+#        COALESCE(SUM(calories_burned), 0) AS total_calories_burned
+#    FROM app.activity_log
+#    WHERE activity_date >= ?
+#        AND activity_date < ?
+#"""
 
-#-------------------------------------
-# user profile
-#-------------------------------------
 
+# user profile minimum body activity calories calculation
 GET_USER_BASELINE = """
     WITH user_baseline AS (
         SELECT

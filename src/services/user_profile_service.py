@@ -7,32 +7,11 @@ from datetime import date
 from src.queries.sql_helper import (
     GET_USER_BASELINE,
     GET_USER_PROFILE,
-    CREATE_USER_PROFILE,
-    GET_MONTH_ACTIVITIES
+    CREATE_USER_PROFILE
 )
 
 logger = logging.getLogger(__name__)
 
-'''def get_first_user_service(db_path: str | Path):
-
-    try:    
-        with duckdb.connect(str(db_path)) as conn:
-                result = conn.execute(GET_USER_PROFILE,[1]).fetchone()
-
-        if result is None:
-            return None
-
-        return {
-            "nick_name": result[0],
-            "sex": result[1],
-            "birth_date": result[2],
-            "height_cm": result[3],
-            "weight_kg": result[4]
-        }
-    except duckdb.Error as exc:
-        DuckDBExceptionHandler.handle_exception(exc)
-        raise  
-'''
 def get_user_profile_service(db_path: str | Path, 
                              user_id: int
                              ):
@@ -86,6 +65,7 @@ def save_user_profile(
         DuckDBExceptionHandler.handle_exception(exc)
         raise    
 
+#to calculate the minimum body energy consumption
 def get_user_baseline_service(
     db_path: str | Path,
     user_id: int,
@@ -108,7 +88,7 @@ def get_user_baseline_service(
         DuckDBExceptionHandler.handle_exception(exc)
         raise
 
-def get_selected_month_exercise_service(db_path: str | Path, 
+'''def get_selected_month_exercise_service(db_path: str | Path, 
                                         selected_date: date
                                         ) -> dict:
     """Return saved exercise totals for the selected month, including empty months."""
@@ -132,3 +112,4 @@ def get_selected_month_exercise_service(db_path: str | Path,
     except duckdb.Error as exc:
         DuckDBExceptionHandler.handle_exception(exc)
         raise
+'''

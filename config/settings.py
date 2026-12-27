@@ -5,7 +5,7 @@ from dotenv import dotenv_values
 
 """Centralised config file for constants"""
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = list(Path(__file__).resolve().parents)[1]
 
 DEPLOYMENT="cloud" #local or cloud
 
@@ -35,8 +35,9 @@ def load_environment(env: str) -> dict:
     api_username_str = ""
     api_password_str = ""
 
-    if deployment == "local":
-        env_secret_file = PROJECT_ROOT / f".env.{env}.secrets"
+    env_secret_file = PROJECT_ROOT / f".env.{env}.secrets"
+
+    if deployment == "local":    
 
         if not env_secret_file.is_file():
             raise FileNotFoundError(
@@ -60,7 +61,7 @@ def load_environment(env: str) -> dict:
         if deployment == "cloud":
             value = os.getenv(key)
         else:
-            value = config_secret.get(key)
+            value = dotenv_values(env_secret_file).get(key)
 
         if not value:
             raise ValueError(f"Missing {key} in {env_file.name}")

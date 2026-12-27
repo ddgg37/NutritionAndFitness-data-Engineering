@@ -20,16 +20,16 @@ print(f"Python paths: {sys.path}")
 
 from config.logging_config import logging_config
 from src.front_end.energy_balance_controller import show_monthly_energy_balance_dashboard
-from src.front_end.app_controller import (load_daily_activities_in_session,
-                                          duckdb_path,                                          
-                                          loading_message_title,                                          
-                                          get_all_compendium_activities,
-                                          select_day,
-                                          display_action_buttons,
-                                          calendarChartAndSummaries,
-                                          initialise_database,
-                                          select_environment
-                                          )
+from src.front_end.app_controller import (load_daily_activities,
+        duckdb_path,                                          
+        loading_message_title,                                          
+        get_all_compendium_activities,
+        select_day,
+        display_action_buttons,
+        calendarChartAndSummaries,
+        initialise_database,
+        select_environment
+    )
 
 st.session_state.deployment = os.getenv("DEPLOYMENT", "local")
 
@@ -91,7 +91,7 @@ if st.session_state.deployment == "cloud":
             st.stop()
 
 if page == "Nutrition & Fitness":
-
+    logger.debug("------- Nutrition & Fitness")
     activities = get_all_compendium_activities(db_file)
 
     # --------------------------------------------------
@@ -117,7 +117,7 @@ if page == "Nutrition & Fitness":
         or st.session_state.get("daily_activities_date") != st.session_state.selected_date
     ):
 
-        st.session_state.daily_activities = load_daily_activities_in_session(
+        st.session_state.daily_activities = load_daily_activities(
                 db_file,
                 st.session_state.selected_date
             )
@@ -126,6 +126,7 @@ if page == "Nutrition & Fitness":
     calendarChartAndSummaries(db_file)
 
 elif page == "Weekly Energy Balance":
+    logger.debug("------- Weekly Energy Balance")
     #----------------------------------
     # to show the energy balanace panel
     #----------------------------------

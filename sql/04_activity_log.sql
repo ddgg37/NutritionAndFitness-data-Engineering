@@ -29,6 +29,7 @@ CREATE TABLE IF NOT EXISTS app.activity_log (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+-- to create user profile
 CREATE SEQUENCE IF NOT EXISTS app.user_profile_id_seq
 START 1;
 

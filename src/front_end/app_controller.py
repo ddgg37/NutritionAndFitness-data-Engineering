@@ -13,7 +13,7 @@ from config.settings import (
     SEDENTARY_ACTIVITY_FACTOR
     )
 from src.services.activity_logger_service import get_activity_log
-from src.services.food_logger_service import save_meal_products_service
+from src.services.food_logger_service import save_meal_products_service, get_monthly_food_intake
 from src.services.user_profile_service import (
     get_user_profile_service,
     save_user_profile,
@@ -60,10 +60,7 @@ def get_all_compendium_activities(db_file: str | Path):
         st.warning("No fitness activities found")
         st.stop()
 
-# --------------------------------------------------
 # loading spinner
-# --------------------------------------------------
-
 def loading_message_title():
 
     display_banner("screenshots/nutrition_fitness.png") 
@@ -73,11 +70,8 @@ def loading_message_title():
         with st.spinner("Loading Nutrition & Fitness...", show_time=False):
             time.sleep(3)  # Simulates loading
       
-# --------------------------------------------------
 # Save activity in DB
-# --------------------------------------------------
-
-def create_save_button(env,
+def save_activity_db(env,
     selected_code,
     selected_date,
     duration_minutes,
@@ -207,10 +201,8 @@ def change_month(offset: int):
     # Select the first day of the new month.
     st.session_state.selected_date = date(year, month, 1)
 
-# --------------------------------------------------
-# Calendar: This method provides data to the central calendar, monthly activity chart 
-# and daily details summary
-# --------------------------------------------------
+
+# monthly activity chart 
 def get_activity_summary(
     db_file,
     year: int,
@@ -294,16 +286,105 @@ def get_activity_summary(
         "monthly": monthly
     }
 
-#-------------------------------------------------
-# To select a day in the calendar
-#-------------------------------------------------
+# Returns the 
+def get_food_summary(
+    db_file,
+    year: int,
+    month: int,
+    user_id: int = 1
+) -> dict:
+    """
+    Retrieve daily and monthly food intake summaries.
+    Executes one DuckDB query for the selected month.
+    """
+
+    first_day = date(year, month, 1)
+    days_in_month = monthrange(year, month)[1]
+
+    if month == 12:
+        last_day = date(year + 1, 1, 1)
+    else:
+        last_day = date(year, month + 1, 1)
+
+    # Initialise daily summary.
+    daily = {
+        date(year, month, day): {
+            "count": 0,
+            "meals": 0,
+            "grams": 0.0,
+            "calories": 0.0
+        }
+        for day in range(1, days_in_month + 1)
+    }
+
+    # Initialise monthly totals.
+    monthly = {
+        "count": 0,
+        "meals": 0,
+        "recorded_days": 0,
+        "grams": 0.0,
+        "calories": 0.0,
+        "calorie_recorded_days": 0
+    }
+
+    try:
+        rows = get_monthly_food_intake(
+            db_file,
+            first_day,
+            last_day,
+            user_id
+        )
+
+    except Exception:
+        logger.exception("An unexpected error occurred")
+        st.error("An unexpected error occurred")
+        st.stop()
+
+    for row in rows:
+
+        food_date = row[0]
+        count = int(row[1] or 0)
+        meals = int(row[2] or 0)
+        grams = float(row[3] or 0)
+        calories = float(row[4] or 0)
+
+        # Daily information
+        daily[food_date] = {
+            "count": count,
+            "meals": meals,
+            "grams": grams,
+            "calories": calories
+        }
+
+        # Monthly totals
+        monthly["count"] += count
+        monthly["meals"] += meals
+        monthly["recorded_days"] += 1
+        monthly["grams"] += grams
+        monthly["calories"] += calories
+
+    monthly["grams"] = round(monthly["grams"], 1)
+
+    logger.debug(
+        "Food summary: %s-%02d - %s",
+        year,
+        month,
+        monthly
+    )
+
+    return {
+        "daily": daily,
+        "monthly": monthly
+    }
+
+
+# Add selected day to session
 def select_day(selected_day: date):
     """Select a calendar day."""
     st.session_state.selected_date = selected_day
 
-#----------------------------------------------------------
-# Calendar: It sets up the calendar data for fill_in_calendar
-#---------------------------------------------------------
+
+# Calendar: Sets up the calendar data for fill_in_calendar
 def draw_calendar(
         week_start,
         first_weekday,
@@ -369,9 +450,7 @@ def draw_calendar(
             fill_in_calendar(is_today,current_date,is_selected,day_number,count,calories)
 
 
-#------------------------------------------------------------
-#  Calendar: It fills the days, activities and calories in each day box
-#------------------------------------------------------------
+#  Calendar: Fills the days, activities and calories in each calendar box
 def fill_in_calendar(
         is_today,
         current_date,
@@ -413,10 +492,7 @@ def fill_in_calendar(
             st.rerun()
 
 
-# --------------------------------------------------
 # Top panel with monthly activity details summary
-# --------------------------------------------------
-
 def monthly_activity_summary(monthly_totals):
     st.subheader("Monthly activity summary")
 
@@ -446,13 +522,8 @@ def monthly_activity_summary(monthly_totals):
             f"{monthly_totals['minutes']} min"
         )
 
-# --------------------------------------------------
 # To load all the activities in selected date
-# --------------------------------------------------
-
-def load_daily_activities_in_session(db_path: str | Path, 
-                                     selected_date
-                                     ):
+def load_daily_activities(db_path: str | Path, selected_date):
     """
     Load all activities for the selected date
     and store them in Streamlit session state.
@@ -467,7 +538,7 @@ def load_daily_activities_in_session(db_path: str | Path,
 
 
 # --------------------------------------------------
-# Dialog 1: Record an activity for the selected day
+# Dialog: Record an activity for the selected day
 # --------------------------------------------------
 
 @st.dialog("Record an activity", width="large")
@@ -509,6 +580,7 @@ def record_activity_dialog(
             value=f"{menu_met:.1f}",disabled=True
         )
 
+    #We currently work only with one user, 1
     user_profile = get_user_profile_service(db_path,1)
     if user_profile is None:
         st.warning(
@@ -518,11 +590,10 @@ def record_activity_dialog(
 
     gross_calories = calculate_calories(menu_met, user_profile["weight_kg"], menu_minutes)
     st.metric("Estimated exercise energy expenditure", f"{gross_calories:,.1f} kcal")
-    #st.caption(f"MET value: {menu_met:g}. Exercise energy is not a full-day dietary target.")
 
     if st.button("Save activity", type="primary", key="save_menu_activity"):
         try:
-            create_save_button(
+            save_activity_db(
                 env,
                 menu_code,
                 selected_date,
@@ -544,7 +615,7 @@ def record_activity_dialog(
             st.rerun(scope="app")
 
 # --------------------------------------------------
-# Dialog 3: User profile
+# Dialog: User profile
 # --------------------------------------------------
 @st.dialog("User Profile", width="large")
 def user_profile_dialog(
@@ -644,7 +715,7 @@ def user_profile_dialog(
         except Exception as e:
             logger.exception("Unable to save profile")
             st.error("Unable to save profile")
-            st.stop() 
+            st.stop()   
 
 def get_user_baseline(
     db_path,
@@ -664,9 +735,9 @@ def get_user_baseline(
     return baseline_kcal
 
 # --------------------------------------------------
-# Dialog 4: Shows meal suggestions based on selected date
+# Dialog: Shows meal suggestions based on selected date
 # --------------------------------------------------
-@st.dialog(" ", width="large")
+@st.dialog(" ", width="large", on_dismiss="rerun")
 def generate_meal_recommendations_dialog(db_path, selected_date, env):
        
     st.header(
@@ -674,7 +745,7 @@ def generate_meal_recommendations_dialog(db_path, selected_date, env):
     )
 
     # Retrieve activities for the selected day
-    st.session_state.daily_activities = load_daily_activities_in_session(
+    st.session_state.daily_activities = load_daily_activities(
         db_path,
         selected_date
     )
@@ -845,6 +916,7 @@ def generate_meal_recommendations_dialog(db_path, selected_date, env):
                                 db_path=db_path,
                                 records=records
                             )
+
 
                             st.success(
                                 f"{meal_type} selection saved successfully."
@@ -1185,7 +1257,7 @@ def calculate_weekly_meal_targets(
             days=day_number
         )
 
-        daily_activities = load_daily_activities_in_session(
+        daily_activities = load_daily_activities(
             db_path,
             current_date
         )
@@ -1294,11 +1366,8 @@ def daily_activity_summary(db_file: str | Path):
         st.error("An unexpected error occurred")
         st.stop()      
 
-# --------------------------------------------------
-# Monthly calendar (left) and daily calories chart (right)
-# --------------------------------------------------
-
-def right_hand_chart(daily_summary):
+# Monthly calendar (left) and daily activities chart (right)
+def right_hand_activities_chart(daily_activities_summary):
 
     #with chart_col:
     st.markdown("#### Monthly calories burned")
@@ -1311,8 +1380,11 @@ def right_hand_chart(daily_summary):
             "calories": float(values["calories"]),
             "activities": int(values["count"]),
         }
-        for day, values in sorted(daily_summary.items())
+        for day, values in sorted(daily_activities_summary.items())
     ])
+
+    logger.debug("Activity chart data:\n%s", chart_data)
+    logger.debug("Total calories: %s", chart_data["calories"].sum())
 
     chart = (
         alt.Chart(chart_data)
@@ -1331,9 +1403,46 @@ def right_hand_chart(daily_summary):
     st.altair_chart(chart, width='stretch')
     st.caption(f"Daily calories for {month_name[st.session_state.calendar_month]} {st.session_state.calendar_year}. Days without activities are shown as zero.")    
 
-# --------------------------------------------------
-# Load monthly totals and daily metrics
-# --------------------------------------------------
+# Monthly calendar (left) and daily food intake chart (right)
+def right_hand_food_chart(daily_food_summary):
+
+    #with chart_col:
+    st.markdown("#### Monthly calories taken")
+
+    # The daily summary includes all calendar dates, including zero-activity days.
+    chart_data = pd.DataFrame([
+        {
+            "day": day.day,
+            "date": day.strftime("%d %B %Y"),
+            "calories": float(values["calories"] or 0.0),
+            "activities": int(values["count"] or 0),
+        }
+        for day, values in sorted(daily_food_summary.items())
+    ])
+
+    logger.debug("Food chart data:\n%s", chart_data)
+    logger.debug("Total calories: %s", chart_data["calories"].sum())
+
+
+    chart = (
+        alt.Chart(chart_data)
+        .mark_bar(color="#16a34a", cornerRadiusTopLeft=3, cornerRadiusTopRight=3)
+        .encode(
+            x=alt.X("day:O", title="Day of month", axis=alt.Axis(labelAngle=0, labelOverlap=True)),
+            y=alt.Y("calories:Q", title="Calories burned (kcal)", scale=alt.Scale(domainMin=0)),
+            tooltip=[
+                alt.Tooltip("date:N", title="Date"),
+                alt.Tooltip("activities:Q", title="Activities"),
+                alt.Tooltip("calories:Q", title="Calories (kcal)", format=",.1f"),
+            ],
+        )
+        .properties(height=360)
+    )
+    st.altair_chart(chart, width='stretch')
+    st.caption(f"Daily calories for {month_name[st.session_state.calendar_month]} {st.session_state.calendar_year}. Days without activities are shown as zero.")    
+
+
+# Activity monthly totals and daily metrics
 def monthly_daily_activity_summary(db_file: str | Path):
 
     try:
@@ -1348,13 +1457,33 @@ def monthly_daily_activity_summary(db_file: str | Path):
         daily_summary = activity_summary["daily"]
         monthly_summary = activity_summary["monthly"]
 
-        logger.debug(f"AFTER monthly_totals {monthly_summary} ")
+        return daily_summary,monthly_summary
+    except Exception:
+        logger.exception("An unexpected error occurred")
+        st.error("An unexpected error occurred")
+        st.stop()
+
+# Food intake monthly totals and daily metrics
+def monthly_daily_food_summary(db_file: str | Path):
+
+    try:
+        logger.debug(f" monthly_food_details - SELECTED DATE: {st.session_state.selected_date} ")
+
+        activity_summary = get_food_summary(
+            db_file,
+            st.session_state.calendar_year,
+            st.session_state.calendar_month
+        )
+
+        daily_summary = activity_summary["daily"]
+        monthly_summary = activity_summary["monthly"]
 
         return daily_summary,monthly_summary
     except Exception:
         logger.exception("An unexpected error occurred")
         st.error("An unexpected error occurred")
         st.stop()
+
 
 def display_banner(image_path):
 
@@ -1427,7 +1556,7 @@ def calendarChartAndSummaries(db_file: str | Path):
         st.success(st.session_state.save_message)
         st.session_state.save_message = None
 
-    daily_summary,monthly_summary = monthly_daily_activity_summary(db_file)
+    daily_activities_summary,monthly_activities_summary = monthly_daily_activity_summary(db_file)
 
     # Activity history for the selected day, below the chart.
     st.info(
@@ -1438,7 +1567,7 @@ def calendarChartAndSummaries(db_file: str | Path):
 
     with month_activies_col:
         with st.container(border=True):
-            monthly_activity_summary(monthly_summary)
+            monthly_activity_summary(monthly_activities_summary)
 
     with daily_activies_col:
         with st.container(border=True):
@@ -1452,12 +1581,15 @@ def calendarChartAndSummaries(db_file: str | Path):
             render_calendar(
                 st.session_state.calendar_year, 
                 st.session_state.calendar_month, 
-                daily_summary
+                daily_activities_summary
             )
 
     with chart_col:
         with st.container(border=True):
-            right_hand_chart(daily_summary)            
+            right_hand_activities_chart(daily_activities_summary)            
+        with st.container(border=True):
+            daily_food_summary,monthly_food_summary = monthly_daily_food_summary(db_file)
+            right_hand_food_chart(daily_food_summary)            
 
 def select_environment(deployment) -> str:   
 

@@ -33,6 +33,11 @@ from src.services.activity_logger_service import (
 
 logger = logging.getLogger(__name__)
 
+def on_dialog_close():
+    logger.debug("Dialog closed")
+    st.rerun(scope="app")
+
+
 #To get the dev or production duckdb database
 def duckdb_path(env: str,
                 deployment:str
@@ -92,9 +97,6 @@ def save_activity_db(env,
 
         logger.debug(f"Activity saved successfully {activity_id}")
         st.session_state.save_message = ("Activity saved successfully")
-
-        # Refresh calendar and monthly metrics.
-        st.rerun()
 
     except Exception:
         logger.exception("An unexpected error occurred")
@@ -489,7 +491,7 @@ def fill_in_calendar(
             type="primary" if is_selected else "secondary"
         ):
             select_day(current_date)
-            st.rerun()
+            #st.rerun()
 
 
 # Top panel with monthly activity details summary
@@ -606,99 +608,90 @@ def record_activity_dialog(
             logger.exception("An unexpected error occurred")
             st.error("An unexpected error occurred")
             st.stop()  
-        else:
-            logger.debug(f"Activity saved for {selected_date:%d %B %Y}")
-            st.session_state.save_message = (
-                f"Activity saved for {selected_date:%d %B %Y}"
-            )
-            # Full rerun closes the dialog and reloads calendar and chart data.
-            st.rerun(scope="app")
+
+        logger.debug(f"Activity saved for {selected_date:%d %B %Y}")
+        st.session_state.save_message = (
+            f"Activity saved for {selected_date:%d %B %Y}"
+        )
+        st.rerun(scope="app")
 
 # --------------------------------------------------
 # Dialog: User profile
 # --------------------------------------------------
 @st.dialog("User Profile", width="large")
-def user_profile_dialog(
-    db_file
-    ):
-    
-    # Retrieve saved profile from DuckDB
+def user_profile_dialog(db_file):
+
+    # Retrieve saved profile from DuckDB, currently only user 1
     profile = get_user_profile_service(db_file, 1)
-    if profile is None:
-        st.warning(
-            "The user does not exist. Please create a user profile before recording an activity."
-        )    
 
     if profile is None:
+        st.warning("Please create your user profile.")
+
         profile = {
-            "nick_name": "Enter your nickname",
+            "nick_name": "",
             "sex": "Male",
             "birth_date": date(1980, 1, 1),
             "height_cm": 175.0,
             "weight_kg": 75.0
         }
 
-    logger.debug(f"from controller user profile attr: {len(profile)}")
+    logger.debug("User profile attributes: %s", len(profile))
+
     st.write("Enter your details to calculate daily calorie requirements.")
 
     sex_options = ["Male", "Female"]
-    with st.form("user_profile_form"):
-        logger.debug(f"getting user {profile["nick_name"]}")
-        nick_name = st.text_input(
-            "Nickname",
-            placeholder=profile["nick_name"],            
-            max_chars=50
-        )
 
-        sex = st.selectbox(
-            "Sex",
-            sex_options,
-            index=sex_options.index(profile["sex"])
-            if profile["sex"] in sex_options else 0
-        )
+    nick_name = st.text_input(
+        "Nickname",
+        value=profile["nick_name"],
+        placeholder="Enter your nickname",
+        max_chars=50
+    )
 
-        birth_date = st.date_input(
-            "Date of birth",
-            value=profile["birth_date"],
-            min_value=date(1900, 1, 1),
-            max_value=date.today(),
-            format="DD/MM/YYYY"
-        )
+    sex = st.selectbox(
+        "Sex",
+        sex_options,
+        index=sex_options.index(profile["sex"])
+        if profile["sex"] in sex_options else 0
+    )
 
-        height_cm = st.number_input(
-            "Height (cm)", 
-            value=profile["height_cm"],
-            min_value=100.0,
-            max_value=250.0,
-            step=1.0,
-            format="%.2f"
-        )
+    birth_date = st.date_input(
+        "Date of birth",
+        value=profile["birth_date"],
+        min_value=date(1900, 1, 1),
+        max_value=date.today(),
+        format="DD/MM/YYYY"
+    )
 
-        weight_kg = st.number_input(
-            "Weight (kg)",
-            value=profile["weight_kg"],
-            min_value=20.0,
-            max_value=300.0,
-            step=0.5,
-            format="%.2f"
-        )
+    height_cm = st.number_input(
+        "Height (cm)",
+        value=profile["height_cm"],
+        min_value=100.0,
+        max_value=250.0,
+        step=1.0,
+        format="%.2f"
+    )
 
-        if height_cm is None:
-            height_cm = 0
+    weight_kg = st.number_input(
+        "Weight (kg)",
+        value=profile["weight_kg"],
+        min_value=20.0,
+        max_value=300.0,
+        step=0.5,
+        format="%.2f"
+    )
 
-        if weight_kg is None:
-            weight_kg = 0
+    if st.button("Save Profile", type="primary"):
 
-        submitted = st.form_submit_button(
-            "Save Profile",
-            type="primary"
-        )
+        if height_cm is None or weight_kg is None:
+            st.warning("Please enter your height and weight.")
+            return
 
-    result_nick = nick_name if nick_name is not None or nick_name != "" else "profile1"
-    logger.debug(f"user nick name {result_nick}")
-    if submitted:
+        result_nick = (nick_name or "").strip() or "profile1"
+
+        logger.debug("User nickname: %s", result_nick)
+
         try:
-            
             save_user_profile(
                 db_path=db_file,
                 user_id=1,
@@ -709,13 +702,12 @@ def user_profile_dialog(
                 weight_kg=weight_kg
             )
 
-            st.session_state.profile_saved = True
-            st.rerun()
-
-        except Exception as e:
+        except Exception:
             logger.exception("Unable to save profile")
             st.error("Unable to save profile")
-            st.stop()   
+            return
+
+        st.rerun(scope="app")
 
 def get_user_baseline(
     db_path,
@@ -737,7 +729,7 @@ def get_user_baseline(
 # --------------------------------------------------
 # Dialog: Shows meal suggestions based on selected date
 # --------------------------------------------------
-@st.dialog(" ", width="large", on_dismiss="rerun")
+@st.dialog(" ", width="large", on_dismiss=on_dialog_close)
 def generate_meal_recommendations_dialog(db_path, selected_date, env):
        
     st.header(
@@ -1015,7 +1007,7 @@ def calculate_meal_targets(daily_activities,
     return targets, daily_target
 
 
-@st.dialog("Weekly nutrition menu", width="large")
+@st.dialog("Weekly nutrition menu", width="large", on_dismiss=on_dialog_close)
 def generate_weekly_meal_recommendations_dialog(
     db_path,
     selected_date,
@@ -1383,9 +1375,6 @@ def right_hand_activities_chart(daily_activities_summary):
         for day, values in sorted(daily_activities_summary.items())
     ])
 
-    logger.debug("Activity chart data:\n%s", chart_data)
-    logger.debug("Total calories: %s", chart_data["calories"].sum())
-
     chart = (
         alt.Chart(chart_data)
         .mark_bar(color="#16a34a", cornerRadiusTopLeft=3, cornerRadiusTopRight=3)
@@ -1415,31 +1404,27 @@ def right_hand_food_chart(daily_food_summary):
             "day": day.day,
             "date": day.strftime("%d %B %Y"),
             "calories": float(values["calories"] or 0.0),
-            "activities": int(values["count"] or 0),
+            "meals": int(values["count"] or 0),
         }
         for day, values in sorted(daily_food_summary.items())
     ])
-
-    logger.debug("Food chart data:\n%s", chart_data)
-    logger.debug("Total calories: %s", chart_data["calories"].sum())
-
 
     chart = (
         alt.Chart(chart_data)
         .mark_bar(color="#16a34a", cornerRadiusTopLeft=3, cornerRadiusTopRight=3)
         .encode(
             x=alt.X("day:O", title="Day of month", axis=alt.Axis(labelAngle=0, labelOverlap=True)),
-            y=alt.Y("calories:Q", title="Calories burned (kcal)", scale=alt.Scale(domainMin=0)),
+            y=alt.Y("calories:Q", title="Calories intake (kcal)", scale=alt.Scale(domainMin=0)),
             tooltip=[
                 alt.Tooltip("date:N", title="Date"),
-                alt.Tooltip("activities:Q", title="Activities"),
+                alt.Tooltip("meals:Q", title="Meals"),
                 alt.Tooltip("calories:Q", title="Calories (kcal)", format=",.1f"),
             ],
         )
         .properties(height=360)
     )
     st.altair_chart(chart, width='stretch')
-    st.caption(f"Daily calories for {month_name[st.session_state.calendar_month]} {st.session_state.calendar_year}. Days without activities are shown as zero.")    
+    st.caption(f"Daily calories for {month_name[st.session_state.calendar_month]} {st.session_state.calendar_year}. Days without meals are shown as zero.")    
 
 
 # Activity monthly totals and daily metrics

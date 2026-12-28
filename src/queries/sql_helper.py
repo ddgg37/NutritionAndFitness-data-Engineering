@@ -289,7 +289,7 @@ INSERT_FOOD_LOG = """
     DO NOTHING
 """
 
-GET_MONTHLY_ENERGY_BALANCE = """
+'''GET_MONTHLY_ENERGY_BALANCE = """
     SELECT
         log_date,
         activity_description,
@@ -309,6 +309,31 @@ GET_MONTHLY_ENERGY_BALANCE = """
               'month',
               CAST($selected_date AS DATE)
           )
+
+    ORDER BY log_date
+"""
+'''
+
+GET_MONTHLY_ENERGY_BALANCE = """
+    SELECT
+        log_date,
+        activity_description,
+        total_activities,
+        total_minutes,
+        meal_type,
+        breakfast,
+        lunch,
+        dinner,
+        energy_burned,
+        energy_intake,
+        energy_difference,
+        energy_status
+
+    FROM app.daily_energy_balance
+
+    WHERE user_id = $user_id
+      AND DATE_TRUNC('month', log_date) =
+          DATE_TRUNC('month', CAST($selected_date AS DATE))
 
     ORDER BY log_date
 """

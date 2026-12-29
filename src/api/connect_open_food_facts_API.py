@@ -29,6 +29,8 @@ def fetch_products(
 
     logger.debug(f"API retries {max_retries} delay {request_delay}")
 
+    if page_size is None or max_pages is None:
+        raise ValueError("Pagination parameters are required.")
     if page_size < 1 or max_pages < 1:
         raise ValueError("page_size and max_pages must be positive")
 
@@ -68,7 +70,8 @@ def fetch_products(
             )
 
         page_products = []
-        
+        attempt=0
+
         for page in range(1, max_pages + 1):
 
             params["page"] = page
@@ -131,8 +134,5 @@ def fetch_products(
                 "carbohydrates_100g": nutriments.get("carbohydrates_100g"),
                 "fat_100g": nutriments.get("fat_100g"),
             })
-
-        # Respect production search rate limits
-        time.sleep(request_delay * (2 ** (attempt - 1)))
 
     return all_products

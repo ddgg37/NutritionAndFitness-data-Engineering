@@ -94,7 +94,7 @@ def get_activity_log(
     """Retrieve activities and calculated calories for a date."""
 
     try:
-        with duckdb.connect(str(db_path)) as conn:
+        with duckdb.connect(db_path) as conn:
             return conn.execute(GET_ACTIVITY_FITNESS_INFORMATION, [selected_date]).df()
     except duckdb.Error as exc:
         DuckDBExceptionHandler.handle_exception(exc)

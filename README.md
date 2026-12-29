@@ -18,6 +18,7 @@
 	- [4. Explore Your Activity Calendar](#4-explore-your-activity-calendar)
 	- [5. Generate Your Daily Nutrition Menu](#5-generate-your-daily-nutrition-menu)
 	- [6. Monitor Your Progress](#6-monitor-your-progress)
+  - [7. Overview of the balance between activity and meals](#7-overview-of-the-balance-between-activity-and-meals)
 - [Concepts used in the app](#concepts-used-in-the-app)
 - [Project structure](#project-structure)
   - [Other project features](#other-project-features)
@@ -27,6 +28,7 @@
 - [Streamlit cloud installation](#streamlit-cloud-installation)
 - [How AI helped me creating this project](#how-ai-helped-me-creating-this-project)
 - [Next steps in this project](#next-steps-in-this-project)
+- [Interesting VS code extensions](#interesting-vs-code-extensions)
 
 
 ## Introduction
@@ -214,6 +216,24 @@ I am not uploading the duckdb files in Github, but there are development and pro
   <img src="screenshots/activitysummary.png">
 </p>
 
+### 7. Overview of the balance between activity and meals
+
+&nbsp;&nbsp;After adding all the activities and meals each day, the application will show you:
+
+- The chart shows the comparison between activity (energy burned) and meals (energy intake)
+- You can hover over the chart circles to get more details
+- The table shows a description of the activities and selected food in different dates
+- It will show few status when comparing the calories burned and the calories intake: 
+  + Insufficient food data: No data to bring an outcome.
+  + High extra burned energy: Your activity is too much comparing what you eat.
+  + Moderate extra burned energy: Your activity is a bit higher comparing what you eat.
+  + Moderate energy intake deficit: You eat a bit more comparing with your activity.
+  + High energy intake deficit: You each far too much comparing with your activity.
+
+<p align="center">
+  <img src="screenshots/energybalance.png">
+</p>
+
 ## Concepts used in the app
 
 &nbsp;&nbsp;To be able to calculate the amount of energy we burn, we need first to know the daily energy we consume without doing any activity.
@@ -350,4 +370,6 @@ The rest of varibales that will be loaded in Streamlit cloud:
   - Create a weekly/monthly energy balance chart based on the activities and nutrition
   - Data Engineering analysis based on activities and food intake
 
+## Interesting VS code extensions
 
+- I installed **Pylance** for Python coding best practices

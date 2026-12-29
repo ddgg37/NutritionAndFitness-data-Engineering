@@ -2,7 +2,7 @@
 {
     "workbench.editorAssociations": {
         "*.copilotmd": "vscode.markdown.preview.editor",
-        "*.parquet": "duckdb.dataFileViewer",
+        "*.parquet": "duckdb.dataFileViewer", //this is related to duckdb VS code extension
         "*.csv": "duckdb.dataFileViewer",
         "*.tsv": "duckdb.dataFileViewer",
         "*.xlsx": "duckdb.dataFileViewer"
@@ -23,5 +23,14 @@
         }
     ],
     "duckdb.defaultDatabase": "nutrition_fitness_dev",
-    "workbench.editor.enablePreview": false
+    "workbench.editor.enablePreview": false,
+
+    "python.analysis.diagnosticMode": "workspace",
+    "python.analysis.typeCheckingMode": "standard",
+    "python.analysis.exclude": [
+        "**/__pycache__",
+        "**/.venv",
+        "**/venv",
+        "**/.git"
+    ]
 }

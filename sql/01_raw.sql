@@ -1,5 +1,4 @@
 
--- BRONZE LAYER
 -- Load original JSON files into DuckDB.
 
 CREATE SCHEMA IF NOT EXISTS raw;
@@ -8,6 +7,7 @@ CREATE SCHEMA IF NOT EXISTS raw;
 CREATE SEQUENCE IF NOT EXISTS raw.fitness_activities_seq START 1;
 CREATE SEQUENCE IF NOT EXISTS raw.nutrition_seq START 1;
 
+-- Fitness
 CREATE TABLE IF NOT EXISTS raw.fitness_activities (
     fitness_activity_id  INT PRIMARY KEY
                          DEFAULT nextval('raw.fitness_activities_seq'),
@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS raw.fitness_activities (
     _imported_datetime  TIMESTAMP
 );
 
--- Open Food Facts
+-- Nutrition
 CREATE TABLE IF NOT EXISTS raw.nutrition (
     nutrition_id    BIGINT PRIMARY KEY
                     DEFAULT nextval('raw.nutrition_seq'),
@@ -38,6 +38,7 @@ CREATE TABLE IF NOT EXISTS raw.nutrition (
     _imported_datetime TIMESTAMP
 );
 
+-- Importing fitness data from json
 TRUNCATE TABLE raw.fitness_activities;
 
 INSERT INTO raw.fitness_activities (
@@ -66,6 +67,7 @@ FROM read_json(
     filename = true
 );
 
+-- Importing nutrition data from json
 TRUNCATE TABLE raw.nutrition;
 
 INSERT INTO raw.nutrition (

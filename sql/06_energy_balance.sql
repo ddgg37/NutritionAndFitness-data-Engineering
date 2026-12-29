@@ -1,23 +1,13 @@
 CREATE OR REPLACE VIEW app.daily_energy_balance AS
 
+-- Activities added by user and getting some details from marts 
 WITH daily_activities AS (
     SELECT
         l.user_id,
         l.activity_date AS log_date,
-
         STRING_AGG(
-            CONCAT(
-                COALESCE(fi.activity_description, l.activity_code),
-                ' (',
-                l.duration_minutes,
-                ' min, MET ',
-                COALESCE(CAST(fi.met_value AS VARCHAR), 'N/A'),
-                ')'
-            ),
-            ', '
-            ORDER BY l.activity_log_id
+            CONCAT(fi.activity_description,' (', l.duration_minutes, ' min, MET ', CAST(fi.met_value AS VARCHAR), ')'), ', '            
         ) AS activity_description,
-
         COUNT(*) AS total_activities,
         SUM(l.duration_minutes) AS total_minutes,
         SUM(l.calories_burned) AS energy_burned
@@ -32,46 +22,31 @@ WITH daily_activities AS (
         l.activity_date
 ),
 
+-- to get the nutrition details
 daily_food AS (
     SELECT
         f.user_id,
         f.food_date AS log_date,
-
         STRING_AGG(
             DISTINCT f.meal_type, ', '
         ) AS meal_type,
 
         STRING_AGG(
-            CONCAT(
-                COALESCE(p.product_name, f.product_code),
-                ' (', f.portion_grams, ' g)'
-            ),
-            ', '
-            ORDER BY f.food_log_id
+            CONCAT(p.product_name, ' (', f.portion_grams, ' g)'), ', '
         ) FILTER (
-            WHERE f.meal_type = 'Breakfast'
+            WHERE f.meal_type = 'Breakfast' -- duckdb allows to filter string_agg result
         ) AS breakfast,
 
         STRING_AGG(
-            CONCAT(
-                COALESCE(p.product_name, f.product_code),
-                ' (', f.portion_grams, ' g)'
-            ),
-            ', '
-            ORDER BY f.food_log_id
+            CONCAT(p.product_name, ' (', f.portion_grams, ' g)'), ', '
         ) FILTER (
-            WHERE f.meal_type = 'Lunch'
+            WHERE f.meal_type = 'Lunch' -- duckdb allows to filter string_agg result
         ) AS lunch,
 
         STRING_AGG(
-            CONCAT(
-                COALESCE(p.product_name, f.product_code),
-                ' (', f.portion_grams, ' g)'
-            ),
-            ', '
-            ORDER BY f.food_log_id
+            CONCAT(p.product_name, ' (', f.portion_grams, ' g)'), ', '
         ) FILTER (
-            WHERE f.meal_type = 'Dinner'
+            WHERE f.meal_type = 'Dinner' -- duckdb allows to filter string_agg result
         ) AS dinner,
 
         CASE
@@ -92,26 +67,22 @@ daily_food AS (
         f.food_date
 )
 
+-- combination of nutrition and activities
 SELECT
-    COALESCE(a.user_id, f.user_id) AS user_id,
-    COALESCE(a.log_date, f.log_date) AS log_date,
-
+    a.user_id AS user_id,
+    a.log_date AS log_date,
     a.activity_description,
-    COALESCE(a.total_activities, 0) AS total_activities,
-    COALESCE(a.total_minutes, 0) AS total_minutes,
+    a.total_activities AS total_activities,
+    a.total_minutes AS total_minutes,
 
     f.meal_type,
     f.breakfast,
     f.lunch,
     f.dinner,
 
-    ROUND(COALESCE(a.energy_burned, 0), 2) AS energy_burned,
+    ROUND(a.energy_burned, 2) AS energy_burned,
     ROUND(f.energy_intake, 2) AS energy_intake,
-
-    ROUND(
-        f.energy_intake - COALESCE(a.energy_burned, 0),
-        2
-    ) AS energy_difference,
+    ROUND(f.energy_intake - a.energy_burned,2) AS energy_difference,
 
     CASE
         WHEN energy_difference IS NULL
@@ -123,7 +94,7 @@ SELECT
         WHEN energy_difference >= -500
             THEN 'Moderate energy deficit'
         ELSE 'High energy deficit'
-    END AS energy_status
+    END AS energy_status  -- translation of energy difference in words
 
 FROM daily_activities AS a
 

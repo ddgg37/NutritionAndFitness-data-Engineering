@@ -14,10 +14,12 @@ logger = logging.getLogger(__name__)
 def save_meal_products_service(
     db_path: str | Path,
     records: list[tuple[int, date, str, str, float]]
-) -> None:
+) -> bool:
+
+    result = False
 
     if not records:
-        return
+        return result
 
     try:
         with duckdb.connect(str(db_path)) as conn:
@@ -26,10 +28,13 @@ def save_meal_products_service(
                 INSERT_FOOD_LOG,
                 records
             )
-
+            
+            result = True
     except duckdb.Error as exc:
-        DuckDBExceptionHandler.handle_exception(exc)
+        DuckDBExceptionHandler.handle_exception(exc)        
         raise
+    
+    return result
 
 def get_monthly_food_intake(
     db_file,

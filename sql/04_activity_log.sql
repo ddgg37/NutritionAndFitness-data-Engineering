@@ -4,7 +4,7 @@ CREATE SCHEMA IF NOT EXISTS app;
 CREATE SEQUENCE IF NOT EXISTS app.activity_log_seq
 START 1;
 
--- We record all the information introduced by user
+-- Activity added by user
 CREATE TABLE IF NOT EXISTS app.activity_log (
     activity_log_id BIGINT PRIMARY KEY
         DEFAULT nextval('app.activity_log_seq'),
@@ -29,7 +29,7 @@ CREATE TABLE IF NOT EXISTS app.activity_log (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- to create user profile
+-- Create user profile
 CREATE SEQUENCE IF NOT EXISTS app.user_profile_id_seq
 START 1;
 
@@ -45,7 +45,7 @@ CREATE TABLE IF NOT EXISTS app.user_profile (
 );
 
 
--- This is a summary information that will run when loading each day
+-- Activity details view by date
 DROP VIEW IF EXISTS app.daily_activity_summary;
 
 CREATE VIEW app.daily_activity_summary AS

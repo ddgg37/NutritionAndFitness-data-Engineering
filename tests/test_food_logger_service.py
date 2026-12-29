@@ -15,6 +15,20 @@ def test_save_meal_products_service(tmp_path):
     #Initialise the database
     with duckdb.connect(str(db_path)) as conn:
 
+        #we just create a ,arts schema with meal_portion table
+        #food_log.sql is calling marts
+        conn.execute("""
+            CREATE SCHEMA IF NOT EXISTS marts;
+
+            CREATE TABLE marts.meal_portions (
+                product_code VARCHAR,
+                product_name VARCHAR,
+                meal_type VARCHAR,
+                portion_grams DOUBLE,
+                portion_kcal DOUBLE
+            );
+        """)
+
         #Create a user table with one column
         conn.execute("""
             CREATE SCHEMA IF NOT EXISTS app;
@@ -27,16 +41,16 @@ def test_save_meal_products_service(tmp_path):
         """)
 
         #Import food log sql 
-        sql_path = PROJECT_ROOT / "sql/05_food_log.sql"
+        sql_path_food = PROJECT_ROOT / "sql/05_food_log.sql"
 
         conn.execute(
-            sql_path.read_text(encoding="utf-8")
+            sql_path_food.read_text(encoding="utf-8")
         )
 
     records = [
-        (user_id, food_date, "Breakfast", "12345"),
-        (user_id, food_date, "Lunch", "67890"),
-        (user_id, food_date, "Dinner", "45678")
+        (user_id, food_date, "Breakfast", "12345", 150.00),
+        (user_id, food_date, "Lunch", "67890", 200.00),
+        (user_id, food_date, "Dinner", "45678", 200.00)
     ]
 
     save_meal_products_service(db_path, records)
@@ -47,6 +61,7 @@ def test_save_meal_products_service(tmp_path):
         result = conn.execute("""
             SELECT COUNT(*)
             FROM app.food_log
-        """).fetchone()[0]
+        """).fetchone()
 
-    assert result == 3
+    assert result is not None
+    assert result[0] == 3

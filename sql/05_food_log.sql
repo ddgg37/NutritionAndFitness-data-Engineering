@@ -1,5 +1,6 @@
 CREATE SCHEMA IF NOT EXISTS app;
 
+-- register meals
 CREATE SEQUENCE IF NOT EXISTS app.food_log_id_seq
 START 1;
 
@@ -33,7 +34,7 @@ CREATE TABLE IF NOT EXISTS app.food_log (
     )
 );
 
-
+-- View regarding food details by date
 CREATE OR REPLACE VIEW app.daily_food_summary AS
 
 SELECT

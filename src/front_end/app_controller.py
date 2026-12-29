@@ -33,11 +33,6 @@ from src.services.activity_logger_service import (
 
 logger = logging.getLogger(__name__)
 
-def on_dialog_close():
-    logger.debug("Dialog closed")
-    st.rerun(scope="app")
-
-
 #To get the dev or production duckdb database
 def duckdb_path(env: str,
                 deployment:str
@@ -603,17 +598,17 @@ def record_activity_dialog(
                 user_profile["weight_kg"],
                 gross_calories,
             )
+            
+            logger.debug(f"Activity saved for {selected_date:%d %B %Y}")
+            st.session_state.save_message = (
+                f"Activity saved for {selected_date:%d %B %Y}"
+            )
+            st.rerun(scope="app")  # reload calendar after saving
         
         except Exception:
             logger.exception("An unexpected error occurred")
             st.error("An unexpected error occurred")
-            st.stop()  
-
-        logger.debug(f"Activity saved for {selected_date:%d %B %Y}")
-        st.session_state.save_message = (
-            f"Activity saved for {selected_date:%d %B %Y}"
-        )
-        st.rerun(scope="app")
+            st.stop()          
 
 # --------------------------------------------------
 # Dialog: User profile
@@ -702,12 +697,13 @@ def user_profile_dialog(db_file):
                 weight_kg=weight_kg
             )
 
+            st.rerun(scope="app")# reload calendar after saving
+
         except Exception:
             logger.exception("Unable to save profile")
             st.error("Unable to save profile")
             return
-
-        st.rerun(scope="app")
+        
 
 def get_user_baseline(
     db_path,
@@ -729,9 +725,9 @@ def get_user_baseline(
 # --------------------------------------------------
 # Dialog: Shows meal suggestions based on selected date
 # --------------------------------------------------
-@st.dialog(" ", width="large", on_dismiss=on_dialog_close)
+@st.dialog(" ", width="large")
 def generate_meal_recommendations_dialog(db_path, selected_date, env):
-       
+    is_saved = False  #intialising saved flag 
     st.header(
         f"Daily nutrition menu {selected_date.strftime('%d %B %Y')}"
     )
@@ -904,16 +900,19 @@ def generate_meal_recommendations_dialog(db_path, selected_date, env):
                                     )
                                 )
 
-                            save_meal_products_service(
+                            is_saved=save_meal_products_service(
                                 db_path=db_path,
                                 records=records
-                            )
+                            )                            
+                            
+                            logger.debug(f"saved_confirmation {is_saved}")    
 
-
-                            st.success(
-                                f"{meal_type} selection saved successfully."
-                            )
-
+                            if is_saved:
+                                st.success(
+                                    f"{meal_type} selection saved successfully."
+                                )
+                                st.rerun(scope="app")# reload calendar after saving
+                                
                         except Exception:
                             logger.exception("Error saving meal products")
                             st.error("Unable to save the selected products.")
@@ -1007,7 +1006,7 @@ def calculate_meal_targets(daily_activities,
     return targets, daily_target
 
 
-@st.dialog("Weekly nutrition menu", width="large", on_dismiss=on_dialog_close)
+@st.dialog("Weekly nutrition menu", width="large")
 def generate_weekly_meal_recommendations_dialog(
     db_path,
     selected_date,

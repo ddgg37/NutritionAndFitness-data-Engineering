@@ -202,16 +202,6 @@ GET_MONTHLY_FOOD_INTAKE = """
 
     ORDER BY food_date
 """
-#GET_MONTH_ACTIVITIES = """
-#    SELECT
-#        COUNT(*) AS total_activities,
-#        COALESCE(SUM(duration_minutes), 0) AS total_minutes,
-#        COALESCE(SUM(calories_burned), 0) AS total_calories_burned
-#    FROM app.activity_log
-#    WHERE activity_date >= ?
-#        AND activity_date < ?
-#"""
-
 
 # user profile minimum body activity calories calculation
 GET_USER_BASELINE = """
@@ -280,7 +270,7 @@ INSERT_FOOD_LOG = """
     )
     VALUES (?, ?, ?, ?, ?)
 
-    ON CONFLICT (
+    ON CONFLICT (   -- to avoid adding multiple portion grams
         user_id,
         food_date,
         meal_type,

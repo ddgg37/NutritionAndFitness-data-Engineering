@@ -129,7 +129,11 @@ def show_monthly_energy_balance_dashboard(
             "total": f"Activities: {row['total_activities']}",
             "duration": f"{row['total_minutes']} min",
             "description": activity_details,
-            "calories": row["energy_burned"],
+            "calories": (
+                f"{row['energy_burned']:.2f}"
+                if pd.notna(row["energy_burned"])
+                else ""
+            ),
             "energy_difference": "",
             "energy_status": ""
         })
@@ -141,9 +145,13 @@ def show_monthly_energy_balance_dashboard(
             "description": meal_details,
             "total": "",
             "duration": "",
-            "calories": row["energy_intake"],
+            "calories": (
+                f"{row['energy_intake']:.2f}"
+                if pd.notna(row["energy_intake"])
+                else ""
+            ),
             "energy_difference": (
-                f"{row['energy_difference']:.0f}"
+                f"{row['energy_difference']:.2f}"
                 if pd.notna(row["energy_difference"])
                 else ""
             ),
@@ -193,9 +201,8 @@ def show_monthly_energy_balance_dashboard(
                 width="small",
                 alignment="center"
             ),
-            "calories": st.column_config.NumberColumn(
+            "calories": st.column_config.TextColumn(
                 "Energy (kcal)",
-                format="%.0f",
                 width="small",
                 alignment="center"
             ),
@@ -222,5 +229,6 @@ def show_monthly_energy_balance_dashboard(
         ],
         hide_index=True,
         row_height=110,
+        height="content",
         width="stretch"
     )

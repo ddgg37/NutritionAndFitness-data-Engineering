@@ -88,12 +88,12 @@ SELECT
         WHEN energy_difference IS NULL
             THEN 'Insufficient data'
         WHEN energy_difference > 500
-            THEN 'High extra burned energy'
+            THEN 'High extra energy intake'
         WHEN energy_difference >= 0
-            THEN 'Moderate extra burned energy'
+            THEN 'Moderate extra energy intake'
         WHEN energy_difference >= -500
-            THEN 'Moderate energy intake deficit'
-        ELSE 'High energy intake deficit'
+            THEN 'Moderate extra burned energy'
+        ELSE 'High extra burned energy'
     END AS energy_status  -- translation of energy difference in words
 
 FROM daily_activities AS a

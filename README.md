@@ -227,8 +227,8 @@ I am not uploading the duckdb files in Github, but there are development and pro
   + Insufficient food data: No data to bring an outcome.
   + High extra burned energy: Your activity is too much comparing what you eat.
   + Moderate extra burned energy: Your activity is a bit higher comparing what you eat.
-  + Moderate energy intake deficit: You eat a bit more comparing with your activity.
-  + High energy intake deficit: You each far too much comparing with your activity.
+  + Moderate extra energy intake: You eat a bit more comparing with your activity.
+  + High extra energy intake: You each far too much comparing with your activity.
 
 <p align="center">
   <img src="screenshots/energybalance.png">

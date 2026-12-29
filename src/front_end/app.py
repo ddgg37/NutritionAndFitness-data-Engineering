@@ -33,6 +33,9 @@ from src.front_end.app_controller import (load_daily_activities,
 
 st.session_state.deployment = os.getenv("DEPLOYMENT", "local")
 
+#intialising meal dialog status in session
+st.session_state.is_saved = False  
+
 env = select_environment(st.session_state.deployment)
 
 logging_config.setup_logging()

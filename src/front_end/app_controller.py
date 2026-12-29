@@ -419,30 +419,13 @@ def draw_calendar(
             )
 
             is_selected = (
-                current_date ==
-                st.session_state.selected_date
+                current_date == st.session_state.selected_date
             )
-
+            
             is_today = current_date == date.today()
 
             count = summary["count"]
             calories = summary["calories"]
-
-            # Card colours
-            border_color = (
-                "#3b82f6" if is_selected else "#d1d5db"
-            )
-
-            background = (
-                "rgba(59,130,246,0.08)"
-                if is_selected else "transparent"
-            )
-
-            activity_color = (
-                "#16a34a" if count > 0 else "#9ca3af"
-            )
-
-            today_label = " • Today" if is_today else ""
 
             fill_in_calendar(is_today,current_date,is_selected,day_number,count,calories)
 
@@ -486,7 +469,7 @@ def fill_in_calendar(
             type="primary" if is_selected else "secondary"
         ):
             select_day(current_date)
-            #st.rerun()
+            st.rerun()  #needs to rerun to update the button status
 
 
 # Top panel with monthly activity details summary
@@ -722,12 +705,17 @@ def get_user_baseline(
 
     return baseline_kcal
 
-# --------------------------------------------------
+#To avoid refreshing the app when you did not save anything
+def close_dialog():    
+    if st.session_state.is_saved: 
+        logger.debug("Dialog closed and refreshing")
+        st.rerun(scope="app")
+    st.session_state.is_saved = False
+
 # Dialog: Shows meal suggestions based on selected date
-# --------------------------------------------------
-@st.dialog(" ", width="large")
+@st.dialog(" ", width="large", on_dismiss=close_dialog)
 def generate_meal_recommendations_dialog(db_path, selected_date, env):
-    is_saved = False  #intialising saved flag 
+    
     st.header(
         f"Daily nutrition menu {selected_date.strftime('%d %B %Y')}"
     )
@@ -900,19 +888,20 @@ def generate_meal_recommendations_dialog(db_path, selected_date, env):
                                     )
                                 )
 
-                            is_saved=save_meal_products_service(
+                            is_meal_saved=save_meal_products_service(
                                 db_path=db_path,
                                 records=records
                             )                            
                             
-                            logger.debug(f"saved_confirmation {is_saved}")    
+                            logger.debug(f"saved_confirmation {is_meal_saved}")    
 
-                            if is_saved:
+                            if is_meal_saved:
                                 st.success(
                                     f"{meal_type} selection saved successfully."
                                 )
-                                st.rerun(scope="app")# reload calendar after saving
-                                
+                                # we save the status of clicking the save button
+                                st.session_state.is_saved = is_meal_saved 
+                                                                
                         except Exception:
                             logger.exception("Error saving meal products")
                             st.error("Unable to save the selected products.")

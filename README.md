@@ -91,8 +91,8 @@
 
 - **MET value:** A numerical measure of the activity's energy intensity.
 
-[!NOTE]
-I am not uploading the duckdb files in Github, but there are development and production json files that can be converted into duckdb. This will require **offline** option when [running the pipeline](#commands-to-run-the-app-and-store-data-in-duckdb-database).
+> [!NOTE]
+> I am not uploading the duckdb files in Github, but there are development and production json files that can be converted into duckdb. This will require **offline** option when [running the pipeline](#commands-to-run-the-app-and-store-data-in-duckdb-database).
 
 ## How data is structured
 
